@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="ilargi">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>ilargi</title>
-<meta name="claude:search" content="ilargi, una app tierna de seguimiento del ciclo menstrual que cifra los datos con un código y los guarda solo en el navegador. Empieza con un test que la personaliza (objetivos, método anticonceptivo, SOP, endometriosis, perimenopausia), muestra una portada con tarjetas adaptadas y un registro rápido de pocas preguntas al día. Colores lavanda, melocotón y menta, con un anillo del ciclo y un calendario donde cada día, pasado o futuro, se puede tocar para ver qué día del ciclo es, la fase estimada o el retraso, más un informe. Al tocar un día se abre una hoja desde abajo con una luna que cambia de fase con el ciclo para la consulta.">
+<meta name="claude:search" content="ilargi, una app tierna de seguimiento del ciclo menstrual que cifra los datos con un código y los guarda solo en el navegador. Empieza con un test que la personaliza (objetivos, método anticonceptivo, SOP, endometriosis, perimenopausia), muestra una portada con tarjetas adaptadas y un registro rápido de pocas preguntas al día. Colores lavanda, melocotón y menta, con un anillo del ciclo y un calendario donde cada día, pasado o futuro, se puede tocar para ver qué día del ciclo es, la fase estimada o el retraso, más una pestaña de patrones con gráficas por fase del ciclo y un informe imprimible en PDF. Al tocar un día se abre una hoja desde abajo con una luna que cambia de fase con el ciclo para la consulta.">
 <style>
 /* VOICE tender and close, for every age, never childish with the data
    IDEA a soft pocket moon: the cycle drawn as rounded petals around a moon face
@@ -172,6 +172,55 @@ main{padding-bottom:48px}
 .bars .tr i{display:block;height:100%;background:var(--peach);border-radius:7px}
 .bars .v{white-space:nowrap;font-weight:800;text-align:right}
 .kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}.kv b{text-align:right}
+/* patrones */
+:root{--viz:light-dark(#7558d8,#b39dff);--vizHi:light-dark(#2b1d5c,#f3eeff)}
+.psec{margin:36px 0 8px}.psec>h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 6px}
+.pins{display:grid;gap:8px;margin:14px 0 18px;padding:0;list-style:none}
+.pins li{background:var(--mint2);border-radius:20px;padding:12px 18px;font-weight:700}
+.pgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.pcard{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:18px 20px;position:relative}
+.pcard h3{margin:0;font-size:19px}.pcard .sub{font-size:14px;color:var(--mut);margin:2px 0 12px}
+.pch{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+.pch .yl{width:22px;display:flex;flex-direction:column;justify-content:space-between;font-size:13px;color:var(--mut);text-align:right;height:140px}
+.pcols{display:flex;align-items:flex-end;gap:2px;height:140px;border-bottom:1px solid var(--line);background:linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+.pcols span{flex:1;height:100%;display:flex;align-items:flex-end;cursor:default}
+.pcols i{display:block;width:100%;height:var(--h);min-height:2px;background:var(--viz);border-radius:4px 4px 0 0}
+.pcols span:hover i,.pcols span.on i{background:var(--vizHi)}
+.pcols span.e i{display:none}
+.pstr{display:flex;gap:2px;margin:6px 0 0 calc(var(--yw,22px) + 8px)}.pstr b{flex:1;height:8px;border-radius:3px}
+.pax{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin:4px 0 0 calc(var(--yw,22px) + 8px)}
+.pleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut);margin-top:10px}.pleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.ptt{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:6px 10px;border-radius:10px;white-space:nowrap;transform:translate(-50%,-100%);z-index:2}
+.pcard details{margin-top:10px}.pcard summary{cursor:pointer;font-size:14px;font-weight:800;color:var(--mut);min-height:32px}
+.ptab{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}.ptab th,.ptab td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right}.ptab th:first-child,.ptab td:first-child{text-align:left}
+.phm{display:grid;gap:3px;font-size:14px;margin-top:6px}.phm>div{display:contents}
+.phm .h{font-size:13px;color:var(--mut);font-weight:800;text-align:center;padding-bottom:4px}
+.phm .r{font-weight:700;padding-right:8px;align-self:center;overflow-wrap:anywhere}
+.phm .c{border-radius:8px;text-align:center;padding:8px 2px;font-weight:800;font-size:13px;white-space:nowrap}
+#printDoc{display:none}
+@media print{
+  @page{size:A4;margin:12mm 13mm 12mm}
+  html,body{background:#fff!important;color:#1d1440!important}
+  body>*:not(#printDoc){display:none!important}
+  #printDoc{display:block;font:10.5pt/1.45 Nunito,system-ui,sans-serif;color:#1d1440;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printDoc h1,#printDoc h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;margin:0}
+  #printDoc .ph{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2pt solid #2b1d5c;padding-bottom:8pt;margin-bottom:12pt}
+  #printDoc .lg{display:flex;align-items:center;gap:6pt;font:600 15pt Fredoka,sans-serif}.lg svg{width:22pt;height:22pt}
+  #printDoc h1{font-size:20pt;margin-top:4pt}
+  #printDoc .who{text-align:right;font-size:9.5pt;color:#4a3d7a}
+  #printDoc h2{font-size:12.5pt;margin:12pt 0 4pt;break-after:avoid}
+  #printDoc .figs4{display:grid;grid-template-columns:repeat(4,1fr);gap:6pt}
+  #printDoc .figs4 div{background:#ece5ff;border-radius:8pt;padding:7pt 9pt}
+  #printDoc .figs4 b{display:block;font:600 16pt Fredoka,sans-serif}#printDoc .figs4 span{font-size:8.5pt;color:#4a3d7a}
+  #printDoc table{width:100%;border-collapse:collapse;font-size:9.5pt;break-inside:avoid}
+  #printDoc th{text-align:left;font-size:8.5pt;color:#4a3d7a;border-bottom:1pt solid #2b1d5c;padding:3pt 5pt}
+  #printDoc td{border-bottom:.5pt solid #d8cff5;padding:2.6pt 5pt;vertical-align:middle}
+  #printDoc td.n,#printDoc th.n{text-align:right;white-space:nowrap}
+  #printDoc .bar{height:7pt;background:#ece5ff;border-radius:4pt;overflow:hidden;min-width:60pt}#printDoc .bar i{display:block;height:100%;border-radius:4pt}
+  #printDoc .two{display:grid;grid-template-columns:1fr 1fr;gap:0 14pt;align-items:start}
+  #printDoc .box{break-inside:avoid}
+  #printDoc .foot{margin-top:10pt;padding-top:6pt;border-top:.5pt solid #d8cff5;font-size:8.5pt;color:#4a3d7a}
+}
 .insight{background:var(--mint2);border-radius:20px;padding:12px 18px;margin:0 0 16px;font-weight:700}
 pre{white-space:pre-wrap;background:var(--lav2);border-radius:20px;padding:16px;font:14px/1.5 ui-monospace,Menlo,monospace;overflow-x:auto;margin:12px 0 0}
 .mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px}
@@ -221,7 +270,7 @@ pre{white-space:pre-wrap;background:var(--lav2);border-radius:20px;padding:16px;
       <div class="brand"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="38" cy="42" r="32" fill="#c8b6ff"/><circle cx="52" cy="34" r="26" fill="var(--lav2)"/><circle cx="62" cy="14" r="7" fill="#ff8f7a"/><circle cx="22" cy="44" r="3" fill="#2b1d5c"/><path d="M20 54q6 5 12 0" fill="none" stroke="#2b1d5c" stroke-width="3" stroke-linecap="round"/></svg><h1>ilargi</h1></div>
       <div class="hbtns"><button class="pill" id="privBtn"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Solo tuyo<span class="pl">&nbsp;· cifrado</span></button><button class="pill" id="lockBtn" hidden>Bloquear</button></div>
     </div>
-    <nav id="nav"><button data-v="hoy">Hoy</button><button data-v="calendario">Calendario</button><button data-v="informe">Informe</button><button data-v="ajustes">Ajustes</button></nav>
+    <nav id="nav"><button data-v="hoy">Hoy</button><button data-v="calendario">Calendario</button><button data-v="informe">Patrones</button><button data-v="ajustes">Ajustes</button></nav>
   </div>
 </header>
 <div class="sample" id="sample" hidden><div class="wrap"><span>Estás viendo <b>datos de ejemplo</b> inventados, que no se guardan. Haz el test y ilargi se prepara para ti.</span><button class="btn" id="startOwn">Hacer el test</button></div></div>
@@ -243,6 +292,8 @@ pre{white-space:pre-wrap;background:var(--lav2);border-radius:20px;padding:16px;
   <section class="view" id="v-informe" hidden><div class="wrap" id="report" style="padding-top:28px"></div></section>
   <section class="view" id="v-ajustes" hidden><div class="wrap" id="settings" style="padding-top:28px"></div></section>
 </main>
+
+<div id="printDoc" aria-hidden="true"></div>
 
 <div class="sheet" id="sheet" hidden>
   <div class="scrim" id="scrim"></div>
@@ -770,17 +821,105 @@ function summary(){
   out.push('','Datos registrados por la propia persona; no es un diagnóstico.');
   return{secs,cyc,top,insight,text:out.join('\n')};
 }
+/* ---------- patrones ---------- */
+const PHC={m:'var(--peach)',f:'var(--lav)',o:'var(--mint)',l:'#f2cf63',a:'var(--lav)',p:'#f2cf63'};
+const PHN={m:'Regla',f:'Folicular',o:'Ovulación',l:'Lútea',a:'Resto del ciclo',p:'Semana antes'};
+const PHA={m:'la regla',f:'la fase folicular',o:'los días de ovulación',l:'la fase lútea',a:'el resto del ciclo',p:'la semana antes de la regla'};
+const nf=(v,d)=>v.toFixed(d).replace('.',',');
+const PM=[
+ {k:'energia',n:'Energía',sub:'Media de 1 (muy baja) a 5 (muy alta)',max:5,d:.6,f:v=>nf(v,1),say:(lo,a,hi,b)=>`Tu energía es más baja en ${lo} (${a}) que en ${hi} (${b}), de 1 a 5.`},
+ {k:'dolor',n:'Dolor',sub:'Media de 0 a 10',max:10,d:1.5,f:v=>nf(v,1),say:(lo,a,hi,b)=>`El dolor se concentra en ${hi} (${b} de 10 de media) y baja en ${lo} (${a}).`},
+ {k:'estres',n:'Estrés',sub:'Media de 1 (nada) a 5 (mucho)',max:5,d:.6,f:v=>nf(v,1),say:(lo,a,hi,b)=>`Tu estrés sube en ${hi} (${b}) y baja en ${lo} (${a}), de 1 a 5.`},
+ {k:'suenoH',n:'Horas de sueño',sub:'Media de horas dormidas',max:0,d:.7,f:v=>nf(v,1)+' h',say:(lo,a,hi,b)=>`Duermes menos en ${lo} (${a}) que en ${hi} (${b}).`},
+ {k:'sofocos',n:'Sofocos',sub:'Media de sofocos al día',max:0,d:1.5,f:v=>nf(v,1),say:(lo,a,hi,b)=>`Tienes más sofocos en ${hi} (${b} al día) que en ${lo} (${a}).`}];
+function cycleDays(){
+  const out=[],st=A.st,t=today(),anti=has('anti');
+  for(const k of Object.keys(S.logs)){const d=pd(k);if(d>t)continue;let s=null,nx=null;
+    for(let i=st.length-1;i>=0;i--)if(st[i]<=d){s=st[i];nx=st[i+1]||null;break}
+    if(!s)continue;const cd=diff(d,s)+1,len=nx?diff(nx,s):A.L;if(cd>45)continue;
+    const L=S.logs[k],per=(L.flow||0)>=1||cd<=Math.min(A.plen,len);let ph;
+    if(anti)ph=per?'m':(len-cd)<7&&cd<=len?'p':'a';
+    else{const ov=len-13;ph=per?'m':Math.abs(cd-ov)<=1?'o':cd<ov?'f':'l'}
+    out.push({cd,ph,L})}
+  return out}
+function phaseAtCd(cd){const len=A.L;if(cd<=A.plen)return 'm';if(has('anti'))return len-cd<7?'p':'a';const ov=len-13;return Math.abs(cd-ov)<=1?'o':cd<ov?'f':'l'}
+function patternsHTML(){
+  const days=cycleDays(),phs=has('anti')?['m','a','p']:['m','f','o','l'],ins=[],cards=[];
+  if(days.length<10)return `<section class="psec"><h2>Tus patrones</h2><p class="note">Cuando lleves unas semanas anotando (energía, sueño, dolor, síntomas…), aquí verás cómo cambian a lo largo de tu ciclo.</p></section>`;
+  const span=Math.min(40,Math.max(A.L,...days.map(x=>x.cd)));
+  for(const m of PM){if(m.k==='sofocos'&&!has('peri'))continue;
+    const ds=days.filter(x=>typeof x.L[m.k]==='number');if(ds.length<6)continue;
+    const byCd=Array.from({length:span},()=>[0,0]),byPh={};ds.forEach(x=>{if(x.cd<=span){byCd[x.cd-1][0]+=x.L[m.k];byCd[x.cd-1][1]++}const q=byPh[x.ph]||(byPh[x.ph]=[0,0]);q[0]+=x.L[m.k];q[1]++});
+    const avg=byCd.map(([a,n])=>n?a/n:null),mx=m.max||Math.max(1,...avg.filter(v=>v!=null))*1.1;
+    const pa=phs.filter(p=>byPh[p]&&byPh[p][1]>=2).map(p=>[p,byPh[p][0]/byPh[p][1],byPh[p][1]]);
+    if(pa.length>=2){const lo=pa.reduce((a,b)=>b[1]<a[1]?b:a),hi=pa.reduce((a,b)=>b[1]>a[1]?b:a);if(hi[1]-lo[1]>=m.d)ins.push(m.say(PHA[lo[0]],m.f(lo[1]),PHA[hi[0]],m.f(hi[1])))}
+    const ticks=[1,7,14,21,28,35].filter(x=>x<=span);
+    cards.push(`<div class="pcard"><h3>${m.n}</h3><p class="sub">${m.sub}, según el día del ciclo · ${pl(ds.length,'día anotado','días anotados')}</p>
+      <div class="pch" role="img" aria-label="${m.n} media por día del ciclo"><div class="yl"><span>${m.max?m.max:nf(mx,0)}</span><span>0</span></div>
+      <div class="pcols">${avg.map((v,i)=>`<span class="${v==null?'e':''}" data-t="Día ${i+1} · ${v==null?'sin datos':m.f(v)+' ('+pl(byCd[i][1],'día','días')+')'}"><i style="--h:${v==null?0:Math.max(2,v/mx*100)}%"></i></span>`).join('')}</div></div>
+      <div class="pstr">${avg.map((_,i)=>`<b style="background:${PHC[phaseAtCd(i+1)]}"></b>`).join('')}</div>
+      <div class="pax">${ticks.map(x=>`<span>día ${x}</span>`).join('')}</div>
+      <details><summary>Ver en tabla</summary><table class="ptab"><thead><tr><th>Fase</th><th>Media</th><th>Días</th></tr></thead><tbody>${phs.map(p=>`<tr><td>${PHN[p]}</td><td>${byPh[p]?m.f(byPh[p][0]/byPh[p][1]):'—'}</td><td>${byPh[p]?byPh[p][1]:0}</td></tr>`).join('')}</tbody></table></details></div>`)}
+  /* síntomas y ánimo por fase */
+  const phDays={};days.forEach(x=>phDays[x.ph]=(phDays[x.ph]||0)+1);
+  const cnt={};days.forEach(x=>['sint','dig','animo'].forEach(f=>(x.L[f]||[]).forEach(v=>{const c=cnt[v]||(cnt[v]={t:0,mood:f==='animo'});c.t++;c[x.ph]=(c[x.ph]||0)+1})));
+  const top=Object.entries(cnt).filter(([,c])=>c.t>=3).sort((a,b)=>b[1].t-a[1].t).slice(0,8);
+  top.forEach(([v,c])=>{const rs=phs.filter(p=>phDays[p]>=3).map(p=>[p,(c[p]||0)/phDays[p]]).sort((a,b)=>b[1]-a[1]);if(!rs.length)return;const best=rs[0],second=rs[1]?rs[1][1]:0;
+    const base=c.t/days.length,pct=Math.round(best[1]*100);
+    if(best[1]>=.5&&best[1]>=base*1.5&&best[1]>=second*1.4+.05&&ins.length<5)ins.push(c.mood?`En ${PHA[best[0]]} sueles sentirte «${v.toLowerCase()}» (${pct} % de esos días).`:`«${v}» aparece sobre todo en ${PHA[best[0]]}: ${pct} % de esos días.`)});
+  if(top.length){const cols=phs.filter(p=>phDays[p]);
+    cards.push(`<div class="pcard"><h3>Síntomas y ánimo por fase</h3><p class="sub">Porcentaje de días de cada fase en que lo anotaste</p>
+      <div class="phm" style="grid-template-columns:minmax(6em,1.3fr) repeat(${cols.length},minmax(0,1fr))"><div><span></span>${cols.map(p=>`<span class="h">${PHN[p]}</span>`).join('')}</div>
+      ${top.map(([v,c])=>`<div><span class="r">${esc(v)}</span>${cols.map(p=>{const r=Math.round((c[p]||0)/phDays[p]*100);return `<span class="c" style="background:color-mix(in oklab,var(--viz) ${Math.round(r*.9)}%,var(--lav2));color:${r>=70?'#fff':'var(--ink)'}" title="${esc(v)} · ${PHN[p]}: ${r} %">${r} %</span>`}).join('')}</div>`).join('')}</div></div>`)}
+  const leg=`<div class="pleg">${phs.map(p=>`<span><i style="background:${PHC[p]}"></i>${PHN[p]}</span>`).join('')}<span>Las fases son estimadas</span></div>`;
+  return `<section class="psec"><h2>Tus patrones</h2><p class="note">Medias a partir de lo que has anotado en ${pl(days.length,'día','días')}. Son tuyas, no un diagnóstico.</p>
+    ${ins.length?`<ul class="pins">${ins.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="note">Aún no veo diferencias claras entre fases. Cuantos más días anotes, más fino será.</p>'}
+    ${cards.length?`<div class="pgrid2">${cards.join('')}</div>${leg}`:''}</section>`}
+function bindPatterns(root){root.querySelectorAll('.pch').forEach(ch=>{const tt=document.createElement('div');tt.className='ptt';tt.hidden=true;ch.appendChild(tt);
+  const show=sp=>{ch.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));if(!sp){tt.hidden=true;return}sp.classList.add('on');tt.textContent=sp.dataset.t;tt.hidden=false;
+    const r=sp.getBoundingClientRect(),c=ch.getBoundingClientRect();let x=r.left+r.width/2-c.left;const w=tt.offsetWidth/2;x=Math.max(w,Math.min(c.width-w,x));tt.style.left=x+'px';tt.style.top='-6px'};
+  const cols=ch.querySelector('.pcols');
+  cols.addEventListener('pointermove',e=>{const sp=document.elementFromPoint(e.clientX,e.clientY);show(sp&&sp.closest('.pcols span'))});
+  cols.addEventListener('pointerdown',e=>{const sp=e.target.closest('span');show(sp)});
+  ch.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')show(null)})})}
+/* ---------- informe para imprimir o guardar en PDF ---------- */
+function printHTML(){
+  const R=summary(),P=S.profile,t=today(),days=cycleDays(),phs=has('anti')?['m','a','p']:['m','f','o','l'];
+  const age=(AGES.find(a=>a[0]===P.age)||[])[1],mods=MODS.filter(m=>P.modules.includes(m.id)).map(m=>m.name);
+  const fl=d=>(S.logs[ymd(d)]||{}).flow||0;
+  const cyc=A.st.slice(-7).map((s0,i,arr)=>{const nx=A.st[A.st.indexOf(s0)+1];let pd_=0;while(pd_<15&&fl(add(s0,pd_))>=1)pd_++;
+    const pains=[];for(let j=0;j<pd_;j++){const v=(S.logs[ymd(add(s0,j))]||{}).dolor;if(v!=null)pains.push(v)}
+    return{s:s0,len:nx?diff(nx,s0):null,per:pd_,pain:pains.length?mean(pains):null}}).reverse();
+  const mx=Math.max(35,...cyc.map(c=>c.len||0));
+  const meas=PM.filter(m=>(m.k!=='sofocos'||has('peri'))&&days.filter(x=>typeof x.L[m.k]==='number').length>=6).map(m=>{const by={};days.forEach(x=>{const v=x.L[m.k];if(typeof v!=='number')return;const q=by[x.ph]||(by[x.ph]=[0,0]);q[0]+=v;q[1]++});return[m,by]});
+  const tm=R.top.length?R.top[0][1]:1;
+  const logo='<svg viewBox="0 0 80 80"><circle cx="38" cy="42" r="32" fill="#c8b6ff"/><circle cx="52" cy="34" r="26" fill="#ece5ff"/><circle cx="62" cy="14" r="7" fill="#ff8f7a"/><circle cx="22" cy="44" r="3" fill="#2b1d5c"/><path d="M20 54q6 5 12 0" fill="none" stroke="#2b1d5c" stroke-width="3" stroke-linecap="round"/></svg>';
+  return `<div class="ph"><div><div class="lg">${logo}ilargi</div><h1>Resumen del ciclo</h1></div><div class="who">${P.name?'Nombre: <b>'+esc(P.name)+'</b><br>':''}${age?'Edad: '+esc(age)+'<br>':''}${mods.length?'Seguimiento: '+esc(mods.join(', '))+'<br>':''}Generado el ${esc(fd(t,{day:'numeric',month:'long',year:'numeric'}))}</div></div>
+  <div class="figs4"><div><b>${A.cycles.length?Math.round(A.avg)+' días':'—'}</b><span>duración media del ciclo</span></div><div><b>${A.cycles.length>1?'± '+nf(A.sd,1):'—'}</b><span>variación entre ciclos (días)</span></div><div><b>${A.plen} días</b><span>de regla de media</span></div><div><b>${A.last?esc(fd(A.last,{day:'numeric',month:'short'})):'—'}</b><span>inicio de la última regla</span></div></div>
+  ${cyc.length?`<div class="box"><h2>Ciclos recientes</h2><table><thead><tr><th>Inicio</th><th class="n">Duración</th><th></th><th class="n">Días de regla</th>${cyc.some(c=>c.pain!=null)?'<th class="n">Dolor medio en la regla</th>':''}</tr></thead><tbody>${cyc.map(c=>`<tr><td>${esc(fd(c.s,{day:'numeric',month:'short',year:'numeric'}))}</td><td class="n">${c.len?c.len+' días':'en curso'}</td><td style="width:38%"><div class="bar"><i style="width:${(c.len||diff(t,c.s)+1)/mx*100}%;background:${c.len?'#ff8f7a':'#ffc9bd'}"></i></div></td><td class="n">${c.per||'—'}</td>${cyc.some(x=>x.pain!=null)?`<td class="n">${c.pain!=null?nf(c.pain,1)+' / 10':'—'}</td>`:''}</tr>`).join('')}</tbody></table></div>`:''}
+  ${meas.length?`<div class="box"><h2>Cómo cambia a lo largo del ciclo</h2><table><thead><tr><th>Media por fase (estimada)</th>${phs.map(p=>`<th class="n">${PHN[p]}</th>`).join('')}</tr></thead><tbody>${meas.map(([m,by])=>`<tr><td>${m.n} <span style="color:#4a3d7a;font-size:8.5pt">(${esc(m.sub.toLowerCase())})</span></td>${phs.map(p=>`<td class="n">${by[p]?m.f(by[p][0]/by[p][1]):'—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}
+  <div class="two">
+  ${R.top.length?`<div class="box"><h2>Síntomas más frecuentes</h2><table><tbody>${R.top.map(([a,b])=>`<tr><td>${esc(a)}</td><td style="width:45%"><div class="bar"><i style="width:${b/tm*100}%;background:#7558d8"></i></div></td><td class="n">${pl(b,'día','días')}</td></tr>`).join('')}</tbody></table></div>`:''}
+  ${R.secs.slice(1).map(x=>`<div class="box"><h2>${esc(x.t)}</h2><table><tbody>${x.rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>`).join('')}
+  </div>
+  <p class="foot">Datos anotados por la propia persona en ilargi. Las fases y fechas fértiles son estimaciones. Este resumen no es un diagnóstico ni un informe médico.</p>`}
+function printReport(msg){const d=$('printDoc');d.innerHTML=printHTML();
+  const done=()=>{d.innerHTML='';removeEventListener('afterprint',done)};addEventListener('afterprint',done);
+  try{window.print()}catch(e){msg.textContent='Desde aquí no se puede imprimir. Ábrelo en la app instalada.'}}
 function renderReport(){
   const R=summary(),mx=Math.max(40,...R.cyc.map(c=>c.len)),tm=R.top.length?R.top[0][1]:1;
   $('report').innerHTML=`<h2 style="font-size:clamp(30px,4vw,42px);line-height:1.05">${A.cycles.length?`Tu ciclo dura unos ${Math.round(A.avg)} días`:'Aún no hay ciclos completos'}</h2>
   <div class="figs"><div><b>${A.cycles.length?Math.round(A.avg)+' d':'—'}</b><span>ciclo medio</span></div><div><b>${A.cycles.length>1?'± '+A.sd.toFixed(1):'—'}</b><span>variación (días)</span></div><div><b>${A.plen} d</b><span>de regla</span></div><div><b>${Object.keys(S.logs).length}</b><span>días con registro</span></div></div>
-  ${R.insight?`<p class="insight">${esc(R.insight)}</p>`:''}
+  ${patternsHTML()}
+  <h2 style="font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:36px 0 12px">Para tu consulta</h2>
   <div class="cols"><div class="panel"><h3>Duración de cada ciclo</h3>${R.cyc.length?`<div class="bars">${R.cyc.map(c=>`<span>${fd(c.start)}</span><span class="tr"><i style="width:${c.len/mx*100}%"></i></span><span class="v">${c.len} d</span>`).join('')}</div>`:'<p class="note">Aparecerá cuando registres dos reglas.</p>'}
   <h3 style="margin-top:20px">Lo que más notas</h3>${R.top.length?`<div class="bars">${R.top.map(([a,b])=>`<span>${esc(a)}</span><span class="tr"><i style="width:${b/tm*100}%;background:var(--lav)"></i></span><span class="v">${b} d</span>`).join('')}</div>`:'<p class="note">Sin síntomas anotados.</p>'}</div>
   ${R.secs.slice(1).map(s=>`<div class="panel mod"><h3>${esc(s.t)}</h3>${s.rows.map(r=>`<div class="kv"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')}</div>`).join('')}</div>
-  <div class="panel"><h3>Resumen para tu médica</h3><p class="note" style="margin:4px 0 0">Cópialo y pégalo en un correo o en tus notas para la consulta.</p>
-  <p style="margin:12px 0 0"><button class="btn" id="copyR">Copiar resumen</button> <span class="note" id="copyMsg"></span></p><pre>${esc(R.text)}</pre></div>`;
+  <div class="panel"><h3>Resumen para tu consulta</h3><p class="note" style="margin:4px 0 0">Llévalo a la consulta en PDF o en papel, o cópialo como texto para un correo o tus notas.</p>
+  <p style="margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button class="btn" id="printR">Imprimir o guardar PDF</button><button class="btn ghost" id="copyR">Copiar como texto</button> <span class="note" id="copyMsg"></span></p><pre>${esc(R.text)}</pre></div>`;
   $('copyR').onclick=()=>copy(R.text,$('copyMsg'));
+  $('printR').onclick=()=>{$('copyMsg').textContent='';printReport($('copyMsg'))};
+  bindPatterns($('report'));
 }
 function copy(text,msg){const no=()=>msg.textContent='No se pudo copiar: selecciona el texto y cópialo a mano.';try{navigator.clipboard.writeText(text).then(()=>msg.textContent='Copiado.',no)}catch(e){no()}}
 

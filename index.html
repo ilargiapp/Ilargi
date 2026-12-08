@@ -13,6 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="ilargi">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>ilargi</title>
+<script src="i18n.js"></script>
 <meta name="claude:search" content="ilargi, una app tierna de seguimiento del ciclo menstrual que cifra los datos con un código y los guarda solo en el navegador. Empieza con un test que la personaliza (objetivos, método anticonceptivo, SOP, endometriosis, perimenopausia), muestra una portada con tarjetas adaptadas y un registro rápido de pocas preguntas al día. Colores lavanda, melocotón y menta, con un anillo del ciclo y un calendario donde cada día, pasado o futuro, se puede tocar para ver qué día del ciclo es, la fase estimada o el retraso, más una pestaña de patrones con gráficas por fase del ciclo y un informe imprimible en PDF. Al tocar un día se abre una hoja desde abajo con una luna que cambia de fase con el ciclo para la consulta.">
 <style>
 /* VOICE tender and close, for every age, never childish with the data
@@ -136,7 +137,8 @@ summary small{font-weight:700;color:var(--mut);font-size:14px;margin-left:8px;fo
 .seg button.on,.chips button.on,.tog.on{background:var(--btn);border-color:var(--btn);color:var(--btnInk)}
 .seg.flow button.on{background:var(--peach);border-color:var(--peach);color:#2b1d5c}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
-input[type=number],input[type=text],input[type=date],input[type=password],select,textarea{font-size:16px;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:10px 14px;min-height:46px;width:100%;max-width:22em}
+input[type=number],.langrow{display:flex;align-items:center;gap:10px;margin-top:12px}.langrow svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--mut);stroke-width:1.8}.langrow select{width:auto;font-weight:700;color:var(--ink)}
+input[type=text],input[type=date],input[type=password],select,textarea{font-size:16px;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:10px 14px;min-height:46px;width:100%;max-width:22em}
 textarea{max-width:none;min-height:80px;resize:vertical}
 input[type=range]{width:100%;accent-color:var(--peach);height:44px}
 .rng{display:flex;gap:12px;align-items:center}.rng output{font-weight:800;font-size:20px;min-width:5em;white-space:nowrap}
@@ -334,6 +336,7 @@ pre{white-space:pre-wrap;background:var(--lav2);border-radius:20px;padding:16px;
     <li><b>Ni siquiera nosotras podemos verlos.</b> No guardamos tu código, así que si lo olvidas no hay forma de recuperar los datos.</li>
   </ul>
   <p class="note" id="privSample"></p>
+  <div id="privLang"></div>
   <p class="note"><button class="lnk" id="privLegal" type="button">Leer la política de privacidad y el aviso legal completos</button></p>
   <div><button class="btn" id="privX">Entendido</button></div>
 </div></div>
@@ -380,7 +383,8 @@ const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const diff=(a,b)=>Math.round((a-b)/864e5);
 const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
-const fd=(d,o)=>d.toLocaleDateString('es-ES',o||{day:'numeric',month:'short'});
+const tt=x=>window.I18N?I18N.tr(x):x;
+const fd=(d,o)=>window.I18N?I18N.fd(d,o):d.toLocaleDateString('es-ES',o||{day:'numeric',month:'short'});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
 const $=id=>document.getElementById(id);
@@ -635,7 +639,7 @@ function renderHero(){
 }
 function renderFY(){
   const t=today(),k=ymd(t),L=S.logs[k]||{},P=S.profile,c=[];
-  if(has('anti')&&DAILY[P.method])c.push(`<div class="card ${L.toma?'mint':'butter'}"><h3>${esc(P.method)}</h3><p>${L.toma?'Hoy ya está. ¡Bien!':'¿Te has acordado de '+DAILY[P.method]+' hoy?'}</p><div class="acts"><button class="sb ${L.toma?'alt':''}" data-q="toma">${L.toma?'Deshacer':'Sí, ya está'}</button></div></div>`);
+  if(has('anti')&&DAILY[P.method])c.push(`<div class="card ${L.toma?'mint':'butter'}"><h3>${esc(P.method)}</h3><p>${L.toma?'Hoy ya está. ¡Bien!':('¿Te has acordado de '+DAILY[P.method]+' hoy?').replace('de el ','del ')}</p><div class="acts"><button class="sb ${L.toma?'alt':''}" data-q="toma">${L.toma?'Deshacer':'Sí, ya está'}</button></div></div>`);
   if(A.last){
     if(A.late>0)c.push(`<div class="card peach"><h3>Tu regla se retrasa ${pl(A.late,'día','días')}</h3><p>Es normal que varíe un poco: el estrés, viajar o dormir mal la mueven. Si te preocupa, puedes hacerte un test o hablar con tu médica.</p><div class="acts"><button class="sb" data-q="flow">Me ha bajado</button></div></div>`);
     else if(!L.flow&&A.due<=2)c.push(`<div class="card peach"><h3>Puede que te baje pronto</h3><p>Lleva algo encima por si acaso. Cuando llegue, me lo cuentas con un toque.</p><div class="acts"><button class="sb" data-q="flow">Me ha bajado</button></div></div>`);
@@ -647,7 +651,7 @@ function renderFY(){
       :`<div class="card mint"><h3>Tus próximos días fértiles</h3><div class="v">${fd(add(ov,-5))} – ${fd(add(ov,1))}</div><p>Ovulación estimada hacia el ${fd(ov,{day:'numeric',month:'long'})}.</p></div>`)}
   if(has('peri'))c.push(`<div class="card butter"><h3>Sofocos hoy</h3><div class="cnt"><button class="sb n alt" data-q="sof:-1" aria-label="Uno menos">−</button><b>${L.sofocos||0}</b><button class="sb n" data-q="sof:1" aria-label="Uno más">+</button></div></div>`);
   if(has('sop')&&A.last)c.push(A.cd>35?`<div class="card butter"><h3>Este ciclo va largo: día ${A.cd}</h3><p>Con SOP es frecuente. Si pasan más de 3 meses sin regla, coméntalo con tu médica.</p></div>`:`<div class="card"><h3>Tus ciclos con SOP</h3><p>Como pueden variar, te muestro la próxima regla como un rango de fechas, no como un día exacto.</p></div>`);
-  if(A.last)c.push(`<div class="card"><h3>Próxima regla</h3><div class="v">${A.late>0?'Con retraso':nextTxt()}</div><p>${A.cycles.length>1?'Tus ciclos duran unos '+Math.round(A.avg)+' días (± '+A.sd.toFixed(1)+').':'Con un par de reglas más, afino la predicción.'}</p></div>`);
+  if(A.last)c.push(`<div class="card"><h3>Próxima regla</h3><div class="v">${A.late>0?'Con retraso':nextTxt()}</div><p>${A.cycles.length>1?'Tus ciclos duran unos '+Math.round(A.avg)+' días (± '+nf(A.sd,1)+').':'Con un par de reglas más, afino la predicción.'}</p></div>`);
   if(P.age==='<16')c.push(`<div class="card lav"><h3>Un secreto</h3><p>Los primeros años es muy normal que la regla vaya y venga sin avisar. No te preocupes si no cuadra con las fechas.</p></div>`);
   if(has('anti'))c.push(`<div class="card"><h3>Sobre tu método</h3><p>ilargi te ayuda a no olvidarte, pero no calcula días sin riesgo de embarazo.</p></div>`);
   $('fy').innerHTML=c.join('');
@@ -717,7 +721,7 @@ let CQ=[],cqi=0;
 function checkQs(){
   const P=S.profile,L=S.logs[ymd(today())]||{},q=[],inF=A&&A.fert&&A.fert.has(ymd(today()));
   q.push({k:'flow',t:'¿Has sangrado hoy?',type:'one',opts:[['No',0],['Un poco (manchado)',1],['Ligero',2],['Medio',3],['Abundante',4]]});
-  if(has('anti')&&DAILY[P.method])q.push({k:'toma',t:`¿Te has acordado de ${DAILY[P.method]}?`,type:'bool'});
+  if(has('anti')&&DAILY[P.method])q.push({k:'toma',t:`¿Te has acordado de ${DAILY[P.method]}?`.replace('de el ','del '),type:'bool'});
   if(has('endo'))q.push({k:'dolor',t:'¿Cuánto te duele hoy?',sub:'0 es nada y 10 el peor dolor que imagines.',type:'scale'});
   q.push({k:'animo',t:'¿Cómo te sientes?',sub:'Puedes elegir varias.',type:'many',opts:ANIMO});
   if(has('emb')&&inF)q.push({k:'lh',t:'¿Te has hecho un test de ovulación?',type:'one',opts:[['No me lo he hecho',0],['Negativo',1],['Positivo',2]]});
@@ -763,7 +767,7 @@ const DESC={flow:['Sangrado',v=>FLOW[v]],toma:['Toma del método',yes],dolor:['D
 function renderCal(){
   A=analyse();const t=today(),y=month.getFullYear(),m=month.getMonth();
   {const mt=fd(month,{month:'long',year:'numeric'});$('mTitle').textContent=mt.charAt(0).toUpperCase()+mt.slice(1)}
-  let h=['L','M','X','J','V','S','D'].map(w=>`<div class="wd">${w}</div>`).join('');
+  let h=[0,1,2,3,4,5,6].map(i=>fd(new Date(2024,0,1+i),{weekday:'narrow'})).map(w=>`<div class="wd">${w}</div>`).join('');
   const off=(month.getDay()+6)%7,n=new Date(y,m+1,0).getDate();
   for(let i=0;i<off;i++)h+='<button class="out" tabindex="-1" aria-hidden="true"></button>';
   for(let i=1;i<=n;i++){const d=new Date(y,m,i),k=ymd(d),L=S.logs[k]||{},c=[];
@@ -796,20 +800,20 @@ $('nextM').onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1)
 function summary(){
   A=analyse();const t=today(),logs=S.logs,keys=Object.keys(logs).filter(k=>pd(k)<=t).sort(),out=[],secs=[];
   const lastN=n=>keys.filter(k=>diff(t,pd(k))<n),avgOf=(ks,f)=>{const v=ks.map(k=>logs[k][f]).filter(x=>x!=null);return v.length?mean(v):null};
-  const cyc=A.cycles.slice(-8),fx=(v,d,u)=>v==null?'—':v.toFixed(d)+(u||'');
-  secs.push({t:'Ciclo',rows:[['Ciclos completos registrados',A.cycles.length],['Duración media del ciclo',A.cycles.length?Math.round(A.avg)+' días':'—'],['Variación',A.cycles.length>1?'± '+A.sd.toFixed(1)+' días':'—'],['Días de regla (media)',A.plen],['Última regla',A.last?fd(A.last,{day:'numeric',month:'long'}):'—']]});
+  const cyc=A.cycles.slice(-8),fx=(v,d,u)=>v==null?'—':nf(v,d)+(u||'');
+  secs.push({t:'Ciclo',rows:[['Ciclos completos registrados',A.cycles.length],['Duración media del ciclo',A.cycles.length?Math.round(A.avg)+' días':'—'],['Variación',A.cycles.length>1?'± '+nf(A.sd,1)+' días':'—'],['Días de regla (media)',A.plen],['Última regla',A.last?fd(A.last,{day:'numeric',month:'long'}):'—']]});
   const cnt={};keys.forEach(k=>['sint','dig'].forEach(f=>(logs[k][f]||[]).forEach(s=>cnt[s]=(cnt[s]||0)+1)));
   const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,6);
   if(has('anti')){const l=lastN(28);secs.push({t:'Anticoncepción · '+S.profile.method,rows:[['Tomas registradas (28 días)',l.filter(k=>logs[k].toma).length],['Días con incidencias (28 días)',l.filter(k=>(logs[k].antiEv||[]).length).length]]})}
   if(has('emb')){const pos=keys.filter(k=>logs[k].lh===2).map(k=>fd(pd(k)));secs.push({t:'Búsqueda de embarazo',rows:[['Días con LH positivo',pos.slice(-4).join(', ')||'—'],['Días con temperatura anotada',keys.filter(k=>logs[k].temp).length],['Relaciones en la ventana fértil actual',keys.filter(k=>logs[k].rel&&A.fert.has(k)).length]]})}
   if(has('sop')){const w=keys.filter(k=>logs[k].peso);secs.push({t:'SOP',rows:[['Ciclos de más de 35 días',A.cycles.filter(c=>c.len>35).length],['Peso más reciente',w.length?logs[w[w.length-1]].peso+' kg':'—'],['Medicación anotada',[...new Set(keys.map(k=>logs[k].medic).filter(Boolean))].join('; ')||'—']]})}
   if(has('endo')){const ds=keys.filter(k=>logs[k].dolor!=null),per=ds.filter(k=>(logs[k].flow||0)>=1);
-    secs.push({t:'Endometriosis',rows:[['Dolor medio en días de regla',per.length?mean(per.map(k=>logs[k].dolor)).toFixed(1)+' / 10':'—'],['Días con dolor 7 o más',ds.filter(k=>logs[k].dolor>=7).length],['Días que faltó al trabajo o estudios',keys.filter(k=>(logs[k].impacto||[]).includes('Falté al trabajo/estudios')).length],['Días con impacto en la vida diaria',keys.filter(k=>(logs[k].impacto||[]).length).length],['Analgésicos anotados',[...new Set(keys.map(k=>logs[k].analg).filter(Boolean))].join('; ')||'—']]})}
-  if(has('peri')){const l=lastN(30),s=l.filter(k=>logs[k].sofocos!=null);secs.push({t:'Perimenopausia (30 días)',rows:[['Sofocos por día (media)',s.length?mean(s.map(k=>logs[k].sofocos)).toFixed(1):'—'],['Noches con sudores',l.filter(k=>logs[k].sudores).length],['Ciclos de más de 38 días',A.cycles.filter(c=>c.len>38).length]]})}
+    secs.push({t:'Endometriosis',rows:[['Dolor medio en días de regla',per.length?nf(mean(per.map(k=>logs[k].dolor)),1)+' / 10':'—'],['Días con dolor 7 o más',ds.filter(k=>logs[k].dolor>=7).length],['Días que faltó al trabajo o estudios',keys.filter(k=>(logs[k].impacto||[]).includes('Falté al trabajo/estudios')).length],['Días con impacto en la vida diaria',keys.filter(k=>(logs[k].impacto||[]).length).length],['Analgésicos anotados',[...new Set(keys.map(k=>logs[k].analg).filter(Boolean))].join('; ')||'—']]})}
+  if(has('peri')){const l=lastN(30),s=l.filter(k=>logs[k].sofocos!=null);secs.push({t:'Perimenopausia (30 días)',rows:[['Sofocos por día (media)',s.length?nf(mean(s.map(k=>logs[k].sofocos)),1):'—'],['Noches con sudores',l.filter(k=>logs[k].sudores).length],['Ciclos de más de 38 días',A.cycles.filter(c=>c.len>38).length]]})}
   let insight='';
   if(secOn('cuerpo')||secOn('habitos')){const l=lastN(30),per=l.filter(k=>(logs[k].flow||0)>=1),rest=l.filter(k=>!(logs[k].flow>=1));
     const eP=avgOf(per,'energia'),eR=avgOf(rest,'energia');
-    if(eP!=null&&eR!=null&&eR-eP>=0.5)insight=`Tu energía baja de media ${(eR-eP).toFixed(1)} puntos (de 5) en los días de regla.`;
+    if(eP!=null&&eR!=null&&eR-eP>=0.5)insight=`Tu energía baja de media ${nf(eR-eP,1)} puntos (de 5) en los días de regla.`;
     secs.push({t:'Cuerpo y hábitos (30 días)',rows:[['Horas de sueño (media)',fx(avgOf(l,'suenoH'),1,' h')],['Energía (1 a 5)',fx(avgOf(l,'energia'),1)],['Estrés (1 a 5)',fx(avgOf(l,'estres'),1)],['Días con ejercicio',l.filter(k=>(logs[k].ejer||[]).some(x=>x!=='Descanso')).length],['Días con alcohol',l.filter(k=>logs[k].alcohol>1).length]]})}
   const meds=[...new Set(keys.map(k=>logs[k].meds).filter(Boolean))];
   if(meds.length)secs.push({t:'Medicación y suplementos',rows:[['Anotados',meds.join('; ')]]});
@@ -825,7 +829,7 @@ function summary(){
 const PHC={m:'var(--peach)',f:'var(--lav)',o:'var(--mint)',l:'#f2cf63',a:'var(--lav)',p:'#f2cf63'};
 const PHN={m:'Regla',f:'Folicular',o:'Ovulación',l:'Lútea',a:'Resto del ciclo',p:'Semana antes'};
 const PHA={m:'la regla',f:'la fase folicular',o:'los días de ovulación',l:'la fase lútea',a:'el resto del ciclo',p:'la semana antes de la regla'};
-const nf=(v,d)=>v.toFixed(d).replace('.',',');
+function nf(v,d){return v.toLocaleString(window.I18N?I18N.numLoc:'es-ES',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:false})}
 const PM=[
  {k:'energia',n:'Energía',sub:'Media de 1 (muy baja) a 5 (muy alta)',max:5,d:.6,f:v=>nf(v,1),say:(lo,a,hi,b)=>`Tu energía es más baja en ${lo} (${a}) que en ${hi} (${b}), de 1 a 5.`},
  {k:'dolor',n:'Dolor',sub:'Media de 0 a 10',max:10,d:1.5,f:v=>nf(v,1),say:(lo,a,hi,b)=>`El dolor se concentra en ${hi} (${b} de 10 de media) y baja en ${lo} (${a}).`},
@@ -885,7 +889,7 @@ function bindPatterns(root){root.querySelectorAll('.pch').forEach(ch=>{const tt=
 /* ---------- informe para imprimir o guardar en PDF ---------- */
 function printHTML(){
   const R=summary(),P=S.profile,t=today(),days=cycleDays(),phs=has('anti')?['m','a','p']:['m','f','o','l'];
-  const age=(AGES.find(a=>a[0]===P.age)||[])[1],mods=MODS.filter(m=>P.modules.includes(m.id)).map(m=>m.name);
+  const age=(AGES.find(a=>a[0]===P.age)||[])[1],mods=MODS.filter(m=>P.modules.includes(m.id)).map(m=>tt(m.name));
   const fl=d=>(S.logs[ymd(d)]||{}).flow||0;
   const cyc=A.st.slice(-7).map((s0,i,arr)=>{const nx=A.st[A.st.indexOf(s0)+1];let pd_=0;while(pd_<15&&fl(add(s0,pd_))>=1)pd_++;
     const pains=[];for(let j=0;j<pd_;j++){const v=(S.logs[ymd(add(s0,j))]||{}).dolor;if(v!=null)pains.push(v)}
@@ -909,7 +913,7 @@ function printReport(msg){const d=$('printDoc');d.innerHTML=printHTML();
 function renderReport(){
   const R=summary(),mx=Math.max(40,...R.cyc.map(c=>c.len)),tm=R.top.length?R.top[0][1]:1;
   $('report').innerHTML=`<h2 style="font-size:clamp(30px,4vw,42px);line-height:1.05">${A.cycles.length?`Tu ciclo dura unos ${Math.round(A.avg)} días`:'Aún no hay ciclos completos'}</h2>
-  <div class="figs"><div><b>${A.cycles.length?Math.round(A.avg)+' d':'—'}</b><span>ciclo medio</span></div><div><b>${A.cycles.length>1?'± '+A.sd.toFixed(1):'—'}</b><span>variación (días)</span></div><div><b>${A.plen} d</b><span>de regla</span></div><div><b>${Object.keys(S.logs).length}</b><span>días con registro</span></div></div>
+  <div class="figs"><div><b>${A.cycles.length?Math.round(A.avg)+' d':'—'}</b><span>ciclo medio</span></div><div><b>${A.cycles.length>1?'± '+nf(A.sd,1):'—'}</b><span>variación (días)</span></div><div><b>${A.plen} d</b><span>de regla</span></div><div><b>${Object.keys(S.logs).length}</b><span>días con registro</span></div></div>
   ${patternsHTML()}
   <h2 style="font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:36px 0 12px">Para tu consulta</h2>
   <div class="cols"><div class="panel"><h3>Duración de cada ciclo</h3>${R.cyc.length?`<div class="bars">${R.cyc.map(c=>`<span>${fd(c.start)}</span><span class="tr"><i style="width:${c.len/mx*100}%"></i></span><span class="v">${c.len} d</span>`).join('')}</div>`:'<p class="note">Aparecerá cuando registres dos reglas.</p>'}
@@ -917,7 +921,7 @@ function renderReport(){
   ${R.secs.slice(1).map(s=>`<div class="panel mod"><h3>${esc(s.t)}</h3>${s.rows.map(r=>`<div class="kv"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')}</div>`).join('')}</div>
   <div class="panel"><h3>Resumen para tu consulta</h3><p class="note" style="margin:4px 0 0">Llévalo a la consulta en PDF o en papel, o cópialo como texto para un correo o tus notas.</p>
   <p style="margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button class="btn" id="printR">Imprimir o guardar PDF</button><button class="btn ghost" id="copyR">Copiar como texto</button> <span class="note" id="copyMsg"></span></p><pre>${esc(R.text)}</pre></div>`;
-  $('copyR').onclick=()=>copy(R.text,$('copyMsg'));
+  $('copyR').onclick=()=>copy(window.I18N?I18N.trText(R.text):R.text,$('copyMsg'));
   $('printR').onclick=()=>{$('copyMsg').textContent='';printReport($('copyMsg'))};
   bindPatterns($('report'));
 }
@@ -929,15 +933,18 @@ function modCards(list){return MODS.map(m=>{const on=list.includes(m.id),block=(
 function secCards(list){return SECS.map(m=>{const on=list.includes(m.id);return `<button class="mcard ${on?'on':''}" data-s="${m.id}" role="switch" aria-checked="${on}"><span class="sw"></span><span><b>${m.name}</b><small>${m.desc}</small></span></button>`}).join('')}
 function toggleIn(list,id){const i=list.indexOf(id);i<0?list.push(id):list.splice(i,1)}
 let delArm=0;
+function langRow(){return window.I18N?`<div class="langrow"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>${I18N.pickerHTML('lang'+(++langN))}</div>`:''}
+let langN=0;
 function renderSettings(){
   const P=S.profile;if(!P.sections)P.sections=SECS.map(x=>x.id);const own=!P.sample;
   $('settings').innerHTML=`<h2 style="font-size:clamp(30px,4vw,42px);line-height:1.05">Ajustes</h2>
   <div class="cols">
   ${installHTML()}
+  <div class="panel"><h3>Idioma</h3><p class="note" style="margin:4px 0 12px">La app se recargará en el idioma que elijas.</p>${langRow()}</div>
   <div class="panel"><h3>Tu ilargi</h3><p class="note" style="margin:4px 0 12px">Repite el test si tu situación cambia: ilargi se reorganiza y conserva todo lo que has anotado.</p>
   <div class="row"><div><label class="lab" for="sName">Cómo te llamo</label><input type="text" id="sName" maxlength="30" value="${esc(P.name||'')}"></div><button class="btn" id="redo">${own?'Repetir el test':'Hacer el test'}</button></div></div>
   <div class="panel"><h3>Módulos</h3><p class="note" style="margin:4px 0 12px">“Evitar embarazo” y “Buscar embarazo” no se combinan.</p><div class="mods" id="setMods">${modCards(P.modules)}</div>
-  ${has('anti')?`<div class="fld"><label for="sMeth">Método anticonceptivo</label><select id="sMeth">${METHODS.map(m=>`<option ${m===P.method?'selected':''}>${m}</option>`).join('')}</select></div>`:''}</div>
+  ${has('anti')?`<div class="fld"><label for="sMeth">Método anticonceptivo</label><select id="sMeth">${METHODS.map(m=>`<option value="${m}" ${m===P.method?'selected':''}>${m}</option>`).join('')}</select></div>`:''}</div>
   <div class="panel"><h3>Qué anotas en el registro completo</h3><div class="mods" id="setSecs" style="margin-top:12px">${secCards(P.sections)}</div></div>
   <div class="panel"><h3>Privacidad y seguridad</h3>
   <p class="note" style="margin:4px 0 12px">${own?'Tus datos están cifrados con AES-256 y guardados solo en este dispositivo. Nunca se venden ni se comparten con ninguna empresa.':'Los datos de ejemplo no se guardan. Cuando hagas el test, lo tuyo se cifrará con tu código.'}</p>
@@ -980,7 +987,7 @@ const REG=[['reg','Regulares, más o menos'],['algo','Algo irregulares'],['muy',
 let QA={},qi=0,qMode='new',qBusy=false;
 const qo=(key,list,multi)=>`<div class="qopts">${list.map(([v,l,s])=>{const on=multi?(QA[key]||[]).includes(v):QA[key]===v;return `<button class="qo ${on?'on':''}" data-qk="${key}" data-qv="${esc(v)}" data-qm="${multi?1:''}" aria-pressed="${on}">${l}${s?`<small>${s}</small>`:''}</button>`}).join('')}</div>`;
 const QSTEPS=[
- {id:'intro',html:()=>`<div class="qart">${MOON}</div><h2>${qMode==='redo'?'Volvamos a empezar':'¡Hola! Soy ilargi'}</h2><p>${qMode==='redo'?'Contesta de nuevo y me reorganizo. Todo lo que ya has anotado se queda.':'Ilargi significa «luna» en euskera. Te haré unas preguntas para prepararme a tu medida. Es un minuto. Lo que contestes se cifra en tu móvil, como todo lo demás.'}</p>`,btn:'Empezar'},
+ {id:'intro',html:()=>`<div class="qart">${MOON}</div><h2>${qMode==='redo'?'Volvamos a empezar':'¡Hola! Soy ilargi'}</h2><p>${qMode==='redo'?'Contesta de nuevo y me reorganizo. Todo lo que ya has anotado se queda.':'Ilargi significa «luna» en euskera. Te haré unas preguntas para prepararme a tu medida. Es un minuto. Lo que contestes se cifra en tu móvil, como todo lo demás.'}</p>${qMode==='redo'?'':langRow()}`,btn:'Empezar'},
  {id:'name',html:()=>`<h2>¿Cómo quieres que te llame?</h2><p>Es opcional. Solo lo verás tú.</p><input type="text" id="qName" maxlength="30" value="${esc(QA.name||'')}" placeholder="Tu nombre o un apodo">`,save:()=>{QA.name=$('qName').value.trim()}},
  {id:'age',html:()=>`<h2>¿Qué edad tienes?</h2><p>Así adapto los consejos y lo que te pregunto.</p>${qo('age',AGES)}`,need:()=>QA.age?'':'Elige una opción.'},
  {id:'goals',html:()=>`<h2>¿Qué te trae a ilargi?</h2><p>Puedes elegir varias.</p>${qo('goals',GOALS.filter(g=>!(QA.age==='<16'&&g[0]==='emb')),true)}`,need:()=>!(QA.goals||[]).length?'Elige al menos una.':(QA.goals.includes('emb')&&QA.goals.includes('anti'))?'Buscar embarazo y evitarlo no pueden ir juntos: quita uno.':''},
@@ -992,7 +999,7 @@ const QSTEPS=[
    save:()=>{QA.last=$('qLast').value;QA.len=+$('qLen').value;QA.per=+$('qPer').value},need:()=>!QA.last?'Indica el primer día, aunque sea aproximado.':pd(QA.last)>today()?'La fecha no puede ser futura.':!(QA.len>=15&&QA.len<=60)?'El ciclo debe durar entre 15 y 60 días.':!(QA.per>=1&&QA.per<=12)?'La regla debe durar entre 1 y 12 días.':''},
  {id:'code',show:()=>qMode==='new',html:()=>`<h2>Tu código secreto</h2><p>Con él se cifra todo lo que me cuentes. Nadie puede recuperarlo, ni siquiera nosotras: si lo olvidas, tus datos no se pueden abrir.</p><div class="row"><div><label class="lab" for="qC1">Código (mínimo 4 caracteres)</label><input type="password" id="qC1" autocomplete="new-password"></div><div><label class="lab" for="qC2">Repítelo</label><input type="password" id="qC2" autocomplete="new-password"></div></div>`,
    save:()=>{QA.c1=$('qC1').value;QA.c2=$('qC2').value},need:()=>!CRYPTO?'Este navegador no permite cifrar.':QA.c1.length<4?'El código necesita al menos 4 caracteres.':QA.c1!==QA.c2?'Los códigos no coinciden.':''},
- {id:'sum',html:()=>{const p=buildProfile(),mods=p.modules.map(m=>MODS.find(x=>x.id===m).name);const old=S,oldA=A;S={profile:p,logs:{}};A=null;const qs=checkQs().map(q=>q.t);S=old;A=oldA;
+ {id:'sum',html:()=>{const p=buildProfile(),mods=p.modules.map(m=>tt(MODS.find(x=>x.id===m).name));const old=S,oldA=A;S={profile:p,logs:{}};A=null;const qs=checkQs().map(q=>q.t);S=old;A=oldA;
    return `<div class="qart">${MOON}</div><h2>Así será tu ilargi</h2><div class="card"><div class="kv"><span>Herramientas</span><b>${mods.length?mods.join(', '):'Seguimiento del ciclo'}</b></div><div class="kv"><span>Predicciones</span><b>${p.modules.includes('sop')||p.modules.includes('peri')||p.irregular?'En rangos de fechas':'Fecha estimada'}</b></div>${p.modules.includes('anti')?`<div class="kv"><span>Tu método</span><b>${esc(p.method)}</b></div>`:''}</div><p style="margin-top:14px">Cada día te haré unas pocas preguntas, como:</p><div class="card">${qs.slice(0,4).map(t=>`<div class="kv"><span>${esc(t)}</span></div>`).join('')}</div>`},btn:()=>qMode==='redo'?'Guardar cambios':'Empezar con ilargi'}
 ];
 function defSecs(){const g=QA.goals||[],d=(QA.diag||[]).filter(x=>!['no','nd'].includes(x)),s=['regla'];
@@ -1047,7 +1054,7 @@ $('lockF').onsubmit=async e=>{e.preventDefault();const c=$('lc1').value,msg=$('l
   $('lock').hidden=true;firstRing=true;go(view)};
 $('forgot').onclick=()=>{if(Date.now()-forgotArm<6000){wipe();$('lock').hidden=true;go('hoy')}else{forgotArm=Date.now();$('lockMsg').textContent='Sin el código no se pueden recuperar tus datos. Pulsa otra vez para borrarlos y empezar de nuevo.';$('forgot').textContent='Sí, borrar y empezar de nuevo'}};
 $('lockBtn').onclick=async()=>{closeSheet(true);clearTimeout(saveT);await persist();let env=null;try{env=JSON.parse(localStorage.getItem(K2)||'null')}catch(e){}if(!env)return;S=null;CK=null;A=null;form.innerHTML='';$('fy').innerHTML='';$('report').innerHTML='';$('settings').innerHTML='';$('calSide').innerHTML='';ringSvg.innerHTML='';$('greet').textContent='';$('lead').textContent='';$('stats').innerHTML='';showLock('unlock',env)};
-$('privBtn').onclick=()=>{$('privSample').textContent=S&&S.profile.sample?'Ahora ves datos de ejemplo: no se guardan en ningún sitio.':'';$('priv').hidden=false;$('privX').focus()};
+$('privBtn').onclick=()=>{$('privSample').textContent=S&&S.profile.sample?'Ahora ves datos de ejemplo: no se guardan en ningún sitio.':'';$('privLang').innerHTML=langRow();$('priv').hidden=false;$('privX').focus()};
 $('privX').onclick=()=>{$('priv').hidden=true};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('priv').hidden=true;if(!$('check').hidden){$('check').hidden=true;renderToday()}}});
 
@@ -1059,6 +1066,7 @@ async function openLegal(){legalFrom=document.activeElement;$('priv').hidden=tru
     b.innerHTML='';if(top){const h=document.createElement('h2');h.textContent=top.textContent;h.style.marginTop='0';b.appendChild(h)}
     if(lead){const p=document.createElement('p');p.textContent=lead.textContent;b.appendChild(p)}
     if(main){main.querySelectorAll('script,style').forEach(x=>x.remove());main.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});main.querySelectorAll('nav').forEach(n=>{const d=document.createElement('div');d.className=n.className;d.append(...n.childNodes);n.replaceWith(d)});b.append(...main.childNodes)}
+    if(window.I18N&&I18N.lang!=='es'){[...b.children].forEach(c=>{c.setAttribute('translate','no');c.lang='es'});const n=document.createElement('p');n.className='note';n.textContent=tt('Este texto solo está en castellano por ahora.');b.prepend(n)}
   }catch(e){b.innerHTML='<p>No he podido cargar el texto ahora mismo. Puedes abrirlo como página con el enlace de abajo.</p>'}
   d.scrollTop=0;$('legalX').focus({preventScroll:true})}
 function closeLegal(){$('legalDlg').hidden=true;document.body.style.overflow=SH.hidden?'':'hidden';if(legalFrom&&legalFrom.focus)try{legalFrom.focus({preventScroll:true})}catch(e){}}

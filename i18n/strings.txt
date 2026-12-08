@@ -1,0 +1,691 @@
+# Traducciones de ilargi. Una línea por frase, separada por barras verticales, en este orden: es, en, eu, ca, gl
+# {0}, {1}… son huecos que la app rellena (números, fechas u otras frases que también se traducen).
+# Revisión por hablantes nativos pendiente, sobre todo eu y gl. Tras editar: python3 i18n/build.py
+
+## Marco, navegación y avisos
+Solo tuyo | Only yours | Zuretzat bakarrik | Només teu | Só teu
+· cifrado | · encrypted | · zifratuta | · xifrat | · cifrado
+Bloquear | Lock | Blokeatu | Bloqueja | Bloquear
+Hoy | Today | Gaur | Avui | Hoxe
+Calendario | Calendar | Egutegia | Calendari | Calendario
+Patrones | Patterns | Ereduak | Patrons | Patróns
+Ajustes | Settings | Ezarpenak | Configuració | Axustes
+Estás viendo | You're looking at | Hau ikusten ari zara: | Estàs veient | Estás a ver
+datos de ejemplo | sample data | adibide-datuak | dades d'exemple | datos de exemplo
+inventados, que no se guardan. Haz el test y ilargi se prepara para ti. | that are made up and not saved. Take the quiz and ilargi will set itself up for you. | asmatuak, eta ez dira gordetzen. Egin testa eta ilargi zuretzat prestatuko da. | inventades, que no es desen. Fes el test i ilargi es prepara per a tu. | inventados, que non se gardan. Fai o test e ilargi prepárase para ti.
+Hacer el test | Take the quiz | Egin testa | Fes el test | Facer o test
+Repetir el test | Retake the quiz | Errepikatu testa | Repeteix el test | Repetir o test
+Contarle algo a ilargi | Tell ilargi something | Kontatu zerbait ilargiri | Explica-li alguna cosa a ilargi | Contarlle algo a ilargi
+Contarle algo más | Tell it something else | Kontatu zerbait gehiago | Explica-li alguna cosa més | Contarlle algo máis
+Ver todo lo de hoy | See all of today | Ikusi gaurko guztia | Veure tot el d'avui | Ver todo o de hoxe
+Para ti hoy | For you today | Zuretzat gaur | Per a tu avui | Para ti hoxe
+Cargando… | Loading… | Kargatzen… | Carregant… | Cargando…
+Abrir como página | Open as a page | Ireki orri gisa | Obre com a pàgina | Abrir como páxina
+Cerrar | Close | Itxi | Tanca | Pechar
+Atrás | Back | Atzera | Enrere | Atrás
+Siguiente | Next | Hurrengoa | Següent | Seguinte
+Salir del test | Leave the quiz | Irten testetik | Surt del test | Saír do test
+Anillo del ciclo actual | Current cycle ring | Uneko zikloaren eraztuna | Anell del cicle actual | Anel do ciclo actual
+Mes anterior | Previous month | Aurreko hilabetea | Mes anterior | Mes anterior
+Mes siguiente | Next month | Hurrengo hilabetea | Mes següent | Mes seguinte
+Día anterior | Previous day | Aurreko eguna | Dia anterior | Día anterior
+Día siguiente | Next day | Hurrengo eguna | Dia següent | Día seguinte
+Privacidad y aviso legal | Privacy and legal notice | Pribatutasuna eta lege-oharra | Privadesa i avís legal | Privacidade e aviso legal
+Test inicial | Welcome quiz | Hasierako testa | Test inicial | Test inicial
+Registro rápido | Quick check-in | Erregistro azkarra | Registre ràpid | Rexistro rápido
+Idioma | Language | Hizkuntza | Idioma | Idioma
+La app se recargará en el idioma que elijas. | The app will reload in the language you choose. | Aplikazioa aukeratzen duzun hizkuntzan kargatuko da berriro. | L'app es tornarà a carregar en l'idioma que triïs. | A app recargarase no idioma que escollas.
+Deshacer | Undo | Desegin | Desfés | Desfacer
+Listo | Done | Eginda | Fet | Listo
+Terminar | Finish | Amaitu | Acaba | Rematar
+Sí | Yes | Bai | Sí | Si
+No | No | Ez | No | Non
+Todavía no | Not yet | Oraindik ez | Encara no | Aínda non
+Sí, ya está | Yes, done | Bai, eginda | Sí, ja està | Si, xa está
+Añadir más detalles | Add more details | Gehitu xehetasun gehiago | Afegeix més detalls | Engadir máis detalles
+Uno más | One more | Bat gehiago | Un més | Un máis
+Uno menos | One less | Bat gutxiago | Un menys | Un menos
+Abriendo… | Opening… | Irekitzen… | Obrint… | Abrindo…
+Cifrando… | Encrypting… | Zifratzen… | Xifrant… | Cifrando…
+Copiado. | Copied. | Kopiatuta. | Copiat. | Copiado.
+Se guarda solo, cifrado en tu móvil. | It saves itself, encrypted on your phone. | Bere kabuz gordetzen da, zifratuta, zure mugikorrean. | Es desa sol, xifrat al teu mòbil. | Gárdase só, cifrado no teu móbil.
+No se pudo copiar: selecciona el texto y cópialo a mano. | Couldn't copy: select the text and copy it by hand. | Ezin izan da kopiatu: hautatu testua eta kopiatu eskuz. | No s'ha pogut copiar: selecciona el text i copia'l a mà. | Non se puido copiar: selecciona o texto e cópiao a man.
+Desde aquí no se puede imprimir. Ábrelo en la app instalada. | You can't print from here. Open it in the installed app. | Hemendik ezin da inprimatu. Ireki instalatutako aplikazioan. | Des d'aquí no es pot imprimir. Obre-ho a l'app instal·lada. | Desde aquí non se pode imprimir. Ábreo na app instalada.
+No he podido cargar el texto ahora mismo. Puedes abrirlo como página con el enlace de abajo. | I couldn't load the text right now. You can open it as a page with the link below. | Ezin izan dut testua orain kargatu. Beheko estekarekin orri gisa ireki dezakezu. | Ara mateix no he pogut carregar el text. El pots obrir com a pàgina amb l'enllaç de sota. | Agora mesmo non puiden cargar o texto. Podes abrilo como páxina coa ligazón de abaixo.
+Este texto solo está en castellano por ahora. | This text is only available in Spanish for now. | Testu hau gaztelaniaz bakarrik dago oraingoz. | Aquest text de moment només és en castellà. | Este texto polo de agora só está en castelán.
+
+## Privacidad
+Lo que me cuentas, se queda entre tú y tu móvil | What you tell me stays between you and your phone | Kontatzen didazuna zure eta zure mugikorraren artean geratzen da | El que m'expliques queda entre tu i el teu mòbil | O que me contas queda entre ti e o teu móbil
+Todo está cifrado. | Everything is encrypted. | Dena dago zifratuta. | Tot està xifrat. | Todo está cifrado.
+Tus registros se cifran con AES-{0} usando una clave que sale de tu código. Sin él, nadie puede leerlos. | Your entries are encrypted with AES-{0} using a key derived from your code. Without it, nobody can read them. | Zure erregistroak AES-{0} bidez zifratzen dira, zure kodetik ateratzen den gako batekin. Hura gabe, inork ezin ditu irakurri. | Els teus registres es xifren amb AES-{0} amb una clau que surt del teu codi. Sense ell, ningú no els pot llegir. | Os teus rexistros cífranse con AES-{0} usando unha clave que sae do teu código. Sen el, ninguén pode lelos.
+Solo en tu dispositivo. | Only on your device. | Zure gailuan bakarrik. | Només al teu dispositiu. | Só no teu dispositivo.
+No hay cuentas ni servidores: tus datos nunca salen de este navegador. | No accounts, no servers: your data never leaves this browser. | Ez dago konturik ez zerbitzaririk: zure datuak ez dira inoiz nabigatzaile honetatik ateratzen. | No hi ha comptes ni servidors: les teves dades mai no surten d'aquest navegador. | Non hai contas nin servidores: os teus datos nunca saen deste navegador.
+Nunca se venden ni se comparten | Never sold or shared | Ez dira inoiz saltzen ez partekatzen | Mai no es venen ni es comparteixen | Nunca se venden nin se comparten
+con ninguna empresa de ningún tipo: ni anunciantes, ni aseguradoras, ni redes sociales, ni nadie. | with any company of any kind: not advertisers, not insurers, not social networks, not anyone. | inolako enpresarekin: ez iragarleekin, ez aseguru-etxeekin, ez sare sozialekin, ez inorekin. | amb cap empresa de cap mena: ni anunciants, ni asseguradores, ni xarxes socials, ni ningú. | con ningunha empresa de ningún tipo: nin anunciantes, nin aseguradoras, nin redes sociais, nin ninguén.
+Sin anuncios ni rastreadores. | No ads, no trackers. | Iragarkirik eta jarraitzailerik gabe. | Sense anuncis ni rastrejadors. | Sen anuncios nin rastreadores.
+ilargi no carga nada de fuera: ni analíticas, ni publicidad, ni siquiera las letras. | ilargi loads nothing from outside: no analytics, no ads, not even the fonts. | ilargik ez du ezer kargatzen kanpotik: ez analitikarik, ez publizitaterik, ez letra-tipoak ere. | ilargi no carrega res de fora: ni analítiques, ni publicitat, ni tan sols les lletres. | ilargi non carga nada de fóra: nin analíticas, nin publicidade, nin sequera as letras.
+Ni siquiera nosotras podemos verlos. | Not even we can see them. | Guk geuk ere ezin ditugu ikusi. | Ni tan sols nosaltres les podem veure. | Nin sequera nós podemos velos.
+No guardamos tu código, así que si lo olvidas no hay forma de recuperar los datos. | We don't keep your code, so if you forget it there's no way to recover the data. | Ez dugu zure kodea gordetzen; beraz, ahazten baduzu, ez dago datuak berreskuratzeko modurik. | No desem el teu codi, així que si l'oblides no hi ha manera de recuperar les dades. | Non gardamos o teu código, así que se o esqueces non hai xeito de recuperar os datos.
+Leer la política de privacidad y el aviso legal completos | Read the full privacy policy and legal notice | Irakurri pribatutasun-politika eta lege-ohar osoak | Llegeix la política de privadesa i l'avís legal complets | Ler a política de privacidade e o aviso legal completos
+Entendido | Got it | Ulertuta | Entesos | Entendido
+Ahora ves datos de ejemplo: no se guardan en ningún sitio. | You're seeing sample data: it isn't saved anywhere. | Adibide-datuak ikusten ari zara: ez dira inon gordetzen. | Ara veus dades d'exemple: no es desen enlloc. | Agora ves datos de exemplo: non se gardan en ningures.
+
+## Bloqueo y código
+Hola de nuevo | Welcome back | Kaixo berriro | Hola de nou | Ola de novo
+Escribe tu código para abrir tus datos. | Enter your code to open your data. | Idatzi zure kodea zure datuak irekitzeko. | Escriu el teu codi per obrir les teves dades. | Escribe o teu código para abrir os teus datos.
+Código | Code | Kodea | Codi | Código
+Repítelo | Repeat it | Errepikatu | Repeteix-lo | Repíteo
+Abrir | Open | Ireki | Obre | Abrir
+He olvidado mi código | I've forgotten my code | Kodea ahaztu zait | He oblidat el meu codi | Esquecín o meu código
+Código incorrecto. | Wrong code. | Kode okerra. | Codi incorrecte. | Código incorrecto.
+Sin el código no se pueden recuperar tus datos. Pulsa otra vez para borrarlos y empezar de nuevo. | Without the code your data can't be recovered. Tap again to delete it and start over. | Kodea gabe ezin dira zure datuak berreskuratu. Sakatu berriro ezabatu eta hasieratik hasteko. | Sense el codi no es poden recuperar les teves dades. Torna a prémer per esborrar-les i començar de nou. | Sen o código non se poden recuperar os teus datos. Preme outra vez para borralos e comezar de novo.
+Sí, borrar y empezar de nuevo | Yes, delete and start over | Bai, ezabatu eta hasi berriro | Sí, esborra i comença de nou | Si, borrar e comezar de novo
+Protege tus datos | Protect your data | Babestu zure datuak | Protegeix les teves dades | Protexe os teus datos
+Ahora todo lo que anotas se cifra. Elige un código para proteger lo que ya tenías. | Everything you log is now encrypted. Choose a code to protect what you already had. | Orain idazten duzun guztia zifratu egiten da. Aukeratu kode bat lehendik zenuena babesteko. | Ara tot el que anotes es xifra. Tria un codi per protegir el que ja tenies. | Agora todo o que anotas cífrase. Escolle un código para protexer o que xa tiñas.
+Cifrar mis datos | Encrypt my data | Zifratu nire datuak | Xifra les meves dades | Cifrar os meus datos
+Este navegador no permite cifrar. | This browser can't encrypt. | Nabigatzaile honek ez du zifratzen uzten. | Aquest navegador no permet xifrar. | Este navegador non permite cifrar.
+Este navegador no permite descifrar los datos. | This browser can't decrypt the data. | Nabigatzaile honek ez du datuak deszifratzen uzten. | Aquest navegador no permet desxifrar les dades. | Este navegador non permite descifrar os datos.
+El código necesita al menos {0} caracteres. | The code needs at least {0} characters. | Kodeak gutxienez {0} karaktere behar ditu. | El codi necessita com a mínim {0} caràcters. | O código necesita polo menos {0} caracteres.
+Mínimo {0} caracteres. | At least {0} characters. | Gutxienez {0} karaktere. | Mínim {0} caràcters. | Mínimo {0} caracteres.
+Los códigos no coinciden. | The codes don't match. | Kodeak ez datoz bat. | Els codis no coincideixen. | Os códigos non coinciden.
+Código cambiado. Tus datos se han vuelto a cifrar. | Code changed. Your data has been encrypted again. | Kodea aldatuta. Zure datuak berriro zifratu dira. | Codi canviat. Les teves dades s'han tornat a xifrar. | Código cambiado. Os teus datos volvéronse cifrar.
+
+## Test inicial
+¡Hola! Soy ilargi | Hi! I'm ilargi | Kaixo! ilargi naiz | Hola! Soc ilargi | Ola! Son ilargi
+Volvamos a empezar | Let's start again | Has gaitezen berriro | Tornem a començar | Volvamos comezar
+Ilargi significa «luna» en euskera. Te haré unas preguntas para prepararme a tu medida. Es un minuto. Lo que contestes se cifra en tu móvil, como todo lo demás. | Ilargi means "moon" in Basque. I'll ask you a few questions to tailor myself to you. It takes a minute. Your answers are encrypted on your phone, like everything else. | Ilargi euskal hitza da. Galdera batzuk egingo dizkizut zure neurrira prestatzeko. Minutu bat da. Erantzuten duzuna zure mugikorrean zifratzen da, beste guztia bezala. | Ilargi vol dir «lluna» en basc. Et faré unes preguntes per preparar-me a la teva mida. És un minut. El que responguis es xifra al teu mòbil, com tota la resta. | Ilargi significa «lúa» en éuscaro. Fareiche unhas preguntas para prepararme á túa medida. É un minuto. O que contestes cífrase no teu móbil, coma todo o demais.
+Contesta de nuevo y me reorganizo. Todo lo que ya has anotado se queda. | Answer again and I'll rearrange myself. Everything you've already logged stays. | Erantzun berriro eta berrantolatu egingo naiz. Idatzi duzun guztia geratu egiten da. | Torna a respondre i em reorganitzo. Tot el que ja has anotat es queda. | Contesta de novo e reorganízome. Todo o que xa anotaches queda.
+Empezar | Start | Hasi | Comença | Comezar
+¿Cómo quieres que te llame? | What should I call you? | Nola deitzea nahi duzu? | Com vols que et digui? | Como queres que te chame?
+Es opcional. Solo lo verás tú. | It's optional. Only you will see it. | Aukerakoa da. Zuk bakarrik ikusiko duzu. | És opcional. Només ho veuràs tu. | É opcional. Só o verás ti.
+Tu nombre o un apodo | Your name or a nickname | Zure izena edo ezizen bat | El teu nom o un sobrenom | O teu nome ou un alcume
+¿Qué edad tienes? | How old are you? | Zenbat urte dituzu? | Quina edat tens? | Que idade tes?
+Así adapto los consejos y lo que te pregunto. | So I can adapt my tips and what I ask you. | Horrela, aholkuak eta galderak egokituko ditut. | Així adapto els consells i el que et pregunto. | Así adapto os consellos e o que che pregunto.
+Menos de {0} | Under {0} | {0} baino gutxiago | Menys de {0} | Menos de {0}
+{0} o más | {0} or over | {0} edo gehiago | {0} o més | {0} ou máis
+¿Qué te trae a ilargi? | What brings you to ilargi? | Zerk ekarri zaitu ilargira? | Què et porta a ilargi? | Que che trae a ilargi?
+Puedes elegir varias. | You can choose several. | Batzuk aukera ditzakezu. | Pots triar-ne diverses. | Podes escoller varias.
+Saber cuándo me viene la regla | Know when my period is coming | Hilekoa noiz datorkidan jakitea | Saber quan em ve la regla | Saber cando me vén a regra
+Entender mi cuerpo y mi ánimo | Understand my body and my mood | Nire gorputza eta aldartea ulertzea | Entendre el meu cos i el meu estat d'ànim | Entender o meu corpo e o meu ánimo
+Busco quedarme embarazada | I'm trying to get pregnant | Haurdun geratu nahi dut | Busco quedar-me embarassada | Busco quedar embarazada
+Evitar un embarazo con mi método | Avoid pregnancy with my method | Haurdunaldia saihestea nire metodoarekin | Evitar un embaràs amb el meu mètode | Evitar un embarazo co meu método
+Llevar el control de un problema de salud | Keep track of a health condition | Osasun-arazo baten jarraipena egitea | Fer el seguiment d'un problema de salut | Levar o control dun problema de saúde
+Llevar mis datos a la consulta | Take my data to my doctor | Nire datuak kontsultara eramatea | Portar les meves dades a la consulta | Levar os meus datos á consulta
+Elige una opción. | Choose an option. | Aukeratu aukera bat. | Tria una opció. | Escolle unha opción.
+Elige al menos una. | Choose at least one. | Aukeratu bat gutxienez. | Tria'n almenys una. | Escolle polo menos unha.
+Elige al menos una opción. | Choose at least one option. | Aukeratu aukera bat gutxienez. | Tria almenys una opció. | Escolle polo menos unha opción.
+Buscar embarazo y evitarlo no pueden ir juntos: quita uno. | Trying to get pregnant and avoiding pregnancy can't go together: remove one. | Haurdunaldia bilatzea eta saihestea ezin dira batera joan: kendu bat. | Buscar l'embaràs i evitar-lo no poden anar junts: treu-ne un. | Buscar embarazo e evitalo non poden ir xuntos: quita un.
+¿Usas algún método anticonceptivo? | Do you use any contraception? | Metodo antisorgailurik erabiltzen duzu? | Fas servir algun mètode anticonceptiu? | Usas algún método anticonceptivo?
+Si tomas la píldora o usas parche o anillo, te lo recordaré cada día. | If you take the pill or use a patch or ring, I'll remind you every day. | Pilula hartzen baduzu edo adabakia edo eraztuna erabiltzen badituzu, egunero gogoraraziko dizut. | Si prens la píndola o fas servir pegat o anell, t'ho recordaré cada dia. | Se tomas a pílula ou usas parche ou anel, lembrareicho cada día.
+No uso ninguno | I don't use any | Ez dut bat ere erabiltzen | No en faig servir cap | Non uso ningún
+¿Tienes alguno de estos diagnósticos o sospechas? | Do you have any of these diagnoses or suspicions? | Diagnostiko edo susmo hauetakoren bat duzu? | Tens algun d'aquests diagnòstics o sospites? | Tes algún destes diagnósticos ou sospeitas?
+A partir de los 40 es habitual notar cambios: puedes elegir perimenopausia aunque nadie te lo haya diagnosticado. | From 40 on it's common to notice changes: you can choose perimenopause even if nobody has diagnosed it. | 40 urtetik aurrera ohikoa da aldaketak nabaritzea: perimenopausia aukera dezakezu inork diagnostikatu ez badizu ere. | A partir dels 40 és habitual notar canvis: pots triar perimenopausa encara que ningú no te l'hagi diagnosticada. | A partir dos 40 é habitual notar cambios: podes escoller perimenopausa aínda que ninguén cha diagnosticase.
+Activo las herramientas que te pueden ayudar. Puedes elegir varias. | I'll turn on the tools that can help you. You can choose several. | Lagun diezazuketen tresnak aktibatuko ditut. Batzuk aukera ditzakezu. | Activo les eines que et poden ajudar. Pots triar-ne diverses. | Activo as ferramentas que che poden axudar. Podes escoller varias.
+Síndrome de ovario poliquístico | Polycystic ovary syndrome | Obulutegi polikistikoaren sindromea | Síndrome d'ovari poliquístic | Síndrome do ovario poliquístico
+Los años de cambios antes de la menopausia | The years of change before menopause | Menopausiaren aurreko aldaketa-urteak | Els anys de canvis abans de la menopausa | Os anos de cambios antes da menopausa
+Ninguno | None | Bat ere ez | Cap | Ningún
+Prefiero no decirlo | I'd rather not say | Nahiago dut ez esan | Prefereixo no dir-ho | Prefiro non dicilo
+¿Cómo son tus reglas? | What are your periods like? | Nolakoak dira zure hilekoak? | Com són les teves regles? | Como son as túas regras?
+Regulares, más o menos | Fairly regular | Erregularrak, gutxi gorabehera | Regulars, més o menys | Regulares, máis ou menos
+Algo irregulares | Somewhat irregular | Irregular samarrak | Una mica irregulars | Algo irregulares
+Muy irregulares | Very irregular | Oso irregularrak | Molt irregulars | Moi irregulares
+Aún no lo sé, son nuevas | I don't know yet, they're new | Oraindik ez dakit, berriak dira | Encara no ho sé, són noves | Aínda non o sei, son novas
+¿Qué más te gustaría anotar? | What else would you like to log? | Zer gehiago idatzi nahi zenuke? | Què més t'agradaria anotar? | Que máis che gustaría anotar?
+He marcado lo que creo que te sirve. Cámbialo a tu gusto. | I've ticked what I think suits you. Change it as you like. | Zuretzat baliagarria dela uste dudana markatu dut. Aldatu nahi duzun moduan. | He marcat el que crec que et serveix. Canvia-ho al teu gust. | Marquei o que creo que che serve. Cámbiao ao teu gusto.
+¿Cuándo empezó tu última regla? | When did your last period start? | Noiz hasi zen zure azken hilekoa? | Quan va començar la teva última regla? | Cando empezou a túa última regra?
+Aproximado vale. Con eso hago mi primera predicción. | Roughly is fine. I'll make my first prediction with it. | Gutxi gorabehera nahikoa da. Horrekin egingo dut nire lehen iragarpena. | Aproximat ja va bé. Amb això faig la meva primera predicció. | Aproximado vale. Con iso fago a miña primeira predición.
+Primer día | First day | Lehen eguna | Primer dia | Primeiro día
+Tu ciclo suele durar (días) | Your cycle usually lasts (days) | Zure zikloak normalean irauten du (egun) | El teu cicle sol durar (dies) | O teu ciclo adoita durar (días)
+La regla suele durar (días) | Your period usually lasts (days) | Hilekoak normalean irauten du (egun) | La regla sol durar (dies) | A regra adoita durar (días)
+Indica el primer día, aunque sea aproximado. | Enter the first day, even if it's approximate. | Adierazi lehen eguna, gutxi gorabeherakoa bada ere. | Indica el primer dia, encara que sigui aproximat. | Indica o primeiro día, aínda que sexa aproximado.
+La fecha no puede ser futura. | The date can't be in the future. | Data ezin da etorkizunekoa izan. | La data no pot ser futura. | A data non pode ser futura.
+El ciclo debe durar entre {0} y {1} días. | The cycle must last between {0} and {1} days. | Zikloak {0} eta {1} egun artean iraun behar du. | El cicle ha de durar entre {0} i {1} dies. | O ciclo debe durar entre {0} e {1} días.
+La regla debe durar entre {0} y {1} días. | The period must last between {0} and {1} days. | Hilekoak {0} eta {1} egun artean iraun behar du. | La regla ha de durar entre {0} i {1} dies. | A regra debe durar entre {0} e {1} días.
+Tu código secreto | Your secret code | Zure kode sekretua | El teu codi secret | O teu código secreto
+Con él se cifra todo lo que me cuentes. Nadie puede recuperarlo, ni siquiera nosotras: si lo olvidas, tus datos no se pueden abrir. | It encrypts everything you tell me. Nobody can recover it, not even us: if you forget it, your data can't be opened. | Harekin zifratzen da kontatzen didazun guztia. Inork ezin du berreskuratu, ezta guk ere: ahazten baduzu, zure datuak ezin dira ireki. | Amb ell es xifra tot el que m'expliquis. Ningú no el pot recuperar, ni tan sols nosaltres: si l'oblides, les teves dades no es poden obrir. | Con el cífrase todo o que me contes. Ninguén pode recuperalo, nin sequera nós: se o esqueces, os teus datos non se poden abrir.
+Código (mínimo {0} caracteres) | Code (at least {0} characters) | Kodea (gutxienez {0} karaktere) | Codi (mínim {0} caràcters) | Código (mínimo {0} caracteres)
+Así será tu ilargi | This is how your ilargi will be | Horrela izango da zure ilargi | Així serà el teu ilargi | Así será o teu ilargi
+Herramientas | Tools | Tresnak | Eines | Ferramentas
+Predicciones | Predictions | Iragarpenak | Prediccions | Predicións
+En rangos de fechas | As date ranges | Data-tarteetan | En intervals de dates | En intervalos de datas
+Cada día te haré unas pocas preguntas, como: | Each day I'll ask you a few questions, such as: | Egunero galdera gutxi batzuk egingo dizkizut, adibidez: | Cada dia et faré unes quantes preguntes, com ara: | Cada día fareiche unhas poucas preguntas, como:
+Empezar con ilargi | Start with ilargi | Hasi ilargirekin | Comença amb ilargi | Comezar con ilargi
+Guardar cambios | Save changes | Gorde aldaketak | Desa els canvis | Gardar cambios
+Lo básico | The basics | Oinarrizkoa | El bàsic | O básico
+Tu método | Your method | Zure metodoa | El teu mètode | O teu método
+
+## Módulos y secciones
+Evitar embarazo | Avoid pregnancy | Haurdunaldia saihestu | Evitar l'embaràs | Evitar embarazo
+Tu método y las tomas. Nunca calcula días “seguros”. | Your method and doses. It never works out "safe" days. | Zure metodoa eta hartualdiak. Ez ditu inoiz egun «seguruak» kalkulatzen. | El teu mètode i les preses. Mai no calcula dies «segurs». | O teu método e as tomas. Nunca calcula días «seguros».
+Buscar embarazo | Trying to conceive | Haurdunaldia bilatu | Buscar l'embaràs | Buscar embarazo
+Ventana fértil estimada, temperatura basal, tests LH y flujo. | Estimated fertile window, basal temperature, LH tests and discharge. | Leiho emankor estimatua, oinarrizko tenperatura, LH testak eta jarioa. | Finestra fèrtil estimada, temperatura basal, tests d'LH i flux. | Xanela fértil estimada, temperatura basal, tests de LH e fluxo.
+SOP | PCOS | OPS | SOP | SOP
+Ciclos irregulares en rango, piel, vello, peso y medicación. | Irregular cycles as ranges, skin, hair, weight and medication. | Ziklo irregularrak tarteka, azala, iletasuna, pisua eta botikak. | Cicles irregulars en interval, pell, borrissol, pes i medicació. | Ciclos irregulares en intervalo, pel, vello, peso e medicación.
+Endometriosis | Endometriosis | Endometriosia | Endometriosi | Endometriose
+Dolor de {0} a {1}, zonas, analgésicos y cómo afecta a tu día. | Pain from {0} to {1}, areas, painkillers and how it affects your day. | Mina {0}tik {1}era, guneak, analgesikoak eta zure egunean nola eragiten duen. | Dolor de {0} a {1}, zones, analgèsics i com afecta el teu dia. | Dor de {0} a {1}, zonas, analxésicos e como afecta ao teu día.
+Perimenopausia | Perimenopause | Perimenopausia | Perimenopausa | Perimenopausa
+Sofocos, sudores nocturnos, sueño y cambios del ciclo. | Hot flushes, night sweats, sleep and cycle changes. | Bero-boladak, gaueko izerdiak, loa eta zikloaren aldaketak. | Fogots, suors nocturnes, son i canvis del cicle. | Afogos, suores nocturnas, sono e cambios do ciclo.
+Detalles de la regla | Period details | Hilekoaren xehetasunak | Detalls de la regla | Detalles da regra
+Producto, cambios, coágulos y color. | Product, changes, clots and colour. | Produktua, aldaketak, koaguluak eta kolorea. | Producte, canvis, quallons i color. | Produto, cambios, coágulos e cor.
+Flujo vaginal | Vaginal discharge | Baginako jarioa | Flux vaginal | Fluxo vaxinal
+Cómo es cada día; ayuda a ver la ovulación. | What it's like each day; helps spot ovulation. | Nolakoa den egunero; obulazioa ikusten laguntzen du. | Com és cada dia; ajuda a veure l'ovulació. | Como é cada día; axuda a ver a ovulación.
+Cuerpo | Body | Gorputza | Cos | Corpo
+Energía, estrés, sueño, digestión, piel y antojos. | Energy, stress, sleep, digestion, skin and cravings. | Energia, estresa, loa, digestioa, azala eta gogoak. | Energia, estrès, son, digestió, pell i desitjos. | Enerxía, estrés, sono, dixestión, pel e antollos.
+Hábitos | Habits | Ohiturak | Hàbits | Hábitos
+Ejercicio, agua, cafeína y alcohol. | Exercise, water, caffeine and alcohol. | Ariketa, ura, kafeina eta alkohola. | Exercici, aigua, cafeïna i alcohol. | Exercicio, auga, cafeína e alcohol.
+Sexualidad | Sexuality | Sexualitatea | Sexualitat | Sexualidade
+Deseo, relaciones y dolor en las relaciones. | Desire, sex and pain during sex. | Desioa, harremanak eta mina harremanetan. | Desig, relacions i dolor en les relacions. | Desexo, relacións e dor nas relacións.
+Medicación y suplementos | Medication and supplements | Botikak eta osagarriak | Medicació i suplements | Medicación e suplementos
+Hierro, ácido fólico, analgésicos… | Iron, folic acid, painkillers… | Burdina, azido folikoa, analgesikoak… | Ferro, àcid fòlic, analgèsics… | Ferro, ácido fólico, analxésicos…
+
+## Valores que se anotan (se guardan en castellano; solo se traduce lo que se ve)
+Nada | None | Batere ez | Res | Nada
+Manchado | Spotting | Orbanak | Tacat | Manchado
+Ligero | Light | Arina | Lleuger | Lixeiro
+Medio | Medium | Ertaina | Mitjà | Medio
+Abundante | Heavy | Ugaria | Abundant | Abundante
+Píldora | Pill | Pilula | Píndola | Pílula
+Parche | Patch | Adabakia | Pegat | Parche
+Anillo | Ring | Eraztuna | Anell | Anel
+DIU hormonal | Hormonal IUD | DIU hormonala | DIU hormonal | DIU hormonal
+DIU de cobre | Copper IUD | Kobrezko DIUa | DIU de coure | DIU de cobre
+Implante | Implant | Inplantea | Implant | Implante
+Inyección | Injection | Injekzioa | Injecció | Inxección
+Preservativo | Condom | Preserbatiboa | Preservatiu | Preservativo
+Otro | Other | Beste bat | Altre | Outro
+Seco | Dry | Lehorra | Sec | Seco
+Pegajoso | Sticky | Itsaskorra | Enganxós | Pegañento
+Cremoso | Creamy | Krematsua | Cremós | Cremoso
+Acuoso | Watery | Uretsua | Aquós | Acuoso
+Clara de huevo | Egg white | Arrautza-zuringoa | Clara d'ou | Clara de ovo
+Inusual (olor o color) | Unusual (smell or colour) | Ezohikoa (usaina edo kolorea) | Inusual (olor o color) | Inusual (cheiro ou cor)
+Muy baja | Very low | Oso baxua | Molt baixa | Moi baixa
+Baja | Low | Baxua | Baixa | Baixa
+Normal | Normal | Normala | Normal | Normal
+Alta | High | Altua | Alta | Alta
+Muy alta | Very high | Oso altua | Molt alta | Moi alta
+Poco | A little | Gutxi | Poc | Pouco
+Bastante | Quite a lot | Dezente | Bastant | Bastante
+Mucho | A lot | Asko | Molt | Moito
+Muy mal | Very bad | Oso txarra | Molt malament | Moi mal
+Mal | Bad | Txarra | Malament | Mal
+Regular | So-so | Hala-holakoa | Regular | Regular
+Bien | Good | Ondo | Bé | Ben
+Muy bien | Very good | Oso ondo | Molt bé | Moi ben
+Rojo vivo | Bright red | Gorri bizia | Vermell viu | Vermello vivo
+Rojo oscuro | Dark red | Gorri iluna | Vermell fosc | Vermello escuro
+Marrón | Brown | Marroia | Marró | Marrón
+Rosado | Pink | Arrosa | Rosat | Rosado
+{0} taza | {0} cup | {0} katilu | {0} tassa | {0} cunca
+{0} tazas | {0} cups | {0} katilu | {0} tasses | {0} cuncas
+{0} bebida | {0} drink | {0} edari | {0} beguda | {0} bebida
+{0} bebidas | {0} drinks | {0} edari | {0} begudes | {0} bebidas
+Bajo | Low | Baxua | Baix | Baixo
+Alto | High | Altua | Alt | Alto
+Calambres | Cramps | Karranpak | Rampes | Cólicos
+Dolor de cabeza | Headache | Buruko mina | Mal de cap | Dor de cabeza
+Migraña | Migraine | Migraina | Migranya | Xaqueca
+Hinchazón | Bloating | Hantura | Inflor | Inchazo
+Pechos sensibles | Tender breasts | Bular sentikorrak | Pits sensibles | Peitos sensibles
+Acné | Acne | Aknea | Acne | Acne
+Cansancio | Tiredness | Nekea | Cansament | Cansazo
+Náuseas | Nausea | Goragaleak | Nàusees | Náuseas
+Dolor lumbar | Lower back pain | Gerrialdeko mina | Dolor lumbar | Dor lumbar
+Mareo | Dizziness | Zorabioa | Mareig | Mareo
+Tranquila | Calm | Lasai | Tranquil·la | Tranquila
+Con energía | Energetic | Energiaz beteta | Amb energia | Con enerxía
+Contenta | Happy | Pozik | Contenta | Contenta
+Sensible | Sensitive | Sentibera | Sensible | Sensible
+Irritable | Irritable | Haserrekor | Irritable | Irritable
+Triste | Sad | Triste | Trista | Triste
+Ansiosa | Anxious | Larritua | Ansiosa | Ansiosa
+Estresada | Stressed | Estresatua | Estressada | Estresada
+Pastilla tomada | Pill taken | Pilula hartuta | Píndola presa | Pílula tomada
+Parche puesto o cambiado | Patch on or changed | Adabakia jarrita edo aldatuta | Pegat posat o canviat | Parche posto ou cambiado
+Anillo puesto o cambiado | Ring in or changed | Eraztuna jarrita edo aldatuta | Anell posat o canviat | Anel posto ou cambiado
+Incidencias | Issues | Gorabeherak | Incidències | Incidencias
+Olvido o retraso | Missed or late | Ahaztua edo berandu | Oblit o retard | Esquecemento ou atraso
+Vómitos o diarrea | Vomiting or diarrhoea | Gonbitoak edo beherakoa | Vòmits o diarrea | Vómitos ou diarrea
+Sangrado entre reglas | Bleeding between periods | Hilekoen arteko odol-jarioa | Sagnat entre regles | Sangrado entre regras
+Relaciones sin método | Sex without contraception | Metodorik gabeko harremanak | Relacions sense mètode | Relacións sen método
+Sin anotar | Not logged | Idatzi gabe | Sense anotar | Sen anotar
+Dónde | Where | Non | On | Onde
+Pelvis | Pelvis | Pelbisa | Pelvis | Pelve
+Lumbar | Lower back | Gerrialdea | Lumbar | Lumbar
+Piernas | Legs | Hankak | Cames | Pernas
+Al orinar | When peeing | Txiza egitean | En orinar | Ao ouriñar
+Al ir al baño | On the toilet | Komunera joatean | En anar al lavabo | Ao ir ao baño
+En relaciones | During sex | Harremanetan | En les relacions | Nas relacións
+Ovulación | Ovulation | Obulazioa | Ovulació | Ovulación
+Cómo te afectó | How it affected you | Nola eragin zizun | Com t'ha afectat | Como che afectou
+Falté al trabajo/estudios | Missed work/school | Lanera/ikastera ez nintzen joan | Vaig faltar a la feina/estudis | Faltei ao traballo/estudos
+Tuve que tumbarme | Had to lie down | Etzan egin behar izan nuen | Vaig haver d'estirar-me | Tiven que deitarme
+Cancelé planes | Cancelled plans | Planak bertan behera utzi nituen | Vaig cancel·lar plans | Cancelei plans
+No pude dormir | Couldn't sleep | Ezin izan nuen lo egin | No vaig poder dormir | Non puiden durmir
+Analgésico y dosis | Painkiller and dose | Analgesikoa eta dosia | Analgèsic i dosi | Analxésico e dose
+p. ej. ibuprofeno {0} mg | e.g. ibuprofen {0} mg | adib. ibuprofenoa {0} mg | p. ex. ibuprofèn {0} mg | p. ex. ibuprofeno {0} mg
+Ibuprofeno {0} mg | Ibuprofen {0} mg | Ibuprofenoa {0} mg | Ibuprofèn {0} mg | Ibuprofeno {0} mg
+Temperatura basal (°C, al despertar) | Basal temperature (°C, on waking) | Oinarrizko tenperatura (°C, esnatzean) | Temperatura basal (°C, en despertar-te) | Temperatura basal (°C, ao espertar)
+Test de ovulación (LH) | Ovulation test (LH) | Obulazio-testa (LH) | Test d'ovulació (LH) | Test de ovulación (LH)
+Negativo | Negative | Negatiboa | Negatiu | Negativo
+Positivo | Positive | Positiboa | Positiu | Positivo
+Flujo / moco cervical | Discharge / cervical mucus | Jarioa / zerbixeko mukia | Flux / moc cervical | Fluxo / moco cervical
+Ese día | That day | Egun hartan | Aquell dia | Ese día
+Relaciones | Sex | Harremanak | Relacions | Relacións
+Test de embarazo positivo | Positive pregnancy test | Haurdunaldi-test positiboa | Test d'embaràs positiu | Test de embarazo positivo
+Señales | Signs | Seinaleak | Senyals | Sinais
+Vello nuevo | New hair growth | Ile berria | Borrissol nou | Vello novo
+Caída de pelo | Hair loss | Ile-galera | Caiguda de cabell | Caída de cabelo
+Piel más oscura | Darker skin | Azal ilunagoa | Pell més fosca | Pel máis escura
+Antojos de dulce | Sweet cravings | Gozo-gogoa | Desig de dolç | Antollos de doce
+Peso (kg) | Weight (kg) | Pisua (kg) | Pes (kg) | Peso (kg)
+Medicación | Medication | Botikak | Medicació | Medicación
+p. ej. metformina {0} mg | e.g. metformin {0} mg | adib. metformina {0} mg | p. ex. metformina {0} mg | p. ex. metformina {0} mg
+Sofocos hoy | Hot flushes today | Bero-boladak gaur | Fogots avui | Afogos hoxe
+Noche | Night | Gaua | Nit | Noite
+Sudores nocturnos | Night sweats | Gaueko izerdiak | Suors nocturnes | Suores nocturnas
+Calidad del sueño | Sleep quality | Loaren kalitatea | Qualitat del son | Calidade do sono
+Otros | Other | Besteak | Altres | Outros
+Sequedad vaginal | Vaginal dryness | Baginako lehortasuna | Sequedat vaginal | Sequidade vaxinal
+Niebla mental | Brain fog | Buru-lainoa | Boira mental | Néboa mental
+Dolor articular | Joint pain | Artikulazioetako mina | Dolor articular | Dor articular
+Palpitaciones | Palpitations | Taupadak | Palpitacions | Palpitacións
+Cambios de humor | Mood swings | Aldarte-aldaketak | Canvis d'humor | Cambios de humor
+Terapia hormonal | Hormone therapy | Hormona-terapia | Teràpia hormonal | Terapia hormonal
+p. ej. gel de estradiol | e.g. estradiol gel | adib. estradiol-gela | p. ex. gel d'estradiol | p. ex. xel de estradiol
+Sangrado | Bleeding | Odol-jarioa | Sagnat | Sangrado
+Síntomas | Symptoms | Sintomak | Símptomes | Síntomas
+Ánimo | Mood | Aldartea | Estat d'ànim | Ánimo
+Producto | Product | Produktua | Producte | Produto
+Compresa | Pad | Konpresa | Compresa | Compresa
+Tampón | Tampon | Tanpoia | Tampó | Tampón
+Copa | Cup | Kopa | Copa | Copa
+Braga menstrual | Period pants | Hileko-kuleroak | Calces menstruals | Braga menstrual
+Disco | Disc | Diskoa | Disc | Disco
+Salvaslip | Panty liner | Salbaslipa | Salvaslip | Salvaeslip
+Cambios en el día | Changes in the day | Aldaketak egunean | Canvis al dia | Cambios no día
+Color | Colour | Kolorea | Color | Cor
+Además | Also | Gainera | A més | Ademais
+Coágulos | Clots | Koaguluak | Quallons | Coágulos
+Manché la ropa o la cama | Stained clothes or bed | Arropa edo ohea zikindu nituen | Vaig tacar la roba o el llit | Manchei a roupa ou a cama
+Cómo es hoy | What it's like today | Nolakoa den gaur | Com és avui | Como é hoxe
+Energía | Energy | Energia | Energia | Enerxía
+Estrés | Stress | Estresa | Estrès | Estrés
+Horas de sueño | Hours of sleep | Lo-orduak | Hores de son | Horas de sono
+Digestión | Digestion | Digestioa | Digestió | Dixestión
+Estreñimiento | Constipation | Idorreria | Restrenyiment | Estrinximento
+Diarrea | Diarrhoea | Beherakoa | Diarrea | Diarrea
+Gases | Wind | Haizeak | Gasos | Gases
+Hinchazón abdominal | Abdominal bloating | Sabelaldeko hantura | Inflor abdominal | Inchazo abdominal
+Ardor | Heartburn | Errea | Cremor | Azedume
+Piel | Skin | Azala | Pell | Pel
+Granos | Spots | Pikorrak | Grans | Grans
+Piel grasa | Oily skin | Azal koipetsua | Pell greixosa | Pel graxa
+Piel seca | Dry skin | Azal lehorra | Pell seca | Pel seca
+Luminosa | Glowing | Distiratsua | Lluminosa | Luminosa
+Antojos | Cravings | Gogoak | Desitjos | Antollos
+Dulce | Sweet | Gozoa | Dolç | Doce
+Salado | Salty | Gazia | Salat | Salgado
+Chocolate | Chocolate | Txokolatea | Xocolata | Chocolate
+Carbohidratos | Carbs | Karbohidratoak | Carbohidrats | Hidratos de carbono
+Más hambre | Hungrier | Gose handiagoa | Més gana | Máis fame
+Ejercicio | Exercise | Ariketa | Exercici | Exercicio
+Caminar | Walking | Ibiltzea | Caminar | Camiñar
+Correr | Running | Korrika | Córrer | Correr
+Fuerza | Strength | Indarra | Força | Forza
+Yoga/Pilates | Yoga/Pilates | Yoga/Pilates | Ioga/Pilates | Ioga/Pilates
+Bici | Cycling | Bizikleta | Bici | Bici
+Nadar | Swimming | Igeriketa | Nedar | Nadar
+Baile | Dancing | Dantza | Ball | Baile
+Descanso | Rest | Atsedena | Descans | Descanso
+Minutos de ejercicio | Minutes of exercise | Ariketa-minutuak | Minuts d'exercici | Minutos de exercicio
+Vasos de agua | Glasses of water | Ur-basoak | Gots d'aigua | Vasos de auga
+Cafeína | Caffeine | Kafeina | Cafeïna | Cafeína
+Alcohol | Alcohol | Alkohola | Alcohol | Alcohol
+Deseo | Desire | Desioa | Desig | Desexo
+Con protección | Protected | Babesarekin | Amb protecció | Con protección
+Sin protección | Unprotected | Babesik gabe | Sense protecció | Sen protección
+Dolor en las relaciones | Pain during sex | Mina harremanetan | Dolor en les relacions | Dor nas relacións
+Qué has tomado hoy | What you've taken today | Zer hartu duzun gaur | Què has pres avui | Que tomaches hoxe
+p. ej. hierro, ácido fólico, ibuprofeno | e.g. iron, folic acid, ibuprofen | adib. burdina, azido folikoa, ibuprofenoa | p. ex. ferro, àcid fòlic, ibuprofèn | p. ex. ferro, ácido fólico, ibuprofeno
+Notas | Notes | Oharrak | Notes | Notas
+{0} dato | {0} entry | {0} datu | {0} dada | {0} dato
+{0} datos | {0} entries | {0} datu | {0} dades | {0} datos
+
+## Registro rápido
+¿Has sangrado hoy? | Have you bled today? | Odolik egin duzu gaur? | Has sagnat avui? | Sangraches hoxe?
+Un poco (manchado) | A little (spotting) | Pixka bat (orbanak) | Una mica (tacat) | Un pouco (manchado)
+¿Cuánto te duele hoy? | How much does it hurt today? | Zenbat egiten dizu min gaur? | Quant et fa mal avui? | Canto che doe hoxe?
+{0} es nada y {1} el peor dolor que imagines. | {0} is nothing and {1} the worst pain you can imagine. | {0} ezer ez da, eta {1} imajina dezakezun minik handiena. | {0} és res i {1} el pitjor dolor que puguis imaginar. | {0} é nada e {1} a peor dor que imaxines.
+De {0} (nada) a {1} (el peor dolor). | From {0} (none) to {1} (worst pain). | {0} (batere ez) eta {1} (minik handiena) bitartean. | De {0} (res) a {1} (el pitjor dolor). | De {0} (nada) a {1} (a peor dor).
+¿Cómo te sientes? | How are you feeling? | Nola sentitzen zara? | Com et sents? | Como te sentes?
+¿Te has hecho un test de ovulación? | Have you done an ovulation test? | Obulazio-testik egin duzu? | T'has fet un test d'ovulació? | Fixeches un test de ovulación?
+No me lo he hecho | I haven't done one | Ez dut egin | No me l'he fet | Non mo fixen
+¿Notas algo en el cuerpo? | Do you notice anything in your body? | Zerbait nabaritzen duzu gorputzean? | Notes alguna cosa al cos? | Notas algo no corpo?
+Si no notas nada, sigue sin elegir. | If you don't notice anything, carry on without choosing. | Ezer nabaritzen ez baduzu, jarraitu ezer aukeratu gabe. | Si no notes res, continua sense triar. | Se non notas nada, segue sen escoller.
+¿Cuántos sofocos has tenido hoy? | How many hot flushes have you had today? | Zenbat bero-bolada izan dituzu gaur? | Quants fogots has tingut avui? | Cantos afogos tiveches hoxe?
+¿Has notado alguna de estas cosas? | Have you noticed any of these? | Hauetakoren bat nabaritu duzu? | Has notat alguna d'aquestes coses? | Notaches algunha destas cousas?
+¿Cuánta energía tienes? | How much energy do you have? | Zenbat energia duzu? | Quanta energia tens? | Canta enerxía tes?
+¿Cómo es tu flujo hoy? | What's your discharge like today? | Nolakoa da zure jarioa gaur? | Com és el teu flux avui? | Como é o teu fluxo hoxe?
+No me he fijado | I haven't noticed | Ez naiz fijatu | No m'hi he fixat | Non me fixei
+¿Qué temperatura tenías al despertar? | What was your temperature on waking? | Zer tenperatura zenuen esnatzean? | Quina temperatura tenies en despertar-te? | Que temperatura tiñas ao espertar?
+En °C, antes de levantarte. | In °C, before getting up. | °C-tan, altxatu aurretik. | En °C, abans d'aixecar-te. | En °C, antes de levantarte.
+¿Te has acordado de la pastilla? | Did you remember your pill? | Pilula hartzea gogoratu zaizu? | T'has recordat de la píndola? | Acordácheste da pílula?
+¿Te has acordado del parche? | Did you remember your patch? | Adabakia gogoratu zaizu? | T'has recordat del pegat? | Acordácheste do parche?
+¿Te has acordado del anillo? | Did you remember your ring? | Eraztuna gogoratu zaizu? | T'has recordat de l'anell? | Acordácheste do anel?
+¿Te has acordado de la pastilla hoy? | Did you remember your pill today? | Gaur pilula hartzea gogoratu zaizu? | Avui t'has recordat de la píndola? | Hoxe acordácheste da pílula?
+¿Te has acordado del parche hoy? | Did you remember your patch today? | Gaur adabakia gogoratu zaizu? | Avui t'has recordat del pegat? | Hoxe acordácheste do parche?
+¿Te has acordado del anillo hoy? | Did you remember your ring today? | Gaur eraztuna gogoratu zaizu? | Avui t'has recordat de l'anell? | Hoxe acordácheste do anel?
+Hoy ya está. ¡Bien! | Done for today. Nice! | Gaurkoa eginda. Ondo! | Avui ja està. Molt bé! | Hoxe xa está. Ben!
+¡Gracias por contármelo! | Thanks for telling me! | Eskerrik asko kontatzeagatik! | Gràcies per explicar-m'ho! | Grazas por contarmo!
+Esto es lo que tengo de hoy: | Here's what I have for today: | Hau da gaurtik daukadana: | Això és el que tinc d'avui: | Isto é o que teño de hoxe:
+Nada todavía. No pasa nada. | Nothing yet. That's fine. | Ezer ez oraindik. Ez da ezer gertatzen. | Res encara. No passa res. | Nada aínda. Non pasa nada.
+Anotado: {0} de {1}. | Logged: {0} of {1}. | Idatzita: {0}/{1}. | Anotat: {0} de {1}. | Anotado: {0} de {1}.
+
+## Inicio
+Hola, {0} | Hi, {0} | Kaixo, {0} | Hola, {0} | Ola, {0}
+Hola | Hi | Kaixo | Hola | Ola
+Cuando anotes tu regla, aquí verás tu ciclo. | Once you log your period, you'll see your cycle here. | Hilekoa idazten duzunean, zure zikloa hemen ikusiko duzu. | Quan anotis la regla, aquí veuràs el teu cicle. | Cando anotes a regra, aquí verás o teu ciclo.
+Estás con la regla, día {0} de tu ciclo. | You're on your period, day {0} of your cycle. | Hilekoarekin zaude, zure zikloaren {0}. eguna. | Tens la regla, dia {0} del teu cicle. | Estás coa regra, día {0} do teu ciclo.
+Hoy es el día {0} de tu ciclo. | Today is day {0} of your cycle. | Gaur zure zikloaren {0}. eguna da. | Avui és el dia {0} del teu cicle. | Hoxe é o día {0} do teu ciclo.
+La regla se retrasa {0} | Period {0} late | Hilekoa {0} berandu dabil | La regla es retarda {0} | A regra atrásase {0}
+La regla se retrasa | Period is late | Hilekoa berandu dabil | La regla es retarda | A regra atrásase
+Regla hoy, quizá | Period today, maybe | Hilekoa gaur, agian | Regla avui, potser | Regra hoxe, quizais
+Regla en unos {0} | Period in about {0} | Hilekoa {0} inguru barru | Regla d'aquí a uns {0} | Regra en arredor de {0}
+Regla en {0} | Period in {0} | Hilekoa {0} barru | Regla d'aquí a {0} | Regra en {0}
+Días fértiles ahora | Fertile days now | Egun emankorrak orain | Dies fèrtils ara | Días fértiles agora
+Días fértiles: {0} – {1} | Fertile days: {0} – {1} | Egun emankorrak: {0} – {1} | Dies fèrtils: {0} – {1} | Días fértiles: {0} – {1}
+Ciclo medio: {0} | Average cycle: {0} | Batez besteko zikloa: {0} | Cicle mitjà: {0} | Ciclo medio: {0}
+Tu regla se retrasa {0} | Your period is {0} late | Zure hilekoa {0} berandu dabil | La teva regla es retarda {0} | A túa regra atrásase {0}
+Es normal que varíe un poco: el estrés, viajar o dormir mal la mueven. Si te preocupa, puedes hacerte un test o hablar con tu médica. | It's normal for it to vary a bit: stress, travel or poor sleep can shift it. If you're worried, you can take a test or talk to your doctor. | Normala da pixka bat aldatzea: estresak, bidaiek edo gaizki lo egiteak mugitzen dute. Kezkatzen bazaitu, test bat egin dezakezu edo zure medikuarekin hitz egin. | És normal que variï una mica: l'estrès, viatjar o dormir malament la mouen. Si et preocupa, pots fer-te un test o parlar amb la teva metgessa. | É normal que varíe un pouco: o estrés, viaxar ou durmir mal móvena. Se che preocupa, podes facer un test ou falar coa túa médica.
+Me ha bajado | It's arrived | Etorri zait | M'ha baixat | Baixoume
+Puede que te baje pronto | Your period may come soon | Laster etor dakizuke | Potser et baixa aviat | Pode que che baixe pronto
+Lleva algo encima por si acaso. Cuando llegue, me lo cuentas con un toque. | Carry something just in case. When it arrives, tell me with one tap. | Eraman zerbait badaezpada. Iristen denean, kontatu ukitu batekin. | Porta alguna cosa a sobre per si de cas. Quan arribi, m'ho expliques amb un toc. | Leva algo enriba por se acaso. Cando chegue, cóntamo cun toque.
+Estás con la regla | You're on your period | Hilekoarekin zaude | Tens la regla | Estás coa regra
+Hoy: {0}. Calor en la tripa, agua y descanso ayudan con los calambres. | Today: {0}. Warmth on your tummy, water and rest help with cramps. | Gaur: {0}. Sabelean beroa, ura eta atsedena lagungarriak dira karranpetarako. | Avui: {0}. Calor a la panxa, aigua i descans ajuden amb les rampes. | Hoxe: {0}. Calor na barriga, auga e descanso axudan cos cólicos.
+manchado | spotting | orbanak | tacat | manchado
+ligero | light | arina | lleuger | lixeiro
+medio | medium | ertaina | mitjà | medio
+abundante | heavy | ugaria | abundant | abundante
+Estás en tus días fértiles | You're in your fertile days | Zure egun emankorretan zaude | Ets als teus dies fèrtils | Estás nos teus días fértiles
+Es una estimación. Un test de ovulación te lo confirma. | It's an estimate. An ovulation test will confirm it. | Estimazio bat da. Obulazio-test batek baieztatuko dizu. | És una estimació. Un test d'ovulació t'ho confirma. | É unha estimación. Un test de ovulación confírmacho.
+Test negativo | Negative test | Test negatiboa | Test negatiu | Test negativo
+Test positivo | Positive test | Test positiboa | Test positiu | Test positivo
+Tus próximos días fértiles | Your next fertile days | Zure hurrengo egun emankorrak | Els teus propers dies fèrtils | Os teus próximos días fértiles
+Ovulación estimada hacia el {0}. | Estimated ovulation around {0}. | Obulazio estimatua: {0} inguruan. | Ovulació estimada cap al {0}. | Ovulación estimada arredor do {0}.
+Este ciclo va largo: día {0} | This cycle is running long: day {0} | Ziklo hau luze doa: {0}. eguna | Aquest cicle va llarg: dia {0} | Este ciclo vai longo: día {0}
+Con SOP es frecuente. Si pasan más de {0} meses sin regla, coméntalo con tu médica. | It's common with PCOS. If more than {0} months go by without a period, mention it to your doctor. | OPSarekin ohikoa da. {0} hilabete baino gehiago igarotzen badira hilekorik gabe, esan zure medikuari. | Amb SOP és freqüent. Si passen més de {0} mesos sense regla, comenta-ho amb la teva metgessa. | Coa SOP é frecuente. Se pasan máis de {0} meses sen regra, coméntallo á túa médica.
+Tus ciclos con SOP | Your cycles with PCOS | Zure zikloak OPSarekin | Els teus cicles amb SOP | Os teus ciclos con SOP
+Como pueden variar, te muestro la próxima regla como un rango de fechas, no como un día exacto. | As they can vary, I show your next period as a date range, not an exact day. | Alda daitezkeenez, hurrengo hilekoa data-tarte gisa erakusten dizut, ez egun zehatz gisa. | Com que poden variar, et mostro la propera regla com un interval de dates, no com un dia exacte. | Como poden variar, móstroche a próxima regra como un intervalo de datas, non como un día exacto.
+Próxima regla | Next period | Hurrengo hilekoa | Propera regla | Próxima regra
+Con retraso | Late | Berandu | Amb retard | Con atraso
+Tus ciclos duran unos {0} días (± {1}). | Your cycles last about {0} days (± {1}). | Zure zikloek {0} egun inguru irauten dute (± {1}). | Els teus cicles duren uns {0} dies (± {1}). | Os teus ciclos duran uns {0} días (± {1}).
+Con un par de reglas más, afino la predicción. | A couple more periods and I'll fine-tune the prediction. | Hileko pare bat gehiagorekin, iragarpena zehaztuko dut. | Amb un parell de regles més, afino la predicció. | Cun par de regras máis, afino a predición.
+Un secreto | A secret | Sekretu bat | Un secret | Un segredo
+Los primeros años es muy normal que la regla vaya y venga sin avisar. No te preocupes si no cuadra con las fechas. | In the first years it's very normal for your period to come and go without warning. Don't worry if it doesn't match the dates. | Lehen urteetan oso normala da hilekoa abisatu gabe etortzea eta joatea. Ez kezkatu datekin bat ez badator. | Els primers anys és molt normal que la regla vagi i vingui sense avisar. No et preocupis si no quadra amb les dates. | Os primeiros anos é moi normal que a regra vaia e veña sen avisar. Non te preocupes se non cadra coas datas.
+Sobre tu método | About your method | Zure metodoari buruz | Sobre el teu mètode | Sobre o teu método
+ilargi te ayuda a no olvidarte, pero no calcula días sin riesgo de embarazo. | ilargi helps you not forget, but it doesn't work out days with no risk of pregnancy. | ilargik ez ahazten laguntzen dizu, baina ez ditu haurdunaldi-arriskurik gabeko egunak kalkulatzen. | ilargi t'ajuda a no oblidar-te'n, però no calcula dies sense risc d'embaràs. | ilargi axúdache a non esquecerte, pero non calcula días sen risco de embarazo.
+ilargi registra tu método; no calcula días sin riesgo de embarazo. | ilargi records your method; it doesn't work out days with no risk of pregnancy. | ilargik zure metodoa erregistratzen du; ez ditu haurdunaldi-arriskurik gabeko egunak kalkulatzen. | ilargi registra el teu mètode; no calcula dies sense risc d'embaràs. | ilargi rexistra o teu método; non calcula días sen risco de embarazo.
+Tu método · {0} | Your method · {0} | Zure metodoa · {0} | El teu mètode · {0} | O teu método · {0}
+
+## Ficha de un día
+Hoy, {0} | Today, {0} | Gaur, {0} | Avui, {0} | Hoxe, {0}
+Ayer, {0} | Yesterday, {0} | Atzo, {0} | Ahir, {0} | Onte, {0}
+Mañana, {0} | Tomorrow, {0} | Bihar, {0} | Demà, {0} | Mañá, {0}
+Mañana | Tomorrow | Bihar | Demà | Mañá
+Ayer | Yesterday | Atzo | Ahir | Onte
+Dentro de {0} | In {0} | {0} barru | D'aquí a {0} | Dentro de {0}
+Hace {0} | {0} ago | Duela {0} | Fa {0} | Hai {0}
+{0} día | {0} day | {0} egun | {0} dia | {0} día
+{0} días | {0} days | {0} egun | {0} dies | {0} días
+{0} cosa | {0} thing | {0} gauza | {0} cosa | {0} cousa
+{0} cosas | {0} things | {0} gauza | {0} coses | {0} cousas
+Toca para cambiar lo que quieras | Tap to change anything you like | Ukitu nahi duzuna aldatzeko | Toca per canviar el que vulguis | Toca para cambiar o que queiras
+Toca lo que quieras anotar | Tap whatever you want to log | Ukitu idatzi nahi duzuna | Toca el que vulguis anotar | Toca o que queiras anotar
+Aún no ha llegado | It hasn't come yet | Oraindik ez da iritsi | Encara no ha arribat | Aínda non chegou
+Este día aún no ha llegado: podrás anotarlo cuando llegue. | This day hasn't come yet: you can log it when it does. | Egun hau oraindik ez da iritsi: iristen denean idatzi ahal izango duzu. | Aquest dia encara no ha arribat: el podràs anotar quan arribi. | Este día aínda non chegou: poderás anotalo cando chegue.
+Aún no sé en qué día del ciclo cae | I don't know yet which cycle day this is | Oraindik ez dakit zikloaren zein egunetan dagoen | Encara no sé en quin dia del cicle cau | Aínda non sei en que día do ciclo cae
+Anota tu última regla y te diré qué toca cada día. | Log your last period and I'll tell you what each day brings. | Idatzi zure azken hilekoa eta egun bakoitzean zer dagokion esango dizut. | Anota la teva última regla i et diré què toca cada dia. | Anota a túa última regra e direiche que toca cada día.
+Antes de tus registros | Before your records | Zure erregistroen aurretik | Abans dels teus registres | Antes dos teus rexistros
+Ese día es anterior a la primera regla que anotaste. | That day is before the first period you logged. | Egun hori idatzi zenuen lehen hilekoaren aurrekoa da. | Aquell dia és anterior a la primera regla que vas anotar. | Ese día é anterior á primeira regra que anotaches.
+Día {0} de tu ciclo | Day {0} of your cycle | Zure zikloaren {0}. eguna | Dia {0} del teu cicle | Día {0} do teu ciclo
+Sería el día {0} de tu ciclo | It would be day {0} of your cycle | Zure zikloaren {0}. eguna litzateke | Seria el dia {0} del teu cicle | Sería o día {0} do teu ciclo
+Sería el día {0} de tu próximo ciclo | It would be day {0} of your next cycle | Zure hurrengo zikloaren {0}. eguna litzateke | Seria el dia {0} del teu proper cicle | Sería o día {0} do teu próximo ciclo
+Sería el día {0} del ciclo siguiente | It would be day {0} of the cycle after | Ondorengo zikloaren {0}. eguna litzateke | Seria el dia {0} del cicle següent | Sería o día {0} do ciclo seguinte
+Sería el día {0} dentro de {1} ciclos | It would be day {0}, {1} cycles from now | {1} ziklo barru, {0}. eguna litzateke | Seria el dia {0} d'aquí a {1} cicles | Sería o día {0} dentro de {1} ciclos
+Regla · día {0} | Period · day {0} | Hilekoa · {0}. eguna | Regla · dia {0} | Regra · día {0}
+Regla prevista · día {0} | Expected period · day {0} | Aurreikusitako hilekoa · {0}. eguna | Regla prevista · dia {0} | Regra prevista · día {0}
+Retraso: {0} | Late: {0} | Atzerapena: {0} | Retard: {0} | Atraso: {0}
+Si para entonces aún no te ha bajado, llevarías | If it hasn't come by then, you'd be | Ordurako etorri ez bazaizu, atzerapena: | Si aleshores encara no t'ha baixat, portaries | Se para entón aínda non che baixou, levarías
+{0} de retraso | {0} late | {0} | {0} de retard | {0} de atraso
+Ovulación (estimada) | Ovulation (estimated) | Obulazioa (estimatua) | Ovulació (estimada) | Ovulación (estimada)
+Días fértiles (estimados) | Fertile days (estimated) | Egun emankorrak (estimatuak) | Dies fèrtils (estimats) | Días fértiles (estimados)
+Fase menstrual | Menstrual phase | Fase menstruala | Fase menstrual | Fase menstrual
+Fase menstrual (estimada) | Menstrual phase (estimated) | Fase menstruala (estimatua) | Fase menstrual (estimada) | Fase menstrual (estimada)
+Fase folicular | Follicular phase | Fase folikularra | Fase fol·licular | Fase folicular
+Fase folicular (estimada) | Follicular phase (estimated) | Fase folikularra (estimatua) | Fase fol·licular (estimada) | Fase folicular (estimada)
+Alrededor de la ovulación | Around ovulation | Obulazioaren inguruan | Al voltant de l'ovulació | Arredor da ovulación
+Alrededor de la ovulación (estimada) | Around ovulation (estimated) | Obulazioaren inguruan (estimatua) | Al voltant de l'ovulació (estimada) | Arredor da ovulación (estimada)
+Fase lútea | Luteal phase | Fase luteoa | Fase lútia | Fase lútea
+Fase lútea (estimada) | Luteal phase (estimated) | Fase luteoa (estimatua) | Fase lútia (estimada) | Fase lútea (estimada)
+Es normal tener menos energía; el calor y el descanso suelen ayudar. | It's normal to have less energy; warmth and rest usually help. | Normala da energia gutxiago izatea; beroak eta atsedenak lagundu ohi dute. | És normal tenir menys energia; la calor i el descans solen ajudar. | É normal ter menos enerxía; a calor e o descanso adoitan axudar.
+Muchas personas notan más energía y mejor ánimo estos días. | Many people notice more energy and a better mood these days. | Pertsona askok energia gehiago eta aldarte hobea nabaritzen dute egun hauetan. | Moltes persones noten més energia i millor ànim aquests dies. | Moitas persoas notan máis enerxía e mellor ánimo estes días.
+Puede notarse más flujo, transparente y elástico. | You may notice more discharge, clear and stretchy. | Jario gehiago nabari daiteke, garden eta elastikoa. | Es pot notar més flux, transparent i elàstic. | Pode notarse máis fluxo, transparente e elástico.
+Hacia el final es habitual notar hinchazón, sensibilidad o cambios de ánimo. | Towards the end it's common to notice bloating, tenderness or mood changes. | Amaiera aldera ohikoa da hantura, sentikortasuna edo aldarte-aldaketak nabaritzea. | Cap al final és habitual notar inflor, sensibilitat o canvis d'ànim. | Cara ao final é habitual notar inchazo, sensibilidade ou cambios de ánimo.
+Desde ese día, la regla llegaría en | From that day, your period would come in | Egun horretatik, hilekoa honen buruan etorriko litzateke: | Des d'aquell dia, la regla arribaria en | Desde ese día, a regra chegaría en
+Desde ese día, la regla llegó en | From that day, your period came in | Egun horretatik, hilekoa honen buruan etorri zen: | Des d'aquell dia, la regla va arribar en | Desde ese día, a regra chegou en
+(estimado). | (estimated). | (estimatua). | (estimat). | (estimado).
+Anotaste {0} ese día. | You logged {0} that day. | {0} idatzi zenituen egun hartan. | Vas anotar {0} aquell dia. | Anotaches {0} ese día.
+Aún no has anotado nada hoy. | You haven't logged anything today yet. | Oraindik ez duzu ezer idatzi gaur. | Encara no has anotat res avui. | Aínda non anotaches nada hoxe.
+No anotaste nada más ese día. | You didn't log anything else that day. | Ez zenuen beste ezer idatzi egun hartan. | No vas anotar res més aquell dia. | Non anotaches nada máis ese día.
+Estimación: con tus ciclos puede moverse ± {0} días. | Estimate: with your cycles it may shift ± {0} days. | Estimazioa: zure zikloekin ± {0} egun mugi daiteke. | Estimació: amb els teus cicles es pot moure ± {0} dies. | Estimación: cos teus ciclos pode moverse ± {0} días.
+Estimación a partir de tus ciclos anteriores. | Estimate based on your previous cycles. | Zure aurreko zikloetan oinarritutako estimazioa. | Estimació a partir dels teus cicles anteriors. | Estimación a partir dos teus ciclos anteriores.
+Con tu método no se muestran fases ni días fértiles: ilargi no calcula días sin riesgo de embarazo. | With your method, phases and fertile days aren't shown: ilargi doesn't work out days with no risk of pregnancy. | Zure metodoarekin ez dira faseak ez egun emankorrak erakusten: ilargik ez ditu haurdunaldi-arriskurik gabeko egunak kalkulatzen. | Amb el teu mètode no es mostren fases ni dies fèrtils: ilargi no calcula dies sense risc d'embaràs. | Co teu método non se mostran fases nin días fértiles: ilargi non calcula días sen risco de embarazo.
+Lo que anotaste | What you logged | Idatzi zenuena | El que vas anotar | O que anotaches
+{0} · estimado | {0} · estimated | {0} · estimatua | {0} · estimat | {0} · estimado
+día de tu ciclo | day of your cycle | zure zikloaren eguna | dia del teu cicle | día do teu ciclo
+
+## Luna
+Luna nueva | New moon | Ilberria | Lluna nova | Lúa nova
+Luna creciente | Waxing crescent | Ilgora | Lluna creixent | Lúa crecente
+Cuarto creciente | First quarter | Ilgora-laurdena | Quart creixent | Cuarto crecente
+Gibosa creciente | Waxing gibbous | Ilgora konkorra | Gibosa creixent | Xibosa crecente
+Luna llena | Full moon | Ilbetea | Lluna plena | Lúa chea
+Gibosa menguante | Waning gibbous | Ilbehera konkorra | Gibosa minvant | Xibosa minguante
+Cuarto menguante | Last quarter | Ilbehera-laurdena | Quart minvant | Cuarto minguante
+Luna menguante | Waning crescent | Ilbehera | Lluna minvant | Lúa minguante
+Tu luna sigue tu ciclo, no la del cielo: nueva cuando empieza la regla, llena hacia la ovulación y menguante al final. | Your moon follows your cycle, not the sky: new when your period starts, full around ovulation and waning at the end. | Zure ilargiak zure zikloari jarraitzen dio, ez zerukoari: berria hilekoa hastean, betea obulazio inguruan eta beherantz amaieran. | La teva lluna segueix el teu cicle, no la del cel: nova quan comença la regla, plena cap a l'ovulació i minvant al final. | A túa lúa segue o teu ciclo, non a do ceo: nova cando empeza a regra, chea cara á ovulación e minguante ao final.
+Tu luna sigue tu ciclo, no la del cielo: nueva cuando empieza la regla y menguante al final. | Your moon follows your cycle, not the sky: new when your period starts and waning at the end. | Zure ilargiak zure zikloari jarraitzen dio, ez zerukoari: berria hilekoa hastean eta beherantz amaieran. | La teva lluna segueix el teu cicle, no la del cel: nova quan comença la regla i minvant al final. | A túa lúa segue o teu ciclo, non a do ceo: nova cando empeza a regra e minguante ao final.
+
+## Calendario
+• Día con anotaciones | • Day with entries | • Oharrak dituen eguna | • Dia amb anotacions | • Día con anotacións
+Regla | Period | Hilekoa | Regla | Regra
+Regla prevista | Expected period | Aurreikusitako hilekoa | Regla prevista | Regra prevista
+Próximas fechas | Coming up | Datozen datak | Properes dates | Próximas datas
+Anota tu última regla y aquí verás lo que viene. | Log your last period and you'll see what's coming here. | Idatzi zure azken hilekoa eta hemen ikusiko duzu zer datorren. | Anota la teva última regla i aquí veuràs el que ve. | Anota a túa última regra e aquí verás o que vén.
+En {0} | In {0} | {0}n | Al {0} | En {0}
+Días con regla | Days with period | Hilekodun egunak | Dies amb regla | Días con regra
+Días con anotaciones | Days with entries | Oharrak dituzten egunak | Dies amb anotacions | Días con anotacións
+Toca cualquier día, pasado o futuro, para ver qué toca y cómo está tu luna. | Tap any day, past or future, to see what's going on and how your moon looks. | Ukitu edozein egun, iragana edo etorkizunekoa, zer dagokion eta zure ilargia nola dagoen ikusteko. | Toca qualsevol dia, passat o futur, per veure què toca i com és la teva lluna. | Toca calquera día, pasado ou futuro, para ver que toca e como está a túa lúa.
+Ovulación estimada | Estimated ovulation | Obulazio estimatua | Ovulació estimada | Ovulación estimada
+Días fértiles | Fertile days | Egun emankorrak | Dies fèrtils | Días fértiles
+Hoy | Today | Gaur | Avui | Hoxe
+
+## Patrones
+Tus patrones | Your patterns | Zure ereduak | Els teus patrons | Os teus patróns
+Cuando lleves unas semanas anotando (energía, sueño, dolor, síntomas…), aquí verás cómo cambian a lo largo de tu ciclo. | Once you've been logging for a few weeks (energy, sleep, pain, symptoms…), you'll see here how they change through your cycle. | Aste batzuk idazten daramatzazunean (energia, loa, mina, sintomak…), hemen ikusiko duzu nola aldatzen diren zure zikloan zehar. | Quan portis unes setmanes anotant (energia, son, dolor, símptomes…), aquí veuràs com canvien al llarg del teu cicle. | Cando leves unhas semanas anotando (enerxía, sono, dor, síntomas…), aquí verás como cambian ao longo do teu ciclo.
+Medias a partir de lo que has anotado en {0}. Son tuyas, no un diagnóstico. | Averages from what you've logged over {0}. They're yours, not a diagnosis. | {0}tan idatzi duzunetik ateratako batez bestekoak. Zureak dira, ez diagnostiko bat. | Mitjanes a partir del que has anotat en {0}. Són teves, no un diagnòstic. | Medias a partir do que anotaches en {0}. Son túas, non un diagnóstico.
+{0}, según el día del ciclo · {1} | {0}, by cycle day · {1} | {0}, zikloaren egunaren arabera · {1} | {0}, segons el dia del cicle · {1} | {0}, segundo o día do ciclo · {1}
+{0} día anotado | {0} day logged | {0} egun idatzita | {0} dia anotat | {0} día anotado
+{0} días anotados | {0} days logged | {0} egun idatzita | {0} dies anotats | {0} días anotados
+Media de {0} (muy baja) a {1} (muy alta) | Average from {0} (very low) to {1} (very high) | Batez bestekoa, {0} (oso baxua) eta {1} (oso altua) artean | Mitjana d'{0} (molt baixa) a {1} (molt alta) | Media de {0} (moi baixa) a {1} (moi alta)
+Media de {0} a {1} | Average from {0} to {1} | Batez bestekoa, {0} eta {1} artean | Mitjana de {0} a {1} | Media de {0} a {1}
+Media de {0} (nada) a {1} (mucho) | Average from {0} (none) to {1} (a lot) | Batez bestekoa, {0} (batere ez) eta {1} (asko) artean | Mitjana d'{0} (gens) a {1} (molt) | Media de {0} (nada) a {1} (moito)
+Media de horas dormidas | Average hours slept | Lo egindako orduen batez bestekoa | Mitjana d'hores dormides | Media de horas durmidas
+Media de sofocos al día | Average hot flushes a day | Eguneko bero-boladen batez bestekoa | Mitjana de fogots al dia | Media de afogos ao día
+{0} media por día del ciclo | Average {0} by cycle day | {0}: batez bestekoa zikloaren egunaren arabera | {0}: mitjana per dia del cicle | {0}: media por día do ciclo
+Día {0} · sin datos | Day {0} · no data | {0}. eguna · daturik ez | Dia {0} · sense dades | Día {0} · sen datos
+Día {0} · {1} ({2}) | Day {0} · {1} ({2}) | {0}. eguna · {1} ({2}) | Dia {0} · {1} ({2}) | Día {0} · {1} ({2})
+Ver en tabla | Show as table | Ikusi taulan | Veure en taula | Ver en táboa
+Fase | Phase | Fasea | Fase | Fase
+Media | Average | Batez bestekoa | Mitjana | Media
+Días | Days | Egunak | Dies | Días
+Folicular | Follicular | Folikularra | Fol·licular | Folicular
+Lútea | Luteal | Luteoa | Lútia | Lútea
+Resto del ciclo | Rest of cycle | Zikloaren gainerakoa | Resta del cicle | Resto do ciclo
+Semana antes | Week before | Aurreko astea | Setmana abans | Semana antes
+Anticonceptivo | Contraceptive | Antisorgailua | Anticonceptiu | Anticonceptivo
+Placebo | Placebo | Plazeboa | Placebo | Placebo
+la regla | your period | hilekoan | la regla | a regra
+la fase folicular | the follicular phase | fase folikularrean | la fase fol·licular | a fase folicular
+los días de ovulación | the ovulation days | obulazio-egunetan | els dies d'ovulació | os días de ovulación
+la fase lútea | the luteal phase | fase luteoan | la fase lútia | a fase lútea
+el resto del ciclo | the rest of the cycle | zikloaren gainerakoan | la resta del cicle | o resto do ciclo
+la semana antes de la regla | the week before your period | hilekoaren aurreko astean | la setmana abans de la regla | a semana antes da regra
+Tu energía baja de media {0} puntos (de {1}) en los días de regla. | Your energy drops by {0} points on average (out of {1}) on period days. | Zure energia batez beste {0} puntu jaisten da ({1}etik) hileko-egunetan. | La teva energia baixa de mitjana {0} punts (de {1}) els dies de regla. | A túa enerxía baixa de media {0} puntos (de {1}) nos días de regra.
+Tu energía es más baja en {0} ({1}) que en {2} ({3}), de {4} a {5}. | Your energy is lower during {0} ({1}) than during {2} ({3}), from {4} to {5}. | Zure energia baxuagoa da {0} ({1}) {2} baino ({3}), {4}etik {5}era. | La teva energia és més baixa a {0} ({1}) que a {2} ({3}), d'{4} a {5}. | A túa enerxía é máis baixa en {0} ({1}) ca en {2} ({3}), de {4} a {5}.
+El dolor se concentra en {0} ({1} de {2} de media) y baja en {3} ({4}). | Pain is concentrated during {0} ({1} out of {2} on average) and drops during {3} ({4}). | Mina {0} pilatzen da (batez beste {1}/{2}) eta {3} jaisten da ({4}). | El dolor es concentra a {0} ({1} de {2} de mitjana) i baixa a {3} ({4}). | A dor concéntrase en {0} ({1} de {2} de media) e baixa en {3} ({4}).
+Tu estrés sube en {0} ({1}) y baja en {2} ({3}), de {4} a {5}. | Your stress rises during {0} ({1}) and drops during {2} ({3}), from {4} to {5}. | Zure estresa {0} igotzen da ({1}) eta {2} jaisten ({3}), {4}etik {5}era. | El teu estrès puja a {0} ({1}) i baixa a {2} ({3}), d'{4} a {5}. | O teu estrés sobe en {0} ({1}) e baixa en {2} ({3}), de {4} a {5}.
+Duermes menos en {0} ({1}) que en {2} ({3}). | You sleep less during {0} ({1}) than during {2} ({3}). | Gutxiago lo egiten duzu {0} ({1}) {2} baino ({3}). | Dorms menys a {0} ({1}) que a {2} ({3}). | Dormes menos en {0} ({1}) ca en {2} ({3}).
+Tienes más sofocos en {0} ({1} al día) que en {2} ({3}). | You have more hot flushes during {0} ({1} a day) than during {2} ({3}). | Bero-bolada gehiago dituzu {0} (egunean {1}) {2} baino ({3}). | Tens més fogots a {0} ({1} al dia) que a {2} ({3}). | Tes máis afogos en {0} ({1} ao día) ca en {2} ({3}).
+En {0} sueles sentirte «{1}» ({2} % de esos días). | During {0} you tend to feel "{1}" ({2} % of those days). | {0} «{1}» sentitu ohi zara (egun horien % {2}). | A {0} sols sentir-te «{1}» ({2} % d'aquests dies). | En {0} adoitas sentirte «{1}» ({2} % deses días).
+«{0}» aparece sobre todo en {1}: {2} % de esos días. | "{0}" shows up mostly during {1}: {2} % of those days. | «{0}» batez ere {1} agertzen da: egun horien % {2}. | «{0}» apareix sobretot a {1}: {2} % d'aquests dies. | «{0}» aparece sobre todo en {1}: {2} % deses días.
+Síntomas y ánimo por fase | Symptoms and mood by phase | Sintomak eta aldartea faseka | Símptomes i ànim per fase | Síntomas e ánimo por fase
+Porcentaje de días de cada fase en que lo anotaste | Share of days in each phase when you logged it | Fase bakoitzeko egunen ehunekoa, idatzi zenuenean | Percentatge de dies de cada fase en què ho vas anotar | Porcentaxe de días de cada fase en que o anotaches
+{0} · {1}: {2} % | {0} · {1}: {2} % | {0} · {1}: % {2} | {0} · {1}: {2} % | {0} · {1}: {2} %
+Las fases son estimadas | Phases are estimated | Faseak estimatuak dira | Les fases són estimades | As fases son estimadas
+Aún no veo diferencias claras entre fases. Cuantos más días anotes, más fino será. | I can't see clear differences between phases yet. The more days you log, the sharper it gets. | Oraindik ez dut fase artean alde argirik ikusten. Zenbat eta egun gehiago idatzi, orduan eta zehatzagoa. | Encara no veig diferències clares entre fases. Com més dies anotis, més fi serà. | Aínda non vexo diferenzas claras entre fases. Canto máis días anotes, máis fino será.
+Dolor | Pain | Mina | Dolor | Dor
+Sofocos | Hot flushes | Bero-boladak | Fogots | Afogos
+
+## Informe y PDF
+Para tu consulta | For your appointment | Zure kontsultarako | Per a la teva consulta | Para a túa consulta
+Tu ciclo dura unos {0} días | Your cycle lasts about {0} days | Zure zikloak {0} egun inguru irauten du | El teu cicle dura uns {0} dies | O teu ciclo dura uns {0} días
+Aún no hay ciclos completos | No complete cycles yet | Oraindik ez dago ziklo osorik | Encara no hi ha cicles complets | Aínda non hai ciclos completos
+ciclo medio | average cycle | batez besteko zikloa | cicle mitjà | ciclo medio
+variación (días) | variation (days) | aldakuntza (egunak) | variació (dies) | variación (días)
+de regla | of period | hilekoa | de regla | de regra
+días con registro | days logged | erregistratutako egunak | dies amb registre | días con rexistro
+Duración de cada ciclo | Length of each cycle | Ziklo bakoitzaren iraupena | Durada de cada cicle | Duración de cada ciclo
+Aparecerá cuando registres dos reglas. | It'll appear once you log two periods. | Bi hileko erregistratzen dituzunean agertuko da. | Apareixerà quan registris dues regles. | Aparecerá cando rexistres dúas regras.
+Lo que más notas | What you notice most | Gehien nabaritzen duzuna | El que més notes | O que máis notas
+Sin síntomas anotados. | No symptoms logged. | Ez dago sintomarik idatzita. | Sense símptomes anotats. | Sen síntomas anotados.
+Resumen para tu consulta | Summary for your appointment | Kontsultarako laburpena | Resum per a la teva consulta | Resumo para a túa consulta
+Llévalo a la consulta en PDF o en papel, o cópialo como texto para un correo o tus notas. | Take it to your appointment as a PDF or on paper, or copy it as text for an email or your notes. | Eraman kontsultara PDFan edo paperean, edo kopiatu testu gisa mezu baterako edo zure oharretarako. | Porta-ho a la consulta en PDF o en paper, o copia-ho com a text per a un correu o les teves notes. | Lévao á consulta en PDF ou en papel, ou cópiao como texto para un correo ou as túas notas.
+Imprimir o guardar PDF | Print or save PDF | Inprimatu edo gorde PDFa | Imprimeix o desa en PDF | Imprimir ou gardar PDF
+Copiar como texto | Copy as text | Kopiatu testu gisa | Copia com a text | Copiar como texto
+Ciclo | Cycle | Zikloa | Cicle | Ciclo
+Ciclos completos registrados | Complete cycles recorded | Erregistratutako ziklo osoak | Cicles complets registrats | Ciclos completos rexistrados
+Duración media del ciclo | Average cycle length | Zikloaren batez besteko iraupena | Durada mitjana del cicle | Duración media do ciclo
+Variación | Variation | Aldakuntza | Variació | Variación
+Días de regla (media) | Period days (average) | Hileko-egunak (batez beste) | Dies de regla (mitjana) | Días de regra (media)
+Última regla | Last period | Azken hilekoa | Última regla | Última regra
+Anticoncepción · {0} | Contraception · {0} | Antisorgailua · {0} | Anticoncepció · {0} | Anticoncepción · {0}
+Tomas registradas ({0} días) | Doses logged ({0} days) | Erregistratutako hartualdiak ({0} egun) | Preses registrades ({0} dies) | Tomas rexistradas ({0} días)
+Días con incidencias ({0} días) | Days with issues ({0} days) | Gorabeheradun egunak ({0} egun) | Dies amb incidències ({0} dies) | Días con incidencias ({0} días)
+Búsqueda de embarazo | Trying to conceive | Haurdunaldiaren bilaketa | Cerca d'embaràs | Busca de embarazo
+Días con LH positivo | Days with positive LH | LH positiboko egunak | Dies amb LH positiu | Días con LH positivo
+Días con temperatura anotada | Days with temperature logged | Tenperatura idatzitako egunak | Dies amb temperatura anotada | Días con temperatura anotada
+Relaciones en la ventana fértil actual | Sex in the current fertile window | Harremanak uneko leiho emankorrean | Relacions a la finestra fèrtil actual | Relacións na xanela fértil actual
+Ciclos de más de {0} días | Cycles over {0} days | {0} egun baino gehiagoko zikloak | Cicles de més de {0} dies | Ciclos de máis de {0} días
+Peso más reciente | Latest weight | Azken pisua | Pes més recent | Peso máis recente
+Medicación anotada | Medication logged | Idatzitako botikak | Medicació anotada | Medicación anotada
+Dolor medio en días de regla | Average pain on period days | Batez besteko mina hileko-egunetan | Dolor mitjà els dies de regla | Dor media nos días de regra
+Días con dolor {0} o más | Days with pain {0} or more | {0} edo gehiagoko mina duten egunak | Dies amb dolor {0} o més | Días con dor {0} ou máis
+Días que faltó al trabajo o estudios | Days off work or school | Lanera edo ikastera joan ez zen egunak | Dies que va faltar a la feina o als estudis | Días que faltou ao traballo ou aos estudos
+Días con impacto en la vida diaria | Days with impact on daily life | Eguneroko bizitzan eragina izan duten egunak | Dies amb impacte en la vida diària | Días con impacto na vida diaria
+Analgésicos anotados | Painkillers logged | Idatzitako analgesikoak | Analgèsics anotats | Analxésicos anotados
+Perimenopausia ({0} días) | Perimenopause ({0} days) | Perimenopausia ({0} egun) | Perimenopausa ({0} dies) | Perimenopausa ({0} días)
+Sofocos por día (media) | Hot flushes per day (average) | Bero-boladak eguneko (batez beste) | Fogots per dia (mitjana) | Afogos por día (media)
+Noches con sudores | Nights with sweats | Izerdi-gauak | Nits amb suors | Noites con suores
+Cuerpo y hábitos ({0} días) | Body and habits ({0} days) | Gorputza eta ohiturak ({0} egun) | Cos i hàbits ({0} dies) | Corpo e hábitos ({0} días)
+Horas de sueño (media) | Hours of sleep (average) | Lo-orduak (batez beste) | Hores de son (mitjana) | Horas de sono (media)
+Energía ({0} a {1}) | Energy ({0} to {1}) | Energia ({0}-{1}) | Energia ({0} a {1}) | Enerxía ({0} a {1})
+Estrés ({0} a {1}) | Stress ({0} to {1}) | Estresa ({0}-{1}) | Estrès ({0} a {1}) | Estrés ({0} a {1})
+Días con ejercicio | Days with exercise | Ariketa egindako egunak | Dies amb exercici | Días con exercicio
+Días con alcohol | Days with alcohol | Alkohola hartutako egunak | Dies amb alcohol | Días con alcohol
+Anotados | Logged | Idatzitakoak | Anotats | Anotados
+{0} h | {0} h | {0} h | {0} h | {0} h
+± {0} días | ± {0} days | ± {0} egun | ± {0} dies | ± {0} días
+{0} / {1} | {0} / {1} | {0} / {1} | {0} / {1} | {0} / {1}
+RESUMEN DEL CICLO · {0} | CYCLE SUMMARY · {0} | ZIKLOAREN LABURPENA · {0} | RESUM DEL CICLE · {0} | RESUMO DO CICLO · {0}
+# {0} | # {0} | # {0} | # {0} | # {0}
+- {0}: {1} | - {0}: {1} | - {0}: {1} | - {0}: {1} | - {0}: {1}
+Observación: {0} | Observation: {0} | Oharra: {0} | Observació: {0} | Observación: {0}
+Duración de los últimos ciclos | Length of recent cycles | Azken zikloen iraupena | Durada dels últims cicles | Duración dos últimos ciclos
+Síntomas más frecuentes (días) | Most frequent symptoms (days) | Sintoma ohikoenak (egunak) | Símptomes més freqüents (dies) | Síntomas máis frecuentes (días)
+Datos registrados por la propia persona; no es un diagnóstico. | Data recorded by the person themselves; not a diagnosis. | Pertsonak berak erregistratutako datuak; ez da diagnostiko bat. | Dades registrades per la mateixa persona; no és un diagnòstic. | Datos rexistrados pola propia persoa; non é un diagnóstico.
+Resumen del ciclo | Cycle summary | Zikloaren laburpena | Resum del cicle | Resumo do ciclo
+Nombre: | Name: | Izena: | Nom: | Nome:
+Edad: {0} | Age: {0} | Adina: {0} | Edat: {0} | Idade: {0}
+Seguimiento: {0} | Tracking: {0} | Jarraipena: {0} | Seguiment: {0} | Seguimento: {0}
+Generado el {0} | Generated on {0} | Sortze-data: {0} | Generat el {0} | Xerado o {0}
+De {0} a {1} | {0} to {1} | {0}-{1} | De {0} a {1} | De {0} a {1}
+duración media del ciclo | average cycle length | zikloaren batez besteko iraupena | durada mitjana del cicle | duración media do ciclo
+variación entre ciclos (días) | variation between cycles (days) | zikloen arteko aldakuntza (egunak) | variació entre cicles (dies) | variación entre ciclos (días)
+de regla de media | period length on average | hilekoa, batez beste | de regla de mitjana | de regra de media
+inicio de la última regla | start of last period | azken hilekoaren hasiera | inici de l'última regla | inicio da última regra
+Ciclos recientes | Recent cycles | Azken zikloak | Cicles recents | Ciclos recentes
+Inicio | Start | Hasiera | Inici | Inicio
+Duración | Length | Iraupena | Durada | Duración
+Días de regla | Period days | Hileko-egunak | Dies de regla | Días de regra
+Dolor medio en la regla | Average pain during period | Batez besteko mina hilekoan | Dolor mitjà a la regla | Dor media na regra
+Cómo cambia a lo largo del ciclo | How it changes through the cycle | Nola aldatzen den zikloan zehar | Com canvia al llarg del cicle | Como cambia ao longo do ciclo
+Media por fase (estimada) | Average by phase (estimated) | Batez bestekoa faseka (estimatua) | Mitjana per fase (estimada) | Media por fase (estimada)
+Síntomas más frecuentes | Most frequent symptoms | Sintoma ohikoenak | Símptomes més freqüents | Síntomas máis frecuentes
+Datos anotados por la propia persona en ilargi. Las fases y fechas fértiles son estimaciones. Este resumen no es un diagnóstico ni un informe médico. | Data logged by the person themselves in ilargi. Phases and fertile dates are estimates. This summary is not a diagnosis or a medical report. | Pertsonak berak ilargin idatzitako datuak. Faseak eta data emankorrak estimazioak dira. Laburpen hau ez da diagnostiko bat ez txosten mediko bat. | Dades anotades per la mateixa persona a ilargi. Les fases i les dates fèrtils són estimacions. Aquest resum no és un diagnòstic ni un informe mèdic. | Datos anotados pola propia persoa en ilargi. As fases e datas fértiles son estimacións. Este resumo non é un diagnóstico nin un informe médico.
+
+## Ajustes
+Tu ilargi | Your ilargi | Zure ilargi | El teu ilargi | O teu ilargi
+Repite el test si tu situación cambia: ilargi se reorganiza y conserva todo lo que has anotado. | Retake the quiz if your situation changes: ilargi rearranges itself and keeps everything you've logged. | Errepikatu testa zure egoera aldatzen bada: ilargi berrantolatu egiten da eta idatzi duzun guztia gordetzen du. | Repeteix el test si la teva situació canvia: ilargi es reorganitza i conserva tot el que has anotat. | Repite o test se a túa situación cambia: ilargi reorganízase e conserva todo o que anotaches.
+Cómo te llamo | What I call you | Nola deitzen dizudan | Com et dic | Como te chamo
+Módulos | Modules | Moduluak | Mòduls | Módulos
+“Evitar embarazo” y “Buscar embarazo” no se combinan. | "Avoid pregnancy" and "Trying to conceive" can't be combined. | «Haurdunaldia saihestu» eta «Haurdunaldia bilatu» ezin dira konbinatu. | «Evitar l'embaràs» i «Buscar l'embaràs» no es combinen. | «Evitar embarazo» e «Buscar embarazo» non se combinan.
+Método anticonceptivo | Contraceptive method | Metodo antisorgailua | Mètode anticonceptiu | Método anticonceptivo
+Qué anotas en el registro completo | What you log in the full entry | Zer idazten duzun erregistro osoan | Què anotes al registre complet | Que anotas no rexistro completo
+Privacidad y seguridad | Privacy and security | Pribatutasuna eta segurtasuna | Privadesa i seguretat | Privacidade e seguridade
+Tus datos están cifrados con AES-{0} y guardados solo en este dispositivo. Nunca se venden ni se comparten con ninguna empresa. | Your data is encrypted with AES-{0} and stored only on this device. It's never sold or shared with any company. | Zure datuak AES-{0} bidez zifratuta daude eta gailu honetan bakarrik gordeta. Ez dira inoiz saltzen ez inolako enpresarekin partekatzen. | Les teves dades estan xifrades amb AES-{0} i desades només en aquest dispositiu. Mai no es venen ni es comparteixen amb cap empresa. | Os teus datos están cifrados con AES-{0} e gardados só neste dispositivo. Nunca se venden nin se comparten con ningunha empresa.
+Los datos de ejemplo no se guardan. Cuando hagas el test, lo tuyo se cifrará con tu código. | Sample data isn't saved. When you take the quiz, your own data will be encrypted with your code. | Adibide-datuak ez dira gordetzen. Testa egiten duzunean, zure datuak zure kodearekin zifratuko dira. | Les dades d'exemple no es desen. Quan facis el test, el que és teu es xifrarà amb el teu codi. | Os datos de exemplo non se gardan. Cando fagas o test, o teu cifrarase co teu código.
+Nuevo código | New code | Kode berria | Codi nou | Código novo
+Cambiar código | Change code | Aldatu kodea | Canvia el codi | Cambiar código
+¿Ideas, dudas o algo que no va? Escríbenos a | Ideas, questions or something not working? Write to us at | Ideiak, zalantzak edo zerbait ez dabil? Idatzi iezaguzu helbide honetara: | Idees, dubtes o alguna cosa que no va? Escriu-nos a | Ideas, dúbidas ou algo que non vai? Escríbenos a
+Ciclo por defecto | Default cycle | Ziklo lehenetsia | Cicle per defecte | Ciclo predeterminado
+Ciclo habitual (días) | Usual cycle (days) | Ohiko zikloa (egunak) | Cicle habitual (dies) | Ciclo habitual (días)
+Regla habitual (días) | Usual period (days) | Ohiko hilekoa (egunak) | Regla habitual (dies) | Regra habitual (días)
+Solo se usa hasta que anotes dos reglas; después, la media de tus últimos seis ciclos. | Only used until you log two periods; after that, the average of your last six cycles. | Bi hileko idatzi arte bakarrik erabiltzen da; gero, zure azken sei zikloen batez bestekoa. | Només s'utilitza fins que anotis dues regles; després, la mitjana dels teus últims sis cicles. | Só se usa ata que anotes dúas regras; despois, a media dos teus últimos seis ciclos.
+Copias de seguridad | Backups | Segurtasun-kopiak | Còpies de seguretat | Copias de seguridade
+La copia sale cifrada: sin tu código nadie puede leerla. Si borras los datos del navegador sin copia, se pierden. | The backup is encrypted: without your code nobody can read it. If you clear the browser data without a backup, it's lost. | Kopia zifratuta ateratzen da: zure kodea gabe inork ezin du irakurri. Nabigatzailearen datuak kopiarik gabe ezabatzen badituzu, galdu egiten dira. | La còpia surt xifrada: sense el teu codi ningú no la pot llegir. Si esborres les dades del navegador sense còpia, es perden. | A copia sae cifrada: sen o teu código ninguén pode lela. Se borras os datos do navegador sen copia, pérdense.
+Copiar copia cifrada | Copy encrypted backup | Kopiatu kopia zifratua | Copia la còpia xifrada | Copiar copia cifrada
+Borrar todos los datos | Delete all data | Ezabatu datu guztiak | Esborra totes les dades | Borrar todos os datos
+Restaurar una copia (pega aquí el texto) | Restore a backup (paste the text here) | Leheneratu kopia bat (itsatsi testua hemen) | Restaura una còpia (enganxa-hi el text) | Restaurar unha copia (pega aquí o texto)
+Código de esa copia | That backup's code | Kopia horren kodea | Codi d'aquesta còpia | Código desa copia
+Restaurar | Restore | Leheneratu | Restaura | Restaurar
+Pulsa otra vez para confirmar | Tap again to confirm | Sakatu berriro baieztatzeko | Torna a prémer per confirmar | Preme outra vez para confirmar
+Ese texto no es una copia válida. | That text isn't a valid backup. | Testu hori ez da baliozko kopia bat. | Aquest text no és una còpia vàlida. | Ese texto non é unha copia válida.
+Es una copia antigua sin cifrar: escribe un código nuevo (mínimo {0}) para protegerla. | It's an old unencrypted backup: enter a new code (at least {0}) to protect it. | Zifratu gabeko kopia zaharra da: idatzi kode berri bat (gutxienez {0}) babesteko. | És una còpia antiga sense xifrar: escriu un codi nou (mínim {0}) per protegir-la. | É unha copia antiga sen cifrar: escribe un código novo (mínimo {0}) para protexela.
+Copia restaurada y cifrada. | Backup restored and encrypted. | Kopia leheneratuta eta zifratuta. | Còpia restaurada i xifrada. | Copia restaurada e cifrada.
+No se pudo abrir: el código no corresponde a esa copia o el texto está incompleto. | Couldn't open it: the code doesn't match that backup or the text is incomplete. | Ezin izan da ireki: kodea ez dator bat kopia horrekin edo testua osatu gabe dago. | No s'ha pogut obrir: el codi no correspon a aquesta còpia o el text és incomplet. | Non se puido abrir: o código non corresponde a esa copia ou o texto está incompleto.
+Seguimiento del ciclo | Cycle tracking | Zikloaren jarraipena | Seguiment del cicle | Seguimento do ciclo
+
+## Instalar
+Instalar ilargi | Install ilargi | Instalatu ilargi | Instal·la ilargi | Instalar ilargi
+Ponla en tu pantalla de inicio: se abre como una app, funciona sin conexión y tus datos siguen cifrados solo en este móvil. | Put it on your home screen: it opens like an app, works offline and your data stays encrypted only on this phone. | Jarri zure hasierako pantailan: aplikazio bat bezala irekitzen da, konexiorik gabe dabil eta zure datuak mugikor honetan bakarrik daude zifratuta. | Posa-la a la pantalla d'inici: s'obre com una app, funciona sense connexió i les teves dades continuen xifrades només en aquest mòbil. | Ponla na túa pantalla de inicio: ábrese como unha app, funciona sen conexión e os teus datos seguen cifrados só neste móbil.
+En iPhone o iPad, desde Safari: | On iPhone or iPad, from Safari: | iPhone edo iPad-en, Safaritik: | A l'iPhone o l'iPad, des de Safari: | No iPhone ou iPad, desde Safari:
+Toca el botón | Tap the | Ukitu botoi hau: | Toca el botó | Toca o botón
+Compartir | Share | Partekatu | Compartir | Compartir
+(el cuadrado con la flecha). | button (the square with the arrow). | (gezia duen karratua). | (el quadrat amb la fletxa). | (o cadrado coa frecha).
+Elige | Choose | Aukeratu | Tria | Escolle
+Añadir a pantalla de inicio | Add to Home Screen | Gehitu hasierako pantailan | Afegeix a la pantalla d'inici | Engadir á pantalla de inicio
+Ábrela desde su icono: funciona sin conexión. | Open it from its icon: it works offline. | Ireki bere ikonotik: konexiorik gabe dabil. | Obre-la des de la seva icona: funciona sense connexió. | Ábrea desde a súa icona: funciona sen conexión.
+Abre el menú del navegador y elige | Open the browser menu and choose | Ireki nabigatzailearen menua eta aukeratu | Obre el menú del navegador i tria | Abre o menú do navegador e escolle
+Instalar app | Install app | Instalatu aplikazioa | Instal·la l'app | Instalar app
+. Funciona sin conexión y tus datos siguen cifrados solo en este dispositivo. | . It works offline and your data stays encrypted only on this device. | . Konexiorik gabe dabil eta zure datuak gailu honetan bakarrik daude zifratuta. | . Funciona sense connexió i les teves dades continuen xifrades només en aquest dispositiu. | . Funciona sen conexión e os teus datos seguen cifrados só neste dispositivo.
+Un flujo con olor fuerte, picor o color verdoso merece consulta. | Discharge with a strong smell, itching or a greenish colour is worth seeing a doctor about. | Usain handiko, azkura eragiten duen edo kolore berdexkako jarioa medikuari kontsultatzekoa da. | Un flux amb olor forta, picor o color verdós mereix una consulta. | Un fluxo con cheiro forte, comechón ou cor verdosa merece consulta.
+día {0} | day {0} | {0}. eguna | dia {0} | día {0}
+(media de {0} (muy baja) a {1} (muy alta)) | (average from {0} (very low) to {1} (very high)) | (batez bestekoa, {0} (oso baxua) eta {1} (oso altua) artean) | (mitjana d'{0} (molt baixa) a {1} (molt alta)) | (media de {0} (moi baixa) a {1} (moi alta))
+(media de {0} a {1}) | (average from {0} to {1}) | (batez bestekoa, {0} eta {1} artean) | (mitjana de {0} a {1}) | (media de {0} a {1})
+(media de {0} (nada) a {1} (mucho)) | (average from {0} (none) to {1} (a lot)) | (batez bestekoa, {0} (batere ez) eta {1} (asko) artean) | (mitjana d'{0} (gens) a {1} (molt)) | (media de {0} (nada) a {1} (moito))
+(media de horas dormidas) | (average hours slept) | (lo egindako orduen batez bestekoa) | (mitjana d'hores dormides) | (media de horas durmidas)
+(media de sofocos al día) | (average hot flushes a day) | (eguneko bero-boladen batez bestekoa) | (mitjana de fogots al dia) | (media de afogos ao día)
+en curso | ongoing | martxan | en curs | en curso
+o | or | edo | o | ou

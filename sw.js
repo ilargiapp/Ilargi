@@ -1,6 +1,6 @@
 /* ilargi: funciona sin conexión. Solo guarda en caché los archivos de la propia app;
    nunca ve ni envía tus datos (viven cifrados en localStorage). */
-const VERSION = 'ilargi-v5';
+const VERSION = 'ilargi-v6';
 const FILES = ['./', './index.html', './privacidad.html', './fonts.css', './manifest.webmanifest', './icons/icon.svg',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 

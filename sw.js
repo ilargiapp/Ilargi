@@ -1,7 +1,7 @@
 /* ilargi: funciona sin conexión. Solo guarda en caché los archivos de la propia app;
    nunca ve ni envía tus datos (viven cifrados en localStorage). */
-const VERSION = 'ilargi-v8';
-const FILES = ['./', './index.html','./i18n.js', './privacidad.html', './fonts.css', './manifest.webmanifest', './icons/icon.svg',
+const VERSION = 'ilargi-v9';
+const FILES = ['./', './index.html','./i18n.js','./i18n-web.js','./i18n-core.js', './privacidad.html', './fonts.css', './manifest.webmanifest', './icons/icon.svg',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -19,8 +19,9 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
   if (r.mode === 'navigate') {
     e.respondWith(fetch(r).then(res => {
-      const copy = res.clone(); caches.open(VERSION).then(c => c.put('./index.html','./i18n.js', copy)); return res;
-    }).catch(() => caches.match('./index.html')));
+      if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(r, copy)); }
+      return res;
+    }).catch(() => caches.match(r, {ignoreSearch: true}).then(hit => hit || caches.match('./index.html'))));
     return;
   }
   e.respondWith(caches.match(r).then(hit => hit || fetch(r)));

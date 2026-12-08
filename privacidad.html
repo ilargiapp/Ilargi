@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ilargi · Privacidad y aviso legal</title>
+<script src="i18n-web.js"></script>
+<script src="i18n-core.js"></script>
 <meta name="description" content="Política de privacidad y aviso legal de ilargi: tus datos del ciclo se cifran y se quedan solo en tu móvil. Sin cuentas, sin servidores, sin anuncios y sin vender datos.">
 <meta name="theme-color" content="#ece5ff">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -40,6 +42,7 @@ h1{font-size:clamp(32px,6vw,46px);margin:28px 0 10px}
 .back{display:inline-flex;align-items:center;min-height:44px;margin-top:28px;padding:10px 20px;border-radius:999px;background:#2b1d5c;color:#fff;font-weight:800;text-decoration:none}
 @media(prefers-color-scheme:dark){.back{background:#c8b6ff;color:#1b1240}}
 :root[data-theme=dark] .back{background:#c8b6ff;color:#1b1240}:root[data-theme=light] .back{background:#2b1d5c;color:#fff}
+.top .lp{margin:12px 0 20px}.lp select{font:inherit;font-size:15px;font-weight:700;color:inherit;background:transparent;border:1px solid currentColor;border-radius:999px;padding:6px 12px;opacity:.85;cursor:pointer}.lp select option{color:#2b1d5c}
 </style>
 </head>
 <body>
@@ -47,6 +50,7 @@ h1{font-size:clamp(32px,6vw,46px);margin:28px 0 10px}
   <a class="brand" href="./"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="38" cy="42" r="32" fill="#c8b6ff"/><circle cx="52" cy="34" r="26" fill="#ece5ff"/><circle cx="62" cy="14" r="7" fill="#ff8f7a"/><circle cx="22" cy="44" r="3" fill="#2b1d5c"/><path d="M20 54q6 5 12 0" fill="none" stroke="#2b1d5c" stroke-width="3" stroke-linecap="round"/></svg>ilargi</a>
   <h1>Privacidad y aviso legal</h1>
   <p>Lo corto: lo que anotas en ilargi se cifra y se queda en tu móvil. No lo vemos, no lo guardamos y nunca lo vendemos.</p>
+  <div class="lp" id="langPick"></div>
   <ul class="promise"><li>Sin cuentas</li><li>Sin servidores con tus datos</li><li>Sin anuncios ni rastreadores</li><li>Nunca vendemos datos</li></ul>
 </div></header>
 
@@ -87,7 +91,7 @@ h1{font-size:clamp(32px,6vw,46px);margin:28px 0 10px}
 <p>El Reglamento General de Protección de Datos (RGPD) te da derecho a acceder, rectificar, suprimir, limitar, oponerte y llevarte tus datos. Como tus datos solo están en tu dispositivo, <b>los ejerces directamente tú, en cualquier momento y sin pedírselo a nadie</b>:</p>
 <ul>
   <li><b>Ver y corregir</b>: en el calendario, tocando cualquier día.</li>
-  <li><b>Llevártelos</b>: en Ajustes, con «Copiar copia cifrada», y el resumen de la pestaña Informe.</li>
+  <li><b>Llevártelos</b>: en Ajustes, con «Copiar copia cifrada», y el resumen de la pestaña Patrones.</li>
   <li><b>Borrarlos</b>: en Ajustes, con «Borrar todos los datos», o desinstalando la app y borrando los datos del sitio en tu navegador.</li>
 </ul>
 <p>Si crees que algo no se ha hecho bien, puedes reclamar ante la <a href="https://www.aepd.es">Agencia Española de Protección de Datos</a>.</p>
@@ -101,7 +105,7 @@ h1{font-size:clamp(32px,6vw,46px);margin:28px 0 10px}
 <ul>
   <li>Consulta a un profesional sanitario ante cualquier duda, dolor fuerte, sangrado muy abundante o fuera de lo habitual, o un retraso que te preocupe.</li>
   <li>Si es una urgencia, llama al <b>112</b>.</li>
-  <li>El resumen de la pestaña Informe es para ayudarte a contar lo que te pasa en consulta. No es un informe médico.</li>
+  <li>El resumen de la pestaña Patrones es para ayudarte a contar lo que te pasa en consulta. No es un informe médico.</li>
 </ul>
 
 <h2 id="legal-aviso">6. Aviso legal y condiciones de uso</h2>
@@ -119,5 +123,6 @@ h1{font-size:clamp(32px,6vw,46px);margin:28px 0 10px}
 
 <a class="back" href="./">Volver a ilargi</a>
 </main>
+<script>(function(){var e=document.getElementById('langPick');if(e&&window.I18N)e.innerHTML=I18N.pickerHTML('lp')})()</script>
 </body>
 </html>

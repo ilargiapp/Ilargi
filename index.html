@@ -138,6 +138,7 @@ summary small{font-weight:700;color:var(--mut);font-size:14px;margin-left:8px;fo
 .seg.flow button.on{background:var(--peach);border-color:var(--peach);color:#2b1d5c}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
 input[type=number],.langrow{display:flex;align-items:center;gap:10px;margin-top:12px}.langrow svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--mut);stroke-width:1.8}.langrow select{width:auto;font-weight:700;color:var(--ink)}
+.fb{margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap}.fb a{text-decoration:none;display:inline-flex;align-items:center}
 input[type=text],input[type=date],input[type=password],select,textarea{font-size:16px;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:10px 14px;min-height:46px;width:100%;max-width:22em}
 textarea{max-width:none;min-height:80px;resize:vertical}
 input[type=range]{width:100%;accent-color:var(--peach);height:44px}
@@ -933,6 +934,10 @@ function modCards(list){return MODS.map(m=>{const on=list.includes(m.id),block=(
 function secCards(list){return SECS.map(m=>{const on=list.includes(m.id);return `<button class="mcard ${on?'on':''}" data-s="${m.id}" role="switch" aria-checked="${on}"><span class="sw"></span><span><b>${m.name}</b><small>${m.desc}</small></span></button>`}).join('')}
 function toggleIn(list,id){const i=list.indexOf(id);i<0?list.push(id):list.splice(i,1)}
 let delArm=0;
+const APPV='9';
+function fbLink(kind){const ua=navigator.userAgent,dev=(standalone()?'app':'web')+' · '+(isIOS()?'iOS':/Android/.test(ua)?'Android':tt('ordenador'));
+  const body=(kind==='idea'?tt('Mi idea:')+'\n\n\n':tt('Qué pasó:')+'\n\n\n'+tt('Qué esperabas que pasara:')+'\n\n\n')+'—\n'+tt('No hace falta que nos cuentes datos de salud.')+'\n'+`ilargi ${APPV} · ${window.I18N?I18N.lang:'es'} · ${dev}`;
+  return 'mailto:ilargiapp@proton.me?subject='+encodeURIComponent(tt(kind==='idea'?'ilargi: una idea':'ilargi: algo no va'))+'&body='+encodeURIComponent(body)}
 function langRow(){return window.I18N?`<div class="langrow"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>${I18N.pickerHTML('lang'+(++langN))}</div>`:''}
 let langN=0;
 function renderSettings(){
@@ -949,7 +954,7 @@ function renderSettings(){
   <div class="panel"><h3>Privacidad y seguridad</h3>
   <p class="note" style="margin:4px 0 12px">${own?'Tus datos están cifrados con AES-256 y guardados solo en este dispositivo. Nunca se venden ni se comparten con ninguna empresa.':'Los datos de ejemplo no se guardan. Cuando hagas el test, lo tuyo se cifrará con tu código.'}</p>
   ${own?`<div class="row"><div><label class="lab" for="nc1">Nuevo código</label><input type="password" id="nc1" autocomplete="new-password"></div><div><label class="lab" for="nc2">Repítelo</label><input type="password" id="nc2" autocomplete="new-password"></div><button class="btn ghost" id="chg">Cambiar código</button></div>`:''}
-  <p class="msg" id="secMsg"></p><p style="margin:10px 0 0"><button class="btn ghost" id="legalBtn">Privacidad y aviso legal</button></p><p class="note" style="margin:12px 0 0">¿Ideas, dudas o algo que no va? Escríbenos a <a href="mailto:ilargiapp@proton.me">ilargiapp@proton.me</a>.</p></div>
+  <p class="msg" id="secMsg"></p><p style="margin:10px 0 0"><button class="btn ghost" id="legalBtn">Privacidad y aviso legal</button></p><p class="note" style="margin:12px 0 0">¿Ideas, dudas o algo que no va? Escríbenos a <a href="mailto:ilargiapp@proton.me">ilargiapp@proton.me</a>.</p><p class="fb"><a class="btn ghost" href="${fbLink('idea')}">Enviar una idea</a><a class="btn ghost" href="${fbLink('fallo')}">Avisar de un fallo</a></p><p class="note" style="margin:8px 0 0">Se abre tu correo con un borrador; tú decides si lo envías. No incluye nada de lo que anotas.</p></div>
   <div class="panel"><h3>Ciclo por defecto</h3><div class="row"><div><label class="lab" for="sLen">Ciclo habitual (días)</label><input type="number" id="sLen" min="15" max="60" value="${P.cycleLen}" style="width:7em"></div><div><label class="lab" for="sPer">Días de regla</label><input type="number" id="sPer" min="1" max="12" value="${P.periodLen}" style="width:7em"></div></div>
   <p class="note">Solo se usa hasta que anotes dos reglas; después, la media de tus últimos seis ciclos.</p></div>
   <div class="panel"><h3>Copias de seguridad</h3><p class="note" style="margin:4px 0 12px">La copia sale cifrada: sin tu código nadie puede leerla. Si borras los datos del navegador sin copia, se pierden.</p>
@@ -1061,14 +1066,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('priv').hidden=tr
 /* ---- privacidad y aviso legal ---- */
 let legalFrom=null;
 async function openLegal(){legalFrom=document.activeElement;$('priv').hidden=true;const d=$('legalDlg'),b=$('legalBody');d.hidden=false;document.body.style.overflow='hidden';
-  try{const r=await fetch('privacidad.html');if(!r.ok)throw 0;const doc=new DOMParser().parseFromString(await r.text(),'text/html');
+  try{if(window.I18N&&I18N.lang!=='es'&&!window.webDict){await new Promise(ok=>{const sc=document.createElement('script');sc.src='i18n-web.js';sc.onload=sc.onerror=ok;document.head.appendChild(sc)});window.webDict=1}
+    const r=await fetch('privacidad.html');if(!r.ok)throw 0;const doc=new DOMParser().parseFromString(await r.text(),'text/html');
     const top=doc.querySelector('.top h1'),lead=doc.querySelector('.top p'),main=doc.getElementById('legal');
     b.innerHTML='';if(top){const h=document.createElement('h2');h.textContent=top.textContent;h.style.marginTop='0';b.appendChild(h)}
     if(lead){const p=document.createElement('p');p.textContent=lead.textContent;b.appendChild(p)}
-    if(main){main.querySelectorAll('script,style').forEach(x=>x.remove());main.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});main.querySelectorAll('nav').forEach(n=>{const d=document.createElement('div');d.className=n.className;d.append(...n.childNodes);n.replaceWith(d)});b.append(...main.childNodes)}
-    if(window.I18N&&I18N.lang!=='es'){[...b.children].forEach(c=>{c.setAttribute('translate','no');c.lang='es'});const n=document.createElement('p');n.className='note';n.textContent=tt('Este texto solo está en castellano por ahora.');b.prepend(n)}
+    if(main){main.querySelectorAll('script,style').forEach(x=>x.remove());main.querySelectorAll('nav').forEach(n=>{const d=document.createElement('div');d.className=n.className;d.append(...n.childNodes);n.replaceWith(d)});b.append(...main.childNodes)}
   }catch(e){b.innerHTML='<p>No he podido cargar el texto ahora mismo. Puedes abrirlo como página con el enlace de abajo.</p>'}
   d.scrollTop=0;$('legalX').focus({preventScroll:true})}
+$('legalBody').addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]');if(a){e.preventDefault();window.open(a.href,'_blank','noopener')}});
 function closeLegal(){$('legalDlg').hidden=true;document.body.style.overflow=SH.hidden?'':'hidden';if(legalFrom&&legalFrom.focus)try{legalFrom.focus({preventScroll:true})}catch(e){}}
 $('legalX').onclick=closeLegal;
 $('legalBody').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const t=$('legalBody').querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'})});

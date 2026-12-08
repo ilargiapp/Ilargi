@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ilargi · Tu ciclo, solo tuyo</title>
+<script src="i18n-web.js"></script>
+<script src="i18n-core.js"></script>
 <meta name="description" content="ilargi es una app gratuita para seguir tu ciclo menstrual que se adapta a ti y guarda todo cifrado en tu móvil. Sin cuentas, sin anuncios y sin vender tus datos.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ilargi · Tu ciclo, solo tuyo">
@@ -40,7 +42,7 @@ p{margin:0 0 12px}a{color:inherit;text-underline-offset:3px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:8px}
 .brand{display:inline-flex;align-items:center;gap:10px;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:28px;text-decoration:none}
 .brand svg{width:44px;height:44px}
-.bar nav{display:flex;gap:4px;flex-wrap:wrap}.bar nav a{text-decoration:none;font-weight:800;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.bar .lp{margin-left:auto}.bar nav{display:flex;gap:4px;flex-wrap:wrap}.bar nav a{text-decoration:none;font-weight:800;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
 .bar nav a:hover{background:var(--paper)}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding:28px 0 64px}
 .hero h1{font-size:clamp(46px,7.4vw,88px);line-height:1}
@@ -114,13 +116,14 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}footer a{color
 @media(max-width:900px){.hgrid,.moonsec,.mods{grid-template-columns:minmax(0,1fr)}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.igrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.qr{display:none}.mods .shot{order:2}}
 @media(max-width:600px){.bar nav{display:none}.hgrid{padding-bottom:40px;gap:24px}.phones{height:500px}.phone{width:60%}.phone.a{left:0}.phone.b{right:0}.pgrid,.feats,.igrid{grid-template-columns:minmax(0,1fr)}.hero,.inst{border-radius:0 0 36px 36px}.inst{border-radius:36px}.strip button{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.lp select{font:inherit;font-size:15px;font-weight:700;color:inherit;background:transparent;border:1px solid currentColor;border-radius:999px;padding:6px 12px;opacity:.85;cursor:pointer}.lp select option{color:#2b1d5c}
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="w bar">
     <a class="brand" href="#"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="38" cy="42" r="32" fill="#c8b6ff"/><circle cx="52" cy="34" r="26" fill="#ece5ff"/><circle cx="62" cy="14" r="7" fill="#ff8f7a"/><circle cx="22" cy="44" r="3" fill="#2b1d5c"/><path d="M20 54q6 5 12 0" fill="none" stroke="#2b1d5c" stroke-width="3" stroke-linecap="round"/></svg>ilargi</a>
-    <nav aria-label="Secciones"><a href="#privacidad">Privacidad</a><a href="#luna">La luna</a><a href="#instalar">Instalar</a><a href="#preguntas">Preguntas</a></nav>
+    <span class="lp" id="langPick"></span><nav aria-label="Secciones"><a href="#privacidad">Privacidad</a><a href="#luna">La luna</a><a href="#instalar">Instalar</a><a href="#preguntas">Preguntas</a></nav>
   </div>
   <div class="w hgrid">
     <div>
@@ -270,5 +273,6 @@ const io=new IntersectionObserver(es=>{if(played||!es[0].isIntersecting||matchMe
 io.observe(big);
 }
 </script>
+<script>(function(){var e=document.getElementById('langPick');if(e&&window.I18N)e.innerHTML=I18N.pickerHTML('lp')})()</script>
 </body>
 </html>

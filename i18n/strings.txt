@@ -689,3 +689,15 @@ día {0} | day {0} | {0}. eguna | dia {0} | día {0}
 (media de sofocos al día) | (average hot flushes a day) | (eguneko bero-boladen batez bestekoa) | (mitjana de fogots al dia) | (media de afogos ao día)
 en curso | ongoing | martxan | en curs | en curso
 o | or | edo | o | ou
+
+## Opinión
+Enviar una idea | Send an idea | Bidali ideia bat | Envia una idea | Enviar unha idea
+Avisar de un fallo | Report a problem | Jakinarazi akats bat | Avisa d'un error | Avisar dun erro
+Se abre tu correo con un borrador; tú decides si lo envías. No incluye nada de lo que anotas. | Your email opens with a draft; you decide whether to send it. It includes nothing you've logged. | Zure posta irekiko da zirriborro batekin; zuk erabakitzen duzu bidali ala ez. Ez du idazten duzun ezer jasotzen. | S'obre el teu correu amb un esborrany; tu decideixes si l'envies. No inclou res del que anotes. | Ábrese o teu correo cun borrador; ti decides se o envías. Non inclúe nada do que anotas.
+ordenador | computer | ordenagailua | ordinador | ordenador
+Mi idea: | My idea: | Nire ideia: | La meva idea: | A miña idea:
+Qué pasó: | What happened: | Zer gertatu zen: | Què va passar: | Que pasou:
+Qué esperabas que pasara: | What you expected to happen: | Zer espero zenuen: | Què esperaves que passés: | Que esperabas que pasase:
+No hace falta que nos cuentes datos de salud. | No need to share any health data with us. | Ez da beharrezkoa osasun-daturik kontatzea. | No cal que ens expliquis dades de salut. | Non fai falta que nos contes datos de saúde.
+ilargi: una idea | ilargi: an idea | ilargi: ideia bat | ilargi: una idea | ilargi: unha idea
+ilargi: algo no va | ilargi: something's not working | ilargi: zerbait ez dabil | ilargi: alguna cosa no va | ilargi: algo non vai

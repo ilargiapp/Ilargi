@@ -10,15 +10,17 @@ function pick(){
   for(var i=0;i<l.length;i++){var b=String(l[i]).slice(0,2).toLowerCase();if(LOCS[b])return b}
   return 'en';
 }
-var lang=pick(),D=(window.I18N_DICT||{})[lang]||{},exact={},pats=[];
-for(var k in D){if(!Object.prototype.hasOwnProperty.call(D,k)||!D[k])continue;
+var lang=pick(),D=(window.I18N_DICT||{})[lang]||{},exact={},pats=[],html={},nHtml=0;
+function load(D){for(var k in D){if(!Object.prototype.hasOwnProperty.call(D,k)||!D[k])continue;
   if(/\{\d\}/.test(k)){
     var lit=k.replace(/\{\d\}/g,''),idx=[];
     var re='^'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\\\{(\d)\\\}/g,function(_,n){idx.push(+n);return '([\\s\\S]+?)'})+'$';
     pats.push({re:new RegExp(re),out:D[k],idx:idx,w:lit.length});
-  }else exact[k]=D[k];
+  }else if(k.indexOf('<')>=0){html[k]=D[k];nHtml++}
+  else exact[k]=D[k];
 }
-pats.sort(function(a,b){return b.w-a.w});
+pats.sort(function(a,b){return b.w-a.w});}
+load(D);
 /* contracciones que aparecen al encajar una frase dentro de otra */
 var FIX={
   gl:[[/\b([Ee])n (o|a|os|as) /g,function(_,e,x){return (e==='E'?'N':'n')+x+' '}],[/\b([Dd])e (o|a|os|as) /g,function(_,d,x){return d+x+' '}]],
@@ -55,7 +57,8 @@ function doText(n){var v=n.nodeValue;if(seen.get(n)===v)return;if(skipEl(n.paren
   var r=tr(v);seen.set(n,r);if(r!==v)n.nodeValue=r}
 function doAttr(el,a){var v=el.getAttribute(a);if(v==null)return;var o=seenA.get(el);if(!o){o={};seenA.set(el,o)}
   if(o[a]===v)return;if(el.closest&&el.closest('[translate="no"]')){o[a]=v;return}var r=tr(v);o[a]=r;if(r!==v)el.setAttribute(a,r)}
-function doEl(el){for(var i=0;i<ATTRS.length;i++)if(el.hasAttribute(ATTRS[i]))doAttr(el,ATTRS[i])}
+function doEl(el){if(nHtml&&document.readyState!=='loading'&&el.firstElementChild&&!seen.has(el)){var hk=el.innerHTML.trim().replace(/\s+/g,' ');seen.set(el,1);if(html[hk]){el.innerHTML=html[hk];}}
+  for(var i=0;i<ATTRS.length;i++)if(el.hasAttribute(ATTRS[i]))doAttr(el,ATTRS[i])}
 function walk(root){
   if(root.nodeType===3){doText(root);return}
   if(root.nodeType!==1&&root.nodeType!==11)return;
@@ -95,7 +98,7 @@ document.documentElement.lang=lang;
 function set(l){if(!LOCS[l])return;try{localStorage.setItem('ilargi.lang',l)}catch(e){}location.reload()}
 function pickerHTML(id){var h='<select id="'+id+'" class="langsel" translate="no" aria-label="Idioma · Language">';
   for(var c in NAMES)h+='<option value="'+c+'"'+(c===lang?' selected':'')+'>'+NAMES[c]+'</option>';return h+'</select>'}
-window.I18N={lang:lang,loc:LOCS[lang],numLoc:NAT?LOCS[lang]:'es-ES',fd:fd,names:NAMES,tr:tr,trText:trText,set:set,pickerHTML:pickerHTML,miss:miss,walk:walk};
+window.I18N={add:function(d){if(d&&d[lang]){load(d[lang]);if(lang!=='es')walk(document.documentElement)}},lang:lang,loc:LOCS[lang],numLoc:NAT?LOCS[lang]:'es-ES',fd:fd,names:NAMES,tr:tr,trText:trText,set:set,pickerHTML:pickerHTML,miss:miss,walk:walk};
 start();
 })();
 document.addEventListener('change',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('langsel')&&t.value!==window.I18N.lang)window.I18N.set(t.value)});

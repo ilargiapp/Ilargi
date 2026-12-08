@@ -66,7 +66,7 @@ nav button[aria-current=page]{background:var(--btn);color:var(--btnInk)}
 .scrim{position:absolute;inset:0;background:rgba(27,16,60,.4);opacity:0;transition:opacity .28s}
 .sheet.on .scrim{opacity:1}
 .sbox{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:720px;max-height:88vh;max-height:88dvh;display:flex;flex-direction:column;background:var(--paper);border-radius:30px 30px 0 0;box-shadow:0 -10px 40px rgba(27,16,60,.28);transform:translateY(105%);transition:transform .34s cubic-bezier(.2,.8,.2,1)}
-.sheet.on .sbox{transform:none}
+.sheet.on .sbox{transform:none}.sbox:focus{outline:none}
 .sheet.log .sbox{height:94vh;height:94dvh;max-height:94dvh}
 .sscroll{overflow:auto;overscroll-behavior:contain;flex:1;padding:0 max(20px,env(safe-area-inset-left,0px));-webkit-overflow-scrolling:touch}
 .grab{display:flex;justify-content:center;padding:10px 0 2px;cursor:grab;touch-action:none;flex:none}.grab i{width:46px;height:5px;border-radius:3px;background:var(--lav)}
@@ -80,6 +80,11 @@ nav button[aria-current=page]{background:var(--btn);color:var(--btnInk)}
 @keyframes slL{from{opacity:0;transform:translateX(-26px)}}@keyframes slR{from{opacity:0;transform:translateX(26px)}}
 .smoon{display:flex;align-items:center;gap:14px;background:var(--lav2);border-radius:24px;padding:12px 16px;margin-bottom:14px}
 .smoon svg{width:84px;height:84px;flex:none;overflow:visible}.smoon b{display:block;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:20px}.smoon small{display:block;color:var(--mut);font-size:13px;line-height:1.4}
+.lhead{display:flex;gap:12px;align-items:center;background:var(--lav2);border-radius:24px;padding:10px 14px;margin-bottom:14px}
+.lhead svg{width:58px;height:58px;flex:none;overflow:visible}.lhead b{display:block;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:19px;line-height:1.2}
+.lhead .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.lhead .tags span{border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800;background:var(--paper)}
+.lhead .tags .p{background:var(--peach2)}.lhead .tags .pr{background:var(--peach);color:#2b1d5c}.lhead .tags .m{background:var(--mint2)}.lhead .tags .o{background:var(--mint);color:#11302a}.lhead .tags .l{background:var(--butter);color:#2b1d5c}
+.sfoot .saved{flex:1 1 100%;margin:0;font-size:13px;color:var(--mut);text-align:center}
 .logged{margin-top:14px}.logged h3{font-size:17px;margin:0 0 4px}
 @media(min-width:900px){.sbox{left:auto;top:0;margin:0;width:470px;max-width:none;max-height:none;height:100%;border-radius:30px 0 0 30px;transform:translateX(105%)}.sheet.log .sbox{width:min(780px,94vw);height:100%;max-height:none}.grab{display:none}.shead{padding-top:16px}}
 /* luna */
@@ -238,10 +243,10 @@ pre{white-space:pre-wrap;background:var(--lav2);border-radius:20px;padding:16px;
 
 <div class="sheet" id="sheet" hidden>
   <div class="scrim" id="scrim"></div>
-  <div class="sbox" id="sbox" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <div class="sbox" id="sbox" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="sTitle">
     <div class="grab" id="grab"><i></i></div>
     <div class="shead"><button class="ic" id="sPrev" aria-label="Día anterior">‹</button><div class="stt"><h2 id="sTitle"></h2><span class="sub" id="sSub"></span></div><button class="ic" id="sNext" aria-label="Día siguiente">›</button><button class="ic" id="sX" aria-label="Cerrar">×</button></div>
-    <div class="sscroll" id="sscroll"><div class="sbody" id="sbody"></div><div class="sbody" id="slog" hidden><div class="cols" id="form"></div></div></div>
+    <div class="sscroll" id="sscroll"><div class="sbody" id="sbody"></div><div class="sbody" id="slog" hidden><div id="slogHead"></div><div class="cols" id="form"></div></div></div>
     <div class="sfoot" id="sfoot"></div>
   </div>
 </div>
@@ -353,7 +358,7 @@ function sample(){
 const has=m=>S.profile.modules.includes(m);
 const secOn=id=>(S.profile.sections||SECS.map(x=>x.id)).includes(id);
 let ringSel=null,sel=ymd(today()),view='hoy',month=today(),A;month.setDate(1);
-const openSec=new Set();
+const openSec=new Set(),closedSec=new Set();
 
 function analyse(){
   const t=today(),P=S.profile,f=d=>(S.logs[ymd(d)]||{}).flow||0;
@@ -489,12 +494,11 @@ function inRing(k){if(!A||!A.last)return false;const d=pd(k);return d>=A.last&&d
 function loggedHTML(k){const L=S.logs[k]||{},items=Object.keys(DESC).filter(x=>L[x]!=null).map(x=>[DESC[x][0],DESC[x][1]?DESC[x][1](L[x]):L[x]]);
   return items.length?`<div class="logged"><h3>Lo que anotaste</h3>${items.map(([a,b])=>`<div class="kv"><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>`:''}
 function openSheet(k,mode,from){
-  sheetFrom=from&&from.focus?from:document.activeElement;sheetDay=k;sheetMode=mode;
-  if(mode==='log')sel=k;
+  sheetFrom=from&&from.focus?from:document.activeElement;sheetDay=k;closedSec.clear();
   SH.hidden=false;document.body.style.overflow='hidden';
   renderSheet(0);
   requestAnimationFrame(()=>requestAnimationFrame(()=>SH.classList.add('on')));
-  setTimeout(()=>$('sX').focus({preventScroll:true}),60);
+  setTimeout(()=>SB.focus({preventScroll:true}),60);
 }
 function closeSheet(now){
   if(SH.hidden)return;SH.classList.remove('on');SB.style.transform='';document.body.style.overflow='';
@@ -505,33 +509,31 @@ function closeSheet(now){
   if(sheetFrom&&sheetFrom.focus&&document.contains(sheetFrom))try{sheetFrom.focus({preventScroll:true})}catch(e){}
 }
 function renderSheet(dir){
-  const k=sheetDay,d=pd(k),t=today(),T=ymd(t),past=d<=t,log=sheetMode==='log';
+  const k=sheetDay,d=pd(k),t=today(),T=ymd(t),log=d<=t;sheetMode=log?'log':'day';if(log)sel=k;
   SH.classList.toggle('log',log);
   const dd=diff(d,t);
-  $('sTitle').textContent=fd(d,{weekday:'long',day:'numeric',month:'long'});
-  $('sSub').textContent=log?(k===T?'Todo lo de hoy':'Registro completo'):(dd===0?'Hoy':dd===1?'Mañana':dd===-1?'Ayer':dd>0?'Dentro de '+pl(dd,'día','días'):'Hace '+pl(-dd,'día','días'));
-  $('sPrev').disabled=diff(t,d)>400;$('sNext').disabled=log?d>=t:diff(d,t)>400;
+  $('sTitle').textContent=(dd===0?'Hoy, ':dd===-1?'Ayer, ':dd===1?'Mañana, ':'')+fd(d,{weekday:'long',day:'numeric',month:'long'}).replace(',','');
+  $('sSub').textContent=log?(Object.keys(S.logs[k]||{}).length?'Toca para cambiar lo que quieras':'Toca lo que quieras anotar'):(dd===1?'Aún no ha llegado':'Dentro de '+pl(dd,'día','días'));
+  $('sPrev').disabled=diff(t,d)>400;$('sNext').disabled=diff(d,t)>400;
   ringSel=inRing(k)&&k!==T?k:null;
   const body=$('sbody'),lg=$('slog');body.hidden=log;lg.hidden=!log;
   const box=log?lg:body;box.classList.remove('gl','gr');
   if(dir){void box.offsetWidth;box.classList.add(dir<0?'gl':'gr')}
-  if(log){form.innerHTML=formHTML(S.logs[k]||{})}
-  else{
-    const o=dayInfo(k);let moon='';
-    if(o.cd){const p=phaseOf(o.cd,o.len);moon=`<div class="smoon"><svg viewBox="0 0 100 100" aria-hidden="true">${moonSVG(50,50,34,'sheet')}</svg><div><b>${moonName(p)}</b><small>Tu luna sigue tu ciclo, no la del cielo: nueva cuando empieza la regla${has('anti')?'':', llena hacia la ovulación'} y menguante al final.</small></div></div>`;
-      body.innerHTML=moon+dayInfoHTML(k,false)+(past?loggedHTML(k):'');mountMoon('sheet',body.querySelector('[data-moon]'),p)}
-    else body.innerHTML=dayInfoHTML(k,false);
+  const o=dayInfo(k),p=o.cd?phaseOf(o.cd,o.len):null;
+  if(log){
+    $('slogHead').innerHTML=o.cd?`<div class="lhead"><svg viewBox="0 0 100 100" role="img" aria-label="${moonName(p)}">${moonSVG(50,50,34,'sheet')}</svg><div><b>${esc(o.big)}</b>${o.tags.length?`<div class="tags">${o.tags.map(x=>`<span class="${x.c}">${esc(x.t)}</span>`).join('')}</div>`:''}</div></div>`:'';
+    form.innerHTML=formHTML(S.logs[k]||{});
+    if(o.cd)mountMoon('sheet',lg.querySelector('[data-moon]'),p);
+  }else{
+    body.innerHTML=(o.cd?`<div class="smoon"><svg viewBox="0 0 100 100" aria-hidden="true">${moonSVG(50,50,34,'sheet')}</svg><div><b>${moonName(p)}</b><small>Tu luna sigue tu ciclo, no la del cielo: nueva cuando empieza la regla${has('anti')?'':', llena hacia la ovulación'} y menguante al final.</small></div></div>`:'')+dayInfoHTML(k,false)+'<p class="note" style="margin-top:12px">Este día aún no ha llegado: podrás anotarlo cuando llegue.</p>';
+    if(o.cd)mountMoon('sheet',body.querySelector('[data-moon]'),p);
   }
-  const n=Object.keys(S.logs[k]||{}).length;
-  $('sfoot').innerHTML=log?`<button class="btn ghost" id="sDay">Ver resumen del día</button><button class="btn" id="sDone">Listo</button>`
-    :`${past?`<button class="btn" id="sLog">${n?'Ver o editar lo anotado':(k===T?'Anotar hoy':'Anotar este día')}</button>`:''}<button class="btn ghost" id="sDone">Cerrar</button>`;
-  const sl=$('sLog');if(sl)sl.onclick=()=>{sheetMode='log';sel=k;SC.scrollTop=0;renderSheet(0)};
-  const sd=$('sDay');if(sd)sd.onclick=()=>{sheetMode='day';SC.scrollTop=0;renderSheet(0)};
+  $('sfoot').innerHTML=(log?'<p class="saved">Se guarda solo, cifrado en tu móvil.</p>':'')+`<button class="btn" id="sDone">${log?'Listo':'Cerrar'}</button>`;
   $('sDone').onclick=()=>closeSheet();
   if(dir)SC.scrollTop=0;
   if(view==='hoy')drawRing();else if(view==='calendario'){const mm=pd(k);mm.setDate(1);if(+mm!==+month)month=mm;renderCal()}
 }
-function stepSheet(n){const d=add(pd(sheetDay),n);if(sheetMode==='log'&&d>today())return;sheetDay=ymd(d);if(sheetMode==='log')sel=sheetDay;renderSheet(n)}
+function stepSheet(n){sheetDay=ymd(add(pd(sheetDay),n));closedSec.clear();renderSheet(n)}
 $('sPrev').onclick=()=>stepSheet(-1);$('sNext').onclick=()=>stepSheet(1);
 $('sX').onclick=()=>closeSheet();$('scrim').onclick=()=>closeSheet();
 document.addEventListener('keydown',e=>{if(SH.hidden)return;if(e.key==='Escape'){e.preventDefault();closeSheet()}
@@ -542,8 +544,8 @@ document.addEventListener('keydown',e=>{if(SH.hidden)return;if(e.key==='Escape')
   g.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);SB.style.transform=`translateY(${dy}px)`});
   const up=()=>{if(y0==null)return;y0=null;SB.style.transition='';if(dy>90)closeSheet();else SB.style.transform=''};
   g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);
-  let sx=null,sy=0;const bd=$('sbody');
-  bd.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  let sx=null,sy=0;const bd=SC;
+  bd.addEventListener('touchstart',e=>{if(e.target.closest('input,textarea,select,.chips,.seg')){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
   bd.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dyy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dyy)*1.5)stepSheet(dx<0?1:-1)},{passive:true});
 })();
 function legendHTML(){
@@ -605,7 +607,7 @@ const num=(k,lab,L,o)=>`<div class="fld"><label for="f-${k}">${lab}</label><inpu
 const txt=(k,lab,L,ph)=>`<div class="fld"><label for="f-${k}">${lab}</label><input type="text" id="f-${k}" data-txt="${k}" value="${esc(L[k]||'')}" placeholder="${ph||''}"></div>`;
 const fld=(lab,inner)=>`<div class="fld"><span class="lab">${lab}</span>${inner}</div>`;
 const KEYS={regla:['prod','cambios','coag','color','mancha'],flujo:['moco'],cuerpo:['energia','estres','suenoH','dig','piel','antojo'],habitos:['ejer','ejerMin','agua','cafe','alcohol'],sexo:['deseo','sexo','dolorRel'],meds:['meds']};
-function sec(id,title,inner,L){const n=KEYS[id].filter(k=>L[k]!=null).length;return `<details class="panel" data-sec="${id}" ${openSec.has(id)?'open':''}><summary><h3>${title}${n?`<small>${pl(n,'dato','datos')}</small>`:''}</h3></summary>${inner}</details>`}
+function sec(id,title,inner,L){const n=KEYS[id].filter(k=>L[k]!=null).length;return `<details class="panel" data-sec="${id}" ${openSec.has(id)||(n&&!closedSec.has(id))?'open':''}><summary><h3>${title}${n?`<small>${pl(n,'dato','datos')}</small>`:''}</h3></summary>${inner}</details>`}
 function formHTML(L){
   let h='';
   if(has('anti')){const m=S.profile.method,d={'Píldora':'Pastilla tomada','Parche':'Parche puesto o cambiado','Anillo':'Anillo puesto o cambiado'}[m];
@@ -642,8 +644,8 @@ form.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
   else if(b.dataset.many){const k=b.dataset.many,v=b.dataset.v,a=(L[k]||[]).slice(),i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);setv(k,a)}
   else if(b.dataset.bool)setv(b.dataset.bool,!L[b.dataset.bool]);
   else return;
-  const y=SC.scrollTop;form.innerHTML=formHTML(S.logs[sel]||{});SC.scrollTop=y});
-form.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.sec){d.open?openSec.add(d.dataset.sec):openSec.delete(d.dataset.sec)}},true);
+  const y=SC.scrollTop;renderSheet(0);SC.scrollTop=y});
+form.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.sec){const id=d.dataset.sec;if(d.open){openSec.add(id);closedSec.delete(id)}else{openSec.delete(id);closedSec.add(id)}}},true);
 form.addEventListener('input',e=>{const el=e.target;
   if(el.dataset.num){const v=el.value===''?null:+el.value;setv(el.dataset.num,v);if(el.dataset.num==='dolor')$('o-dolor').textContent=v+' / 10'}
   else if(el.dataset.txt)setv(el.dataset.txt,el.value.trim()?el.value:null)});

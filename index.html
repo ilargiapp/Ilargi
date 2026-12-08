@@ -186,6 +186,9 @@ pre{white-space:pre-wrap;background:var(--lav2);border-radius:20px;padding:16px;
 .msg{font-size:14px;color:#c2412f;min-height:1.4em;font-weight:700}
 .full{position:fixed;inset:0;z-index:9;background:var(--lav2);overflow:auto;display:flex;justify-content:center;padding:24px 16px}
 .full[hidden]{display:none}
+.legal{max-width:720px;text-align:left}.legal a{color:inherit;text-underline-offset:3px}.legal h2{font-size:24px;margin:28px 0 8px}.legal h3{font-size:18px;margin:18px 0 4px}.legal ul{padding-left:1.2em}.legal li{margin:6px 0}
+.legal .toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}.legal .toc a{background:var(--lav2);border-radius:999px;padding:7px 12px;font-weight:800;font-size:14px;text-decoration:none;color:inherit}
+.legal .box{background:var(--mint2);border-radius:20px;padding:12px 16px;margin:14px 0}.legal .box.warn{background:var(--peach2)}.legal .meta{color:var(--mut);font-size:14px}.legal .back{display:none}
 .qbox{max-width:600px;width:100%;margin:auto 0;display:flex;flex-direction:column;gap:14px}
 .qbar{height:8px;background:var(--paper);border-radius:4px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--btn);border-radius:4px;transition:width .3s}
 .qbody h2{font-size:clamp(28px,4vw,38px);margin:8px 0 8px}
@@ -251,6 +254,11 @@ pre{white-space:pre-wrap;background:var(--lav2);border-radius:20px;padding:16px;
   </div>
 </div>
 
+<div class="full" id="legalDlg" hidden role="dialog" aria-modal="true" aria-label="Privacidad y aviso legal"><div class="qbox legal">
+  <div id="legalBody"><p class="note">Cargando…</p></div>
+  <div class="qnav"><a class="lnk" href="privacidad.html" target="_blank" rel="noopener">Abrir como página</a><button class="btn" id="legalX">Cerrar</button></div>
+</div></div>
+
 <div class="full" id="quiz" hidden role="dialog" aria-modal="true" aria-label="Test inicial"><div class="qbox">
   <div class="qbar"><i id="qbar"></i></div>
   <div class="qbody" id="qbody"></div>
@@ -275,6 +283,7 @@ pre{white-space:pre-wrap;background:var(--lav2);border-radius:20px;padding:16px;
     <li><b>Ni siquiera nosotras podemos verlos.</b> No guardamos tu código, así que si lo olvidas no hay forma de recuperar los datos.</li>
   </ul>
   <p class="note" id="privSample"></p>
+  <p class="note"><button class="lnk" id="privLegal" type="button">Leer la política de privacidad y el aviso legal completos</button></p>
   <div><button class="btn" id="privX">Entendido</button></div>
 </div></div>
 
@@ -794,7 +803,7 @@ function renderSettings(){
   <div class="panel"><h3>Privacidad y seguridad</h3>
   <p class="note" style="margin:4px 0 12px">${own?'Tus datos están cifrados con AES-256 y guardados solo en este dispositivo. Nunca se venden ni se comparten con ninguna empresa.':'Los datos de ejemplo no se guardan. Cuando hagas el test, lo tuyo se cifrará con tu código.'}</p>
   ${own?`<div class="row"><div><label class="lab" for="nc1">Nuevo código</label><input type="password" id="nc1" autocomplete="new-password"></div><div><label class="lab" for="nc2">Repítelo</label><input type="password" id="nc2" autocomplete="new-password"></div><button class="btn ghost" id="chg">Cambiar código</button></div>`:''}
-  <p class="msg" id="secMsg"></p></div>
+  <p class="msg" id="secMsg"></p><p style="margin:10px 0 0"><button class="btn ghost" id="legalBtn">Privacidad y aviso legal</button></p></div>
   <div class="panel"><h3>Ciclo por defecto</h3><div class="row"><div><label class="lab" for="sLen">Ciclo habitual (días)</label><input type="number" id="sLen" min="15" max="60" value="${P.cycleLen}" style="width:7em"></div><div><label class="lab" for="sPer">Días de regla</label><input type="number" id="sPer" min="1" max="12" value="${P.periodLen}" style="width:7em"></div></div>
   <p class="note">Solo se usa hasta que anotes dos reglas; después, la media de tus últimos seis ciclos.</p></div>
   <div class="panel"><h3>Copias de seguridad</h3><p class="note" style="margin:4px 0 12px">La copia sale cifrada: sin tu código nadie puede leerla. Si borras los datos del navegador sin copia, se pierden.</p>
@@ -805,6 +814,7 @@ function renderSettings(){
   $('sName').onchange=e=>{P.name=e.target.value.trim();save()};
   $('redo').onclick=()=>openQuiz(own?'redo':'new');
   if($('instBtn'))$('instBtn').onclick=doInstall;
+  $('legalBtn').onclick=openLegal;
   $('setMods').onclick=e=>{const b=e.target.closest('[data-mod]');if(!b||b.disabled)return;toggleIn(P.modules,b.dataset.mod);save();renderSettings()};
   $('setSecs').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;toggleIn(P.sections,b.dataset.s);save();renderSettings()};
   const sm=$('sMeth');if(sm)sm.onchange=()=>{P.method=sm.value;save()};
@@ -902,6 +912,21 @@ $('privBtn').onclick=()=>{$('privSample').textContent=S&&S.profile.sample?'Ahora
 $('privX').onclick=()=>{$('priv').hidden=true};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('priv').hidden=true;if(!$('check').hidden){$('check').hidden=true;renderToday()}}});
 
+/* ---- privacidad y aviso legal ---- */
+let legalFrom=null;
+async function openLegal(){legalFrom=document.activeElement;$('priv').hidden=true;const d=$('legalDlg'),b=$('legalBody');d.hidden=false;document.body.style.overflow='hidden';
+  try{const r=await fetch('privacidad.html');if(!r.ok)throw 0;const doc=new DOMParser().parseFromString(await r.text(),'text/html');
+    const top=doc.querySelector('.top h1'),lead=doc.querySelector('.top p'),main=doc.getElementById('legal');
+    b.innerHTML='';if(top){const h=document.createElement('h2');h.textContent=top.textContent;h.style.marginTop='0';b.appendChild(h)}
+    if(lead){const p=document.createElement('p');p.textContent=lead.textContent;b.appendChild(p)}
+    if(main){main.querySelectorAll('script,style').forEach(x=>x.remove());main.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});main.querySelectorAll('nav').forEach(n=>{const d=document.createElement('div');d.className=n.className;d.append(...n.childNodes);n.replaceWith(d)});b.append(...main.childNodes)}
+  }catch(e){b.innerHTML='<p>No he podido cargar el texto ahora mismo. Puedes abrirlo como página con el enlace de abajo.</p>'}
+  d.scrollTop=0;$('legalX').focus({preventScroll:true})}
+function closeLegal(){$('legalDlg').hidden=true;document.body.style.overflow=SH.hidden?'':'hidden';if(legalFrom&&legalFrom.focus)try{legalFrom.focus({preventScroll:true})}catch(e){}}
+$('legalX').onclick=closeLegal;
+$('legalBody').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const t=$('legalBody').querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'})});
+$('legalDlg').addEventListener('keydown',e=>{if(e.key==='Escape')closeLegal()});
+$('privLegal').onclick=openLegal;
 /* ---------- navegación ---------- */
 const VIEWS=['hoy','calendario','informe','ajustes'];
 function go(v,keep){if(!S)return;view=VIEWS.includes(v)?v:'hoy';VIEWS.forEach(x=>$('v-'+x).hidden=x!==view);
@@ -922,9 +947,9 @@ else{S=sample();go(view)}
 }
 
 /* ---- instalable (PWA) ---- */
-let deferredInstall=null;
-const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var deferredInstall=null;
+function standalone(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}
+function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
 function installHTML(){
   if(standalone())return '';
   let body;

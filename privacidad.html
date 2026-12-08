@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ilargi · Privacidad y aviso legal</title>
+<meta name="description" content="Política de privacidad y aviso legal de ilargi: tus datos del ciclo se cifran y se quedan solo en tu móvil. Sin cuentas, sin servidores, sin anuncios y sin vender datos.">
+<meta name="theme-color" content="#ece5ff">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* VOICE  calm, plain and honest: a legal page a teenager can read
+   IDEA   a folded note from ilargi: promise first, details after
+   PICTURE the moon logo on a lavender band, then a single reading column
+   COLOUR lavender #ece5ff, night violet ink #2b1d5c, peach and mint accents
+   TYPE   Fredoka titles, Nunito body; LAYOUT one 680px column, section links on top */
+:root{color-scheme:light dark;--bg:light-dark(#faf7ff,#140e29);--paper:light-dark(#fff,#1f1740);--ink:light-dark(#2b1d5c,#f3eeff);--mut:light-dark(#5b4b8a,#b9acdf);--lav:light-dark(#c8b6ff,#6f5bc8);--lav2:light-dark(#ece5ff,#231a4a);--line:light-dark(#e2d9ff,#3a2f6b);--peach2:light-dark(#ffe0d8,#5a2f3a);--mint2:light-dark(#dcf6ea,#1f4a3c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}
+.top{background:var(--lav2);padding:max(24px,env(safe-area-inset-top)) max(5vw,18px) 36px;border-radius:0 0 40px 40px}
+.top .in,.doc{max-width:680px;margin:0 auto}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:26px;text-decoration:none}
+.brand svg{width:40px;height:40px}
+h1{font-size:clamp(32px,6vw,46px);margin:28px 0 10px}
+.top p{margin:0;font-size:19px;max-width:34em}
+.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.promise li{background:var(--paper);border-radius:20px;padding:12px 14px;font-weight:800;font-size:15px;line-height:1.35}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+.toc a{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.doc{padding:8px max(5vw,18px) 64px}
+.doc h2{font-size:26px;margin:40px 0 10px;scroll-margin-top:20px}
+.doc h3{font-size:18px;margin:22px 0 4px}
+.doc ul{padding-left:1.2em}.doc li{margin:6px 0}
+.box{background:var(--mint2);border-radius:22px;padding:14px 18px;margin:16px 0}
+.box.warn{background:var(--peach2)}
+.meta{color:var(--mut);font-size:15px}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-top:28px;padding:10px 20px;border-radius:999px;background:#2b1d5c;color:#fff;font-weight:800;text-decoration:none}
+@media(prefers-color-scheme:dark){.back{background:#c8b6ff;color:#1b1240}}
+:root[data-theme=dark] .back{background:#c8b6ff;color:#1b1240}:root[data-theme=light] .back{background:#2b1d5c;color:#fff}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="./"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="38" cy="42" r="32" fill="#c8b6ff"/><circle cx="52" cy="34" r="26" fill="#ece5ff"/><circle cx="62" cy="14" r="7" fill="#ff8f7a"/><circle cx="22" cy="44" r="3" fill="#2b1d5c"/><path d="M20 54q6 5 12 0" fill="none" stroke="#2b1d5c" stroke-width="3" stroke-linecap="round"/></svg>ilargi</a>
+  <h1>Privacidad y aviso legal</h1>
+  <p>Lo corto: lo que anotas en ilargi se cifra y se queda en tu móvil. No lo vemos, no lo guardamos y nunca lo vendemos.</p>
+  <ul class="promise"><li>Sin cuentas</li><li>Sin servidores con tus datos</li><li>Sin anuncios ni rastreadores</li><li>Nunca vendemos datos</li></ul>
+</div></header>
+
+<main class="doc" id="legal">
+<nav class="toc" aria-label="Apartados">
+  <a href="#datos">Tus datos</a><a href="#cifrado">Cifrado</a><a href="#terceros">Terceros</a><a href="#derechos">Tus derechos</a><a href="#salud">Aviso de salud</a><a href="#legal-aviso">Aviso legal</a>
+</nav>
+<p class="meta">Última actualización: 8 de diciembre de 2026 · Versión 1.0</p>
+
+<h2 id="datos">1. Qué datos hay y dónde están</h2>
+<p>ilargi solo funciona con lo que tú le cuentas:</p>
+<ul>
+  <li><b>Tus respuestas al test inicial</b>: tu nombre o apodo (si lo das), franja de edad, objetivos, método anticonceptivo y condiciones como SOP, endometriosis o perimenopausia.</li>
+  <li><b>Tus registros diarios</b>: regla, síntomas, ánimo, temperatura, notas y todo lo demás que anotes.</li>
+</ul>
+<p>Todo eso se guarda <b>únicamente en el almacenamiento de tu navegador o de la app, en tu propio dispositivo</b>, y siempre cifrado. No existe una copia en ningún servidor: ni nuestro ni de nadie.</p>
+<p><b>Nosotras no recogemos, recibimos ni tratamos ninguno de tus datos de salud.</b> No hay cuentas, ni registro con email, ni sincronización en la nube.</p>
+
+<h2 id="cifrado">2. Cómo se protegen</h2>
+<ul>
+  <li>Al empezar eliges un <b>código</b>. A partir de él, tu dispositivo genera una clave con PBKDF2 (SHA-256, 310.000 iteraciones y una sal aleatoria).</li>
+  <li>Con esa clave, tus datos se cifran con <b>AES-256-GCM</b> antes de guardarse, con un vector aleatorio nuevo cada vez.</li>
+  <li><b>Tu código no se guarda en ninguna parte.</b> Por eso nadie puede leer tus datos sin él, tampoco nosotras. Y por eso mismo, si lo olvidas, no hay forma de recuperarlos.</li>
+  <li>La <b>copia de seguridad</b> que puedes hacer desde Ajustes también sale cifrada. Tú decides dónde guardarla.</li>
+</ul>
+<div class="box"><b>Un consejo:</b> tu móvil es la caja fuerte. Ponle bloqueo de pantalla, y haz una copia de seguridad de vez en cuando, porque si borras la app o los datos del navegador, tus registros se borran con ellos.</div>
+
+<h2 id="terceros">3. Terceros: qué sale de tu móvil y qué no</h2>
+<ul>
+  <li><b>Sin analíticas, sin publicidad, sin cookies de seguimiento, sin rastreadores y sin redes sociales.</b> La app no carga nada de fuera: ni siquiera las tipografías.</li>
+  <li><b>Alojamiento.</b> Los archivos de la app (el programa, no tus datos) se descargan desde GitHub Pages, un servicio de GitHub, Inc. Como cualquier servidor web, GitHub puede registrar datos técnicos de la conexión, como tu dirección IP, por motivos de seguridad. Puedes leer su <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement">declaración de privacidad</a>. Tus registros nunca viajan en esas conexiones.</li>
+  <li><b>Funcionamiento sin conexión.</b> La app guarda en tu dispositivo una copia de sus propios archivos para abrirse sin internet. Esa copia no contiene tus datos.</li>
+  <li><b>Nunca vendemos, alquilamos ni compartimos datos</b> con ninguna empresa: ni anunciantes, ni aseguradoras, ni empleadores, ni brókeres de datos, ni nadie. Tampoco podríamos: no los tenemos.</li>
+  <li>Si una autoridad nos pidiera tus datos, no tendríamos nada que entregar.</li>
+</ul>
+
+<h2 id="derechos">4. Tus derechos</h2>
+<p>El Reglamento General de Protección de Datos (RGPD) te da derecho a acceder, rectificar, suprimir, limitar, oponerte y llevarte tus datos. Como tus datos solo están en tu dispositivo, <b>los ejerces directamente tú, en cualquier momento y sin pedírselo a nadie</b>:</p>
+<ul>
+  <li><b>Ver y corregir</b>: en el calendario, tocando cualquier día.</li>
+  <li><b>Llevártelos</b>: en Ajustes, con «Copiar copia cifrada», y el resumen de la pestaña Informe.</li>
+  <li><b>Borrarlos</b>: en Ajustes, con «Borrar todos los datos», o desinstalando la app y borrando los datos del sitio en tu navegador.</li>
+</ul>
+<p>Si crees que algo no se ha hecho bien, puedes reclamar ante la <a href="https://www.aepd.es">Agencia Española de Protección de Datos</a>.</p>
+<p><b>Menores.</b> ilargi puede usarla cualquier persona que menstrúe. Como no recogemos datos, no pedimos consentimiento a madres, padres o tutores. Si eres menor, te animamos a hablar de tu salud con una persona adulta de confianza o con tu pediatra.</p>
+
+<h2 id="salud">5. Aviso de salud</h2>
+<div class="box warn">
+  <p style="margin-top:0"><b>ilargi no es un método anticonceptivo ni un producto sanitario.</b> No sirve para evitar un embarazo ni para diagnosticar o tratar ninguna enfermedad.</p>
+  <p style="margin-bottom:0">Las fechas de regla, días fértiles, ovulación y fases son <b>estimaciones</b> a partir de lo que anotas y pueden fallar, sobre todo con ciclos irregulares, tras un parto, con lactancia, anticoncepción hormonal o en la perimenopausia.</p>
+</div>
+<ul>
+  <li>Consulta a un profesional sanitario ante cualquier duda, dolor fuerte, sangrado muy abundante o fuera de lo habitual, o un retraso que te preocupe.</li>
+  <li>Si es una urgencia, llama al <b>112</b>.</li>
+  <li>El resumen de la pestaña Informe es para ayudarte a contar lo que te pasa en consulta. No es un informe médico.</li>
+</ul>
+
+<h2 id="legal-aviso">6. Aviso legal y condiciones de uso</h2>
+<ul>
+  <li>ilargi es un proyecto independiente, gratuito y sin publicidad.</li>
+  <li>Se ofrece «tal cual». Ponemos todo nuestro cariño en que funcione bien, pero no podemos garantizar que no tenga errores ni responder de decisiones tomadas solo a partir de sus estimaciones.</li>
+  <li>Eres responsable de guardar tu código y tus copias de seguridad.</li>
+  <li>El nombre, el logotipo y el diseño pertenecen al proyecto ilargi. Las tipografías Fredoka y Nunito se usan bajo la licencia SIL Open Font License.</li>
+  <li>Esta política puede cambiar si cambia la app. Si cambia, verás la nueva fecha arriba. Nunca cambiará para empezar a vender tus datos.</li>
+  <li>Se rige por la legislación española y europea.</li>
+</ul>
+<h3>Contacto</h3>
+<p>Puedes escribirnos abriendo una incidencia en <a href="https://github.com/ilargiapp/Ilargi/issues">github.com/ilargiapp/Ilargi</a>. Ojo: lo que escribas ahí es público, así que <b>no compartas datos de salud</b>.</p>
+
+<a class="back" href="./">Volver a ilargi</a>
+</main>
+</body>
+</html>

@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="ilargi">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>ilargi</title>
-<meta name="claude:search" content="Prototipo de ilargi, una app tierna de seguimiento del ciclo menstrual que cifra los datos con un código y los guarda solo en el navegador. Empieza con un test que la personaliza (objetivos, método anticonceptivo, SOP, endometriosis, perimenopausia), muestra una portada con tarjetas adaptadas y un registro rápido de pocas preguntas al día. Colores lavanda, melocotón y menta, con un anillo del ciclo, calendario e informe para la consulta.">
+<meta name="claude:search" content="ilargi, una app tierna de seguimiento del ciclo menstrual que cifra los datos con un código y los guarda solo en el navegador. Empieza con un test que la personaliza (objetivos, método anticonceptivo, SOP, endometriosis, perimenopausia), muestra una portada con tarjetas adaptadas y un registro rápido de pocas preguntas al día. Colores lavanda, melocotón y menta, con un anillo del ciclo y un calendario donde cada día, pasado o futuro, se puede tocar para ver qué día del ciclo es, la fase estimada o el retraso, más un informe para la consulta.">
 <style>
 /* VOICE tender and close, for every age, never childish with the data
    IDEA a soft pocket moon: the cycle drawn as rounded petals around a moon face
@@ -56,6 +56,15 @@ nav button[aria-current=page]{background:var(--btn);color:var(--btnInk)}
 .hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
 .fig{position:relative;min-height:300px;aspect-ratio:1;max-height:480px;width:100%;margin:0 auto}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.dcard{background:var(--paper);border-radius:24px;padding:16px 18px;margin-top:14px;box-shadow:0 2px 0 var(--lav)}
+.dcard .dh{display:flex;align-items:center;gap:8px}.dcard .dh h3{flex:1;margin:0;font-size:19px;line-height:1.2;text-align:center}
+.dcard .ic{width:40px;height:40px;min-height:40px;flex:none}
+.dinfo .when{display:block;font-size:14px;font-weight:700;color:var(--mut);margin-bottom:2px}
+.dinfo .dbig{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:24px;line-height:1.15;margin:0 0 8px}
+.dinfo .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.dinfo .tags span{border-radius:999px;padding:5px 12px;font-size:14px;font-weight:800;background:var(--lav2)}
+.dinfo .tags .p{background:var(--peach2)}.dinfo .tags .pr{background:var(--peach);color:#2b1d5c}.dinfo .tags .m{background:var(--mint2)}.dinfo .tags .o{background:var(--mint);color:#11302a}.dinfo .tags .l{background:var(--butter);color:#2b1d5c}
+.dinfo p{margin:4px 0;font-size:15px}.dinfo .fine{font-size:13px;color:var(--mut)}
+.dcard .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:14px;color:var(--mut);margin-top:6px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:6px;margin-right:6px;vertical-align:-1px}
 .greet{font-size:clamp(34px,4.4vw,48px);line-height:1.05;margin:0}
@@ -119,7 +128,7 @@ main{padding-bottom:48px}
 .cal button.t{outline:3px solid var(--btn);outline-offset:-3px}
 .cal button.s{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--lav)}
 .cal button.dot::after{content:"";position:absolute;bottom:13%;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:currentColor;opacity:.7}
-.calbar{display:flex;align-items:center;gap:8px;margin:28px 0 12px}.calbar h2{flex:1;margin:0;text-transform:capitalize}
+.calbar{display:flex;align-items:center;gap:8px;margin:28px 0 12px}.calbar h2{flex:1;margin:0}
 .calwrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;align-items:start}
 .calwrap .panel{margin-top:28px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-bottom:16px}
@@ -184,7 +193,7 @@ pre{white-space:pre-wrap;background:var(--lav2);border-radius:20px;padding:16px;
 <main>
   <section class="view" id="v-hoy">
     <div class="hero"><div class="wrap hgrid">
-      <div><div class="fig"><svg id="ring" role="img" aria-label="Anillo del ciclo actual"></svg></div><div class="legend" id="legend"></div></div>
+      <div><div class="fig"><svg id="ring" role="img" aria-label="Anillo del ciclo actual"></svg></div><div class="legend" id="legend"></div><div class="dcard" id="dayCard" hidden aria-live="polite"></div></div>
       <div><h2 class="greet" id="greet"></h2><p class="lead" id="lead"></p><div class="stats" id="stats"></div>
         <button class="big" id="checkBtn">Contarle algo a ilargi</button><button class="big2" id="fullBtn">Ver todo lo de hoy</button></div>
     </div></div>
@@ -310,7 +319,7 @@ function sample(){
 }
 const has=m=>S.profile.modules.includes(m);
 const secOn=id=>(S.profile.sections||SECS.map(x=>x.id)).includes(id);
-let sel=ymd(today()),view='hoy',month=today(),A,fullOpen=false;month.setDate(1);
+let ringSel=null,sel=ymd(today()),view='hoy',month=today(),A,fullOpen=false;month.setDate(1);
 const openSec=new Set();
 
 function analyse(){
@@ -342,7 +351,7 @@ function drawRing(){
   if(!A.last){ringSvg.innerHTML=`<text x="${cx}" y="${cy}" text-anchor="middle" font-size="18" fill="var(--mut)">Anota tu última regla</text>`;return}
   const N=Math.max(A.L,A.cd),t=today(),span=2*Math.PI/N,cap=(sw/2)/r,g=Math.min(.035,span*.18),anim=firstRing;firstRing=false;
   for(let i=0;i<N;i++){
-    const d=add(A.last,i),k=ymd(d),L=S.logs[k]||{},isT=k===ymd(t),isS=k===sel&&!isT;
+    const d=add(A.last,i),k=ymd(d),L=S.logs[k]||{},isT=k===ymd(t),isS=k===ringSel&&!isT;
     let a0=-Math.PI/2+i*span+cap+g/2,a1=-Math.PI/2+(i+1)*span-cap-g/2;if(a1<=a0){const m=(a0+a1)/2;a0=m-.001;a1=m+.001}
     let col=d>t?'var(--fut)':'var(--past)',op=1;
     if(A.fert.has(k))col=d<=t?'#a9e9cf':'var(--mint2)';
@@ -357,13 +366,69 @@ function drawRing(){
     if(!isT&&(i===0||(i+1)%7===0)){const rr=r+sw+14;h+=`<text x="${cx+rr*Math.cos(am)}" y="${cy+rr*Math.sin(am)+5}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--mut)">${i+1}</text>`}
   }
   const big=Math.max(40,Math.min(92,r*0.6));
-  h+=`<text x="${cx}" y="${cy-big*0.5}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--mut)">día</text>
-  <text x="${cx}" y="${cy+big*0.32}" text-anchor="middle" font-size="${big}" font-family="Fredoka,Nunito,sans-serif" font-weight="600" fill="var(--ink)">${A.cd}</text>
-  <text x="${cx}" y="${cy+big*0.32+26}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--mut)">de tu ciclo</text>`;
-  ringSvg.innerHTML=h;
+  const rs=ringSel?pd(ringSel):null,cdShow=rs?diff(rs,A.last)+1:A.cd;
+  h+=`<text x="${cx}" y="${cy-big*0.5}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--mut)">${rs?esc(fd(rs,{weekday:'short',day:'numeric',month:'short'}))+' · día':'día'}</text>
+  <text x="${cx}" y="${cy+big*0.32}" text-anchor="middle" font-size="${big}" font-family="Fredoka,Nunito,sans-serif" font-weight="600" fill="${rs?'var(--mut)':'var(--ink)'}">${cdShow}</text>
+  <text x="${cx}" y="${cy+big*0.32+26}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--mut)">${rs&&rs>t?'de tu ciclo (estimado)':'de tu ciclo'}</text>`;
+  ringSvg.innerHTML=h;renderDayCard();
 }
 const ringRO=new ResizeObserver(drawRing);ringRO.observe(ringSvg);
-ringSvg.addEventListener('click',e=>{const p=e.target.closest('[data-d]');if(p&&pd(p.dataset.d)<=today()){sel=p.dataset.d;fullOpen=true;renderToday();$('fullWrap').scrollIntoView({behavior:'smooth'})}});
+ringSvg.addEventListener('click',e=>{const p=e.target.closest('[data-d]');if(!p)return;const k=p.dataset.d;ringSel=(k===ymd(today())||k===ringSel)?null:k;drawRing()});
+/* ---------- qué pasa un día cualquiera ---------- */
+function dayInfo(k){
+  const d=pd(k),t=today(),T=ymd(t),L=S.logs[k]||{},anti=has('anti'),emb=has('emb'),o={tags:[],lines:[],fine:[]};
+  const dd=diff(d,t);o.when=dd===0?'Hoy':dd===1?'Mañana':dd===-1?'Ayer':dd>0?'Dentro de '+pl(dd,'día','días'):'Hace '+pl(-dd,'día','días');
+  if(!A.last){o.big='Aún no sé en qué día del ciclo cae';o.lines.push('Anota tu última regla y te diré qué toca cada día.');return o}
+  let s,len,cd,future=d>t,proj=false;
+  if(!future){
+    const starts=A.st.filter(x=>x<=d);s=starts.length?starts[starts.length-1]:(A.last<=d?A.last:null);
+    if(!s){o.big='Antes de tus registros';o.lines.push('Ese día es anterior a la primera regla que anotaste.');return o}
+    const nx=A.st.find(x=>x>s);len=nx?diff(nx,s):A.L;cd=diff(d,s)+1;
+  }else{
+    const base=A.late>0?add(t,1):A.next;
+    if(d<base){s=A.last;len=A.L;cd=diff(d,s)+1}
+    else{const n=diff(d,base),c=Math.floor(n/A.L);s=add(base,c*A.L);len=A.L;cd=n%A.L+1;proj=true;
+      o.cyc=c===0?'de tu próximo ciclo':c===1?'del ciclo siguiente':'dentro de '+(c+1)+' ciclos'}
+  }
+  o.big=(future?'Sería el día ':'Día ')+cd+' '+(proj?o.cyc:'de tu ciclo');
+  const flow=L.flow||0,predP=A.predP.has(k);
+  let perDay=0;if(flow>=1){perDay=1;while(perDay<15&&((S.logs[ymd(add(d,-perDay))]||{}).flow||0)>=1)perDay++}
+  if(flow>=1)o.tags.push({c:'pr',t:'Regla · día '+perDay});
+  else if(predP){const pp=(()=>{let n=1;while(n<15&&A.predP.has(ymd(add(d,-n))))n++;return n})();o.tags.push({c:'p',t:'Regla prevista · día '+pp})}
+  /* retraso */
+  if(A.late>0&&!future&&diff(d,A.next)>0){o.tags.push({c:'l',t:'Retraso: '+pl(diff(d,A.next),'día','días')})}
+  if(A.late>0&&future){const lt=diff(d,A.next);if(lt<=21)o.lines.push(`Si para entonces aún no te ha bajado, llevarías <b>${pl(lt,'día','días')} de retraso</b>.`)}
+  /* fases (estimadas) */
+  const ovd=len-13;
+  if(!anti){
+    let ph;if(cd<=A.plen||flow>=1)ph='m';else if(Math.abs(cd-ovd)<=1)ph='o';else if(cd<ovd)ph='f';else ph='l';
+    if(flow===0&&!predP&&ph==='m'&&!future)ph=cd<ovd?'f':'l';
+    if(emb){const fk=A.fert.has(k)||(cd>=ovd-5&&cd<=ovd+1);if(cd===ovd)o.tags.push({c:'o',t:'Ovulación (estimada)'});else if(fk)o.tags.push({c:'m',t:'Días fértiles (estimados)'})}
+    const PH={m:['Fase menstrual','Es normal tener menos energía; el calor y el descanso suelen ayudar.'],f:['Fase folicular','Muchas personas notan más energía y mejor ánimo estos días.'],o:['Alrededor de la ovulación','Puede notarse más flujo, transparente y elástico.'],l:['Fase lútea','Hacia el final es habitual notar hinchazón, sensibilidad o cambios de ánimo.']};
+    o.tags.push({c:'',t:PH[ph][0]+(future||ph!=='m'?' (estimada)':'')});o.lines.push(PH[ph][1]);
+  }
+  /* cuenta atrás hasta la siguiente regla, vista desde ese día */
+  if(flow<1&&!predP&&!(A.late>0&&future)){
+    let nx;if(!future){const n2=A.st.find(x=>x>d);nx=n2||A.next}else{const b=A.late>0?add(t,1):A.next;nx=d<b?b:add(s,len)}
+    const left=diff(nx,d);if(left>0&&left<=60)o.lines.push(`Desde ese día, la regla ${future||nx>t?'llegaría':'llegó'} en <b>${pl(left,'día','días')}</b>${!future&&nx>t?' (estimado)':''}.`);
+  }
+  if(!future){const n=Object.keys(L).filter(x=>x!=='flow').length;o.lines.push(n?`Anotaste ${pl(n,'cosa','cosas')} ese día.`:(k===T?'Aún no has anotado nada hoy.':'No anotaste nada más ese día.'))}
+  if(future)o.fine.push(A.spread?`Estimación: con tus ciclos puede moverse ± ${A.spread} días.`:'Estimación a partir de tus ciclos anteriores.');
+  if(anti)o.fine.push('Con tu método no se muestran fases ni días fértiles: ilargi no calcula días sin riesgo de embarazo.');
+  return o;
+}
+function dayInfoHTML(k,withWhen){const o=dayInfo(k);
+  return `<div class="dinfo">${withWhen?`<span class="when">${esc(o.when)}</span>`:''}<p class="dbig">${esc(o.big)}</p>${o.tags.length?`<div class="tags">${o.tags.map(x=>`<span class="${x.c}">${esc(x.t)}</span>`).join('')}</div>`:''}${o.lines.map(x=>`<p>${x}</p>`).join('')}${o.fine.map(x=>`<p class="fine">${esc(x)}</p>`).join('')}</div>`}
+function renderDayCard(){
+  const c=$('dayCard');if(!c)return;if(!ringSel||!A||!A.last){c.hidden=true;return}
+  const d=pd(ringSel),t=today(),first=A.last,lastD=add(A.last,Math.max(A.L,A.cd)-1);
+  c.hidden=false;
+  c.innerHTML=`<div class="dh"><button class="ic" id="rdPrev" aria-label="Día anterior" ${d<=first?'disabled':''}>‹</button><h3>${esc(fd(d,{weekday:'long',day:'numeric',month:'long'}))}</h3><button class="ic" id="rdNext" aria-label="Día siguiente" ${d>=lastD?'disabled':''}>›</button></div>${dayInfoHTML(ringSel,true)}<div class="acts">${d<=t?`<button class="btn" id="rdLog">${Object.keys(S.logs[ringSel]||{}).length?'Ver o editar este día':'Anotar este día'}</button>`:''}<button class="btn ghost" id="rdToday">Volver a hoy</button></div>`;
+  $('rdPrev').onclick=()=>{ringSel=ymd(add(d,-1));if(ringSel===ymd(t))ringSel=null;drawRing()};
+  $('rdNext').onclick=()=>{ringSel=ymd(add(d,1));if(ringSel===ymd(t))ringSel=null;drawRing()};
+  $('rdToday').onclick=()=>{ringSel=null;drawRing()};
+  const lg=$('rdLog');if(lg)lg.onclick=()=>{sel=ringSel;fullOpen=true;renderToday();$('fullWrap').scrollIntoView({behavior:'smooth'})};
+}
 function legendHTML(){
   let h='<span><i style="background:var(--peach)"></i>Regla</span><span><i style="background:var(--peach2)"></i>Regla prevista</span>';
   if(has('emb'))h+='<span><i style="background:#a9e9cf"></i>Días fértiles (estimados)</span><span><i style="background:var(--mint)"></i>Ovulación (estimada)</span>';
@@ -526,7 +591,7 @@ const j=v=>v.join(', '),yes=()=>'Sí';
 const DESC={flow:['Sangrado',v=>FLOW[v]],toma:['Toma del método',yes],dolor:['Dolor',v=>v+' / 10'],animo:['Ánimo',j],sint:['Síntomas',j],antiEv:['Incidencias',j],temp:['Temperatura',v=>v+' °C'],lh:['Test LH',v=>v===2?'Positivo':'Negativo'],moco:['Flujo',v=>(MOCO.find(m=>m[1]===v)||[''])[0]],rel:['Relaciones',yes],testE:['Test de embarazo',()=>'Positivo'],sopS:['SOP',j],peso:['Peso',v=>v+' kg'],medic:['Medicación SOP'],zonas:['Zonas de dolor',j],impacto:['Impacto',j],analg:['Analgésico'],sofocos:['Sofocos'],sudores:['Sudores nocturnos',yes],sueno:['Calidad del sueño',v=>SUE[v]],periS:['Otros',j],thr:['Terapia hormonal'],prod:['Producto',j],cambios:['Cambios'],coag:['Coágulos',yes],mancha:['Manchó la ropa',yes],color:['Color',v=>COLOR[v]],energia:['Energía',v=>L5[v]],estres:['Estrés',v=>EST[v]],suenoH:['Horas de sueño',v=>v+' h'],dig:['Digestión',j],piel:['Piel',j],antojo:['Antojos',j],ejer:['Ejercicio',j],ejerMin:['Minutos de ejercicio'],agua:['Agua',v=>v+' vasos'],cafe:['Cafeína',v=>CAFE[v]],alcohol:['Alcohol',v=>ALC[v]],deseo:['Deseo',v=>DES[v]],sexo:['Relaciones',v=>v===1?'Con protección':'Sin protección'],dolorRel:['Dolor en relaciones',yes],meds:['Medicación'],notas:['Notas']};
 function renderCal(){
   A=analyse();const t=today(),y=month.getFullYear(),m=month.getMonth();
-  $('mTitle').textContent=fd(month,{month:'long',year:'numeric'});
+  {const mt=fd(month,{month:'long',year:'numeric'});$('mTitle').textContent=mt.charAt(0).toUpperCase()+mt.slice(1)}
   let h=['L','M','X','J','V','S','D'].map(w=>`<div class="wd">${w}</div>`).join('');
   const off=(month.getDay()+6)%7,n=new Date(y,m+1,0).getDate();
   for(let i=0;i<off;i++)h+='<button class="out" tabindex="-1" aria-hidden="true"></button>';
@@ -536,7 +601,7 @@ function renderCal(){
     h+=`<button class="${c.join(' ')}" data-d="${k}" aria-label="${fd(d,{day:'numeric',month:'long'})}">${i}</button>`}
   $('cal').innerHTML=h;$('legend2').innerHTML=legendHTML().replace('#a9e9cf','var(--mint2)')+'<span>• Día con anotaciones</span>';
   const L=S.logs[sel]||{},items=Object.keys(DESC).filter(k=>L[k]!=null).map(k=>[DESC[k][0],DESC[k][1]?DESC[k][1](L[k]):L[k]]);
-  $('calSide').innerHTML=`<h3>${esc(fd(pd(sel),{weekday:'long',day:'numeric',month:'long'}))}</h3>`+(items.length?items.map(([a,b])=>`<div class="kv"><span>${a}</span><b>${esc(b)}</b></div>`).join(''):'<p class="note">Nada anotado este día.</p>')+(pd(sel)<=t?'<p style="margin:14px 0 0"><button class="btn" id="editDay">Editar este día</button></p>':'');
+  $('calSide').innerHTML=`<h3>${esc(fd(pd(sel),{weekday:'long',day:'numeric',month:'long'}))}</h3>`+dayInfoHTML(sel,true)+(pd(sel)>t?'':items.length?'<h3 style="margin-top:16px;font-size:17px">Lo que anotaste</h3>':'')+(pd(sel)>t?'':items.length?items.map(([a,b])=>`<div class="kv"><span>${a}</span><b>${esc(b)}</b></div>`).join(''):'')+(pd(sel)<=t?'<p style="margin:14px 0 0"><button class="btn" id="editDay">Editar este día</button></p>':'');
   const ed=$('editDay');if(ed)ed.onclick=()=>{fullOpen=true;go('hoy',true)};
 }
 $('cal').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){sel=b.dataset.d;renderCal()}});

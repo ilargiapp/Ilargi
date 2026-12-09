@@ -299,6 +299,16 @@ pre{white-space:pre-wrap;background:var(--lav2);border-radius:20px;padding:16px;
 .bbt svg{width:100%;height:auto;display:block;touch-action:pan-y}
 .bbt .bnav{display:flex;align-items:center;gap:8px;margin:4px 0 8px}.bbt .bnav b{flex:1;text-align:center;font-weight:800}
 .bbt .bnav button{min-width:44px;min-height:44px}
+
+.hist{list-style:none;margin:8px 0 0;padding:0}
+.hist li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.hist li:first-child{border-top:0}
+.hist b{font-weight:800}.hist .ln{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:22px;text-align:right}
+.hist small{grid-column:1/-1;color:var(--mut);font-weight:700}
+.hist .tr{grid-column:1/-1;height:10px;border-radius:5px;background:var(--lav3);position:relative;overflow:hidden;margin-top:6px}
+.hist .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--past)}
+.hist .tr i.p{background:var(--peach)}
+.hist .tr u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.5}
 </style>
 </head>
 <body>
@@ -854,6 +864,17 @@ function bindBBT(){const box=$('bbtBody');if(!box)return;const cs=bbtCycles().fi
     const T=$('bbtTT');T.innerHTML=`<tspan x="0" dy="0">${esc(tx)}</tspan><tspan x="0" dy="14">${esc(tv)}</tspan>`;const w=Math.max(70,T.getComputedTextLength?T.getComputedTextLength()+16:110),bx=Math.min(W-r-w,Math.max(l,X-w/2));
     $('bbtTR').setAttribute('x',bx);$('bbtTR').setAttribute('y',t);$('bbtTR').setAttribute('width',w);T.setAttribute('transform',`translate(${bx+8},${t+14})`);T.querySelectorAll('tspan').forEach(z=>z.setAttribute('x',0));tip.setAttribute('visibility','visible')};
   sv.addEventListener('pointermove',show);sv.addEventListener('pointerdown',show);sv.addEventListener('pointerleave',()=>tip.setAttribute('visibility','hidden'))}
+
+/* ---------- historial de ciclos ---------- */
+function histHTML(){if(!A||!A.st||!A.st.length||A.mode)return'';const st=A.st.filter(s=>s<=today()),f=d=>(S.logs[ymd(d)]||{}).flow||0,rows=[],avg=A.cycles.length?A.avg:null;
+  const mx=Math.max(35,...A.cycles.map(c=>c.len),A.cd||0);
+  for(let i=st.length-1;i>=0&&rows.length<12;i--){const s=st[i],nx=st[i+1],cur=!nx,len=cur?diff(today(),s)+1:diff(nx,s);let pl_=0;while(pl_<15&&f(add(s,pl_))>=1)pl_++;
+    if(!cur&&(len<15||len>60))continue;
+    let note='';if(cur)note=tt('En curso');else if(avg!=null&&A.cycles.length>2){const dlt=len-Math.round(avg);note=Math.abs(dlt)<=2?tt('Como de costumbre'):dlt>0?tt('{0} días más largo que tu media').replace('{0}',dlt):tt('{0} días más corto que tu media').replace('{0}',-dlt)}
+    rows.push(`<li><span><b>${esc(fd(s,{day:'numeric',month:'short',year:'numeric'}))}</b></span><span class="ln">${len} ${tt('d')}</span><small>${esc(tt('Regla: {0} días').replace('{0}',pl_))}${note?' · '+esc(note):''}</small>
+      <span class="tr" aria-hidden="true"><i style="width:${len/mx*100}%"></i><i class="p" style="width:${pl_/mx*100}%"></i>${avg?`<u style="left:${avg/mx*100}%"></u>`:''}</span></li>`)}
+  if(!rows.length)return'';const lens=A.cycles.map(c=>c.len);
+  return `<div class="panel" style="margin-top:20px"><h3>${tt('Historial de ciclos')}</h3>${lens.length>1?`<p class="note" style="margin:4px 0 0">${esc(tt('El más corto, {0} días; el más largo, {1}. La rayita marca tu media.').replace('{0}',Math.min(...lens)).replace('{1}',Math.max(...lens)))}</p>`:''}<ul class="hist">${rows.join('')}</ul></div>`}
 function dayInfoHTML(k,withWhen){const o=dayInfo(k);
   return `<div class="dinfo">${withWhen?`<span class="when">${esc(o.when)}</span>`:''}<p class="dbig">${esc(o.big)}</p>${o.tags.length?`<div class="tags">${o.tags.map(x=>`<span class="${x.c}">${esc(x.t)}</span>`).join('')}</div>`:''}${o.lines.map(x=>`<p>${x}</p>`).join('')}${o.fine.map(x=>`<p class="fine">${esc(x)}</p>`).join('')}</div>`}
 /* ---------- la luna de ilargi: sigue tu ciclo, no la del cielo ---------- */
@@ -1254,6 +1275,7 @@ function renderReport(){
   $('report').innerHTML=`<h2 style="font-size:clamp(30px,4vw,42px);line-height:1.05">${A.cycles.length?`Tu ciclo dura unos ${Math.round(A.avg)} días`:'Aún no hay ciclos completos'}</h2>
   <div class="figs"><div><b>${A.cycles.length?Math.round(A.avg)+' d':'—'}</b><span>ciclo medio</span></div><div><b>${A.cycles.length>1?'± '+nf(A.sd,1):'—'}</b><span>variación (días)</span></div><div><b>${A.plen} d</b><span>de regla</span></div><div><b>${Object.keys(S.logs).length}</b><span>días con registro</span></div></div>
   ${patternsHTML()}
+  ${histHTML()}
   ${bbtHTML()}
   <h2 style="font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:36px 0 12px">Para tu consulta</h2>
   <div class="cols"><div class="panel"><h3>Duración de cada ciclo</h3>${R.cyc.length?`<div class="bars">${R.cyc.map(c=>`<span>${fd(c.start)}</span><span class="tr"><i style="width:${c.len/mx*100}%"></i></span><span class="v">${c.len} d</span>`).join('')}</div>`:'<p class="note">Aparecerá cuando registres dos reglas.</p>'}
@@ -1273,7 +1295,7 @@ function modCards(list){return MODS.map(m=>{const on=list.includes(m.id),block=(
 function secCards(list){return SECS.map(m=>{const on=list.includes(m.id);return `<button class="mcard ${on?'on':''}" data-s="${m.id}" role="switch" aria-checked="${on}"><span class="sw"></span><span><b>${m.name}</b><small>${m.desc}</small></span></button>`}).join('')}
 function toggleIn(list,id){const i=list.indexOf(id);i<0?list.push(id):list.splice(i,1)}
 let delArm=0;
-const APPV='19';
+const APPV='20';
 function fbLink(kind){const ua=navigator.userAgent,dev=(standalone()?'app':'web')+' · '+(isIOS()?'iOS':/Android/.test(ua)?'Android':tt('ordenador'));
   const body=(kind==='idea'?tt('Mi idea:')+'\n\n\n':tt('Qué pasó:')+'\n\n\n'+tt('Qué esperabas que pasara:')+'\n\n\n')+'—\n'+tt('No hace falta que nos cuentes datos de salud.')+'\n'+`ilargi ${APPV} · ${window.I18N?I18N.lang:'es'} · ${dev}`;
   return 'mailto:ilargiapp@proton.me?subject='+encodeURIComponent(tt(kind==='idea'?'ilargi: una idea':'ilargi: algo no va'))+'&body='+encodeURIComponent(body)}

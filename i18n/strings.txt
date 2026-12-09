@@ -870,3 +870,13 @@ Tu temperatura subió el día {0} y se mantuvo alta: probablemente ovulaste haci
 Aún hay pocos días para ver una subida. | There aren't enough days yet to see a rise. | Oraindik egun gutxi daude igoera bat ikusteko. | Encara hi ha pocs dies per veure una pujada. | Aínda hai poucos días para ver unha subida.
 Todavía no se ve una subida clara de temperatura en este ciclo. | No clear temperature rise in this cycle yet. | Oraindik ez da tenperatura-igoera argirik ikusten ziklo honetan. | Encara no es veu una pujada clara de temperatura en aquest cicle. | Aínda non se ve unha subida clara de temperatura neste ciclo.
 La línea discontinua marca la referencia: tres días seguidos por encima de los seis anteriores confirman la subida. Solo se confirma a posteriori: no sirve para saber qué días evitar. | The dashed line is the reference: three days in a row above the previous six confirm the rise. It's only confirmed afterwards: it can't tell you which days to avoid. | Lerro etenak erreferentzia markatzen du: aurreko seien gainetik jarraian hiru egunek igoera berresten dute. Ondoren bakarrik berresten da: ez du balio zein egun saihestu jakiteko. | La línia discontínua marca la referència: tres dies seguits per sobre dels sis anteriors confirmen la pujada. Només es confirma a posteriori: no serveix per saber quins dies evitar. | A liña descontinua marca a referencia: tres días seguidos por riba dos seis anteriores confirman a subida. Só se confirma despois: non serve para saber que días evitar.
+
+## Historial de ciclos
+Historial de ciclos | Cycle history | Zikloen historia | Historial de cicles | Historial de ciclos
+En curso | In progress | Abian | En curs | En curso
+Como de costumbre | As usual | Ohi bezala | Com de costum | Como de costume
+{0} días más largo que tu media | {0} days longer than your average | Zure batez bestekoa baino {0} egun luzeagoa | {0} dies més llarg que la teva mitjana | {0} días máis longo que a túa media
+{0} días más corto que tu media | {0} days shorter than your average | Zure batez bestekoa baino {0} egun laburragoa | {0} dies més curt que la teva mitjana | {0} días máis curto que a túa media
+Regla: {0} días | Period: {0} days | Hilekoa: {0} egun | Regla: {0} dies | Regra: {0} días
+d | d | e | d | d
+El más corto, {0} días; el más largo, {1}. La rayita marca tu media. | Shortest {0} days; longest {1}. The small line marks your average. | Laburrena, {0} egun; luzeena, {1}. Marra txikiak zure batez bestekoa markatzen du. | El més curt, {0} dies; el més llarg, {1}. La ratlleta marca la teva mitjana. | O máis curto, {0} días; o máis longo, {1}. A raiña marca a túa media.

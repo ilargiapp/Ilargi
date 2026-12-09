@@ -721,3 +721,4 @@ Con 6 cifras es más seguro. | 6 digits are safer. | 6 zifrarekin seguruagoa da.
 Vibración | Vibration | Bibrazioa | Vibració | Vibración
 Vibrar al tocar | Vibrate on touch | Bibratu ukitzean | Vibra en tocar | Vibrar ao tocar
 Un toque suave al pulsar botones y al deslizar por el anillo. | A soft tap when you press buttons and slide around the ring. | Ukitu leun bat botoiak sakatzean eta eraztunean irristatzean. | Un toc suau en prémer botons i en lliscar per l'anell. | Un toque suave ao premer botóns e ao esvarar polo anel.
+Probar vibración | Test vibration | Probatu bibrazioa | Prova la vibració | Probar vibración

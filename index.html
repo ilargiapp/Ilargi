@@ -695,6 +695,58 @@ async function downloadICS(){const P=S.profile;P.cal=P.cal||{};if($('icsT'))P.ca
   try{if(standalone()&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e&&e.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='ilargi.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   $('icsMsg').style.color='var(--ink)';$('icsMsg').textContent=tt('Listo. Ábrelo para añadir los avisos a tu calendario.')}
+
+/* ---------- traer el historial de otra app (Clue, Flo, Salud de Apple, CSV o fechas a mano). Todo se lee en el móvil. ---------- */
+function impPanelHTML(){return `<div class="panel"><h3>Traer tus datos de otra app</h3><p class="note" style="margin:4px 0 12px">Exporta tus datos desde Clue, Flo o la app Salud del iPhone y elige aquí el archivo. Se lee en tu móvil: no se sube a ningún sitio.</p>
+  <label class="btn ghost" style="display:inline-flex;cursor:pointer">${tt('Elegir archivo')}<input type="file" id="impF" accept=".json,.cluedata,.csv,.txt,.xml,.zip,application/json,text/csv,text/xml,application/zip" style="position:absolute;opacity:0;width:1px;height:1px"></label>
+  <div class="fld" style="margin-top:14px"><label for="impT">O escribe los días en que empezó cada regla (uno por línea)</label><textarea id="impT" placeholder="12/10/2026&#10;9/11/2026"></textarea></div>
+  <p style="margin:8px 0 0"><button class="btn ghost" id="impTB">Revisar fechas</button></p>
+  <div id="impR" hidden style="margin-top:12px"><p id="impP" style="font-weight:700"></p><p class="row"><button class="btn" id="impOK">Añadir a ilargi</button><button class="btn ghost" id="impNo">Cancelar</button></p></div><p class="msg" id="impMsg"></p></div>`}
+const FLW=v=>{if(v==null||v===false)return 0;if(v===true)return 3;if(typeof v==='number')return v<=0?0:Math.min(4,Math.round(v));if(typeof v==='object')return FLW(v.option??v.value??v.intensity??v.level??true);
+  const s=String(v).toLowerCase();if(!s||/^(none|no|0|false|ninguno|nada)$/.test(s))return 0;if(/spot|manch|tacha/.test(s))return 1;if(/very|heavy|abund|fuerte|super/.test(s))return 4;if(/light|ligh|leve|ligero|poco|lowfl|low/.test(s))return 2;return 3};
+function impDate(v){if(v==null)return null;if(typeof v==='number'){const d=new Date(v>1e12?v:v*1000);return isNaN(d)?null:ymd(d)}
+  const s=String(v);let m=s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return ymd(new Date(+m[1],m[2]-1,+m[3]));
+  m=s.match(/^\s*(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/);if(m){const y=+m[3]<100?2000+ +m[3]:+m[3];const d=new Date(y,m[2]-1,+m[1]);return d.getMonth()===m[2]-1?ymd(d):null}return null}
+function impJSON(o,out){const walk=(x,ctx)=>{if(Array.isArray(x)){x.forEach(y=>walk(y,ctx));return}if(!x||typeof x!=='object')return;
+    const ks=Object.keys(x),dk=ks.find(k=>/^(day|date|fecha|startdate|start_date|timestamp|time)$/i.test(k)),d=dk?impDate(x[dk]):null;
+    const sk=ks.find(k=>/(period|menstru|bleed).*start|^start/i.test(k)),ek=ks.find(k=>/(period|menstru|bleed).*end|^end/i.test(k));
+    if(sk&&ek&&/(period|menstru|bleed|regla)/i.test(ctx+ks.join(' '))){const a=impDate(x[sk]),b=impDate(x[ek]);if(a&&b){let c=pd(a);const e=pd(b);for(let i=0;c<=e&&i<15;i++,c=add(c,1))out[ymd(c)]=Math.max(out[ymd(c)]||0,3)}}
+    if(d){const fk=ks.find(k=>/^(period|flow|menstruation|bleeding|menstrual_flow|regla|sangrado)$/i.test(k));let f=0;
+      if(fk)f=FLW(x[fk]);else if(/^(period|menstruation|flow|bleeding|menstrual_flow)$/i.test(String(x.type||x.category||x.name||'')))f=FLW(x.value??x.option??x.selected??true);
+      if(f>0)out[d]=Math.max(out[d]||0,f)}
+    ks.forEach(k=>{if(x[k]&&typeof x[k]==='object')walk(x[k],k)})};walk(o,'')}
+function impText(txt,out,starts){txt=txt.replace(/^﻿/,'');const t=txt.trim();if(!t)return;
+  if(t[0]==='{'||t[0]==='['){try{impJSON(JSON.parse(t),out);return}catch(e){}}
+  if(/MenstrualFlow/.test(t)){const re=/<Record\b[^>]*HKCategoryTypeIdentifierMenstrualFlow[^>]*>/g;let m;while((m=re.exec(t))){const r=m[0],sd=(r.match(/startDate="([^"]+)"/)||[])[1],v=(r.match(/value="([^"]+)"/)||[])[1]||'';
+      const d=impDate(sd);if(!d)continue;const f=/None/.test(v)?0:/Light/.test(v)?2:/Heavy/.test(v)?4:3;if(f)out[d]=Math.max(out[d]||0,f)}return}
+  const lines=t.split(/\r?\n/).filter(x=>x.trim());const sep=[';','\t',','].find(s=>lines[0].split(s).length>1)||null;
+  const rows=lines.map(l=>sep?l.split(sep).map(c=>c.trim().replace(/^"|"$/g,'')):[l.trim()]);
+  let di=-1,fi=-1;const head=rows[0].map(c=>c.toLowerCase());if(!impDate(rows[0][0])&&rows[0].some(c=>!impDate(c))){di=head.findIndex(c=>/date|fecha|day|día|dia|data/.test(c));fi=head.findIndex(c=>/flow|period|regla|sangrado|menstru|bleed|flux|fluxo/.test(c));rows.shift()}
+  if(di<0)di=Math.max(0,rows[0]?rows[0].findIndex(c=>impDate(c)):0);
+  const plen=Math.max(1,Math.min(10,(S.profile.periodLen)||5));
+  rows.forEach(r=>{const d=impDate(r[di]);if(!d)return;if(starts){for(let i=0;i<plen;i++){const k=ymd(add(pd(d),i));out[k]=Math.max(out[k]||0,i<2?3:2)}return}
+    const f=fi>=0?FLW(r[fi]):3;if(f>0)out[d]=Math.max(out[d]||0,f)})}
+async function unzip(buf,want){const v=new DataView(buf),u=new Uint8Array(buf),res=[];let e=-1;for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-66000);i--)if(v.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)throw new Error('zip');let n=v.getUint16(e+10,true),o=v.getUint32(e+16,true);const td=new TextDecoder();
+  for(let k=0;k<n;k++){if(v.getUint32(o,true)!==0x02014b50)break;const meth=v.getUint16(o+10,true),cs=v.getUint32(o+20,true),nl=v.getUint16(o+28,true),xl=v.getUint16(o+30,true),cl=v.getUint16(o+32,true),lo=v.getUint32(o+42,true),name=td.decode(u.subarray(o+46,o+46+nl));o+=46+nl+xl+cl;
+    if(!want(name))continue;const ds=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true),data=u.subarray(ds,ds+cs);
+    let out;if(meth===0)out=data;else if(meth===8)out=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());else continue;
+    res.push([name,td.decode(out)])}return res}
+let impData=null;
+function impShow(out){const ks=Object.keys(out).filter(k=>out[k]>0&&pd(k)<=today()).sort();const msg=$('impMsg');msg.style.color='';
+  if(!ks.length){impData=null;$('impR').hidden=true;msg.textContent=tt('No he encontrado días de regla en ese archivo. Si quieres, escríbeme a ilargiapp@proton.me y lo miramos.');return}
+  let n=0,prev=null;ks.forEach(k=>{if(!prev||diff(pd(k),pd(prev))>2)n++;prev=k});
+  const nw=ks.filter(k=>!((S.logs[k]||{}).flow)).length;impData=Object.fromEntries(ks.map(k=>[k,out[k]]));
+  $('impP').textContent=tt('He encontrado {0} reglas ({1} días de sangrado) entre el {2} y el {3}. {4} días son nuevos para ilargi.').replace('{0}',n).replace('{1}',ks.length).replace('{2}',fd(pd(ks[0]),{day:'numeric',month:'short',year:'numeric'})).replace('{3}',fd(pd(ks[ks.length-1]),{day:'numeric',month:'short',year:'numeric'})).replace('{4}',nw);
+  $('impR').hidden=false;msg.textContent=''}
+function bindImport(){
+  $('impF').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const msg=$('impMsg');msg.style.color='var(--ink)';msg.textContent=tt('Leyendo…');const out={};
+    try{if(/\.zip$/i.test(f.name)||f.type==='application/zip'){const files=await unzip(await f.arrayBuffer(),n=>/(^|\/)export\.xml$|\.json$|\.cluedata$|\.csv$/i.test(n)&&!/cda/i.test(n));files.forEach(([,t])=>impText(t,out))}
+      else impText(await f.text(),out)}catch(err){msg.style.color='';msg.textContent=tt('No he podido leer ese archivo.');return}impShow(out)};
+  $('impTB').onclick=()=>{const out={};impText($('impT').value,out,true);impShow(out)};
+  $('impNo').onclick=()=>{impData=null;$('impR').hidden=true};
+  $('impOK').onclick=async()=>{if(!impData)return;let n=0;for(const k in impData){const L=S.logs[k]||(S.logs[k]={});if(!L.flow){L.flow=impData[k];n++}}
+    impData=null;$('impR').hidden=true;$('impT').value='';clearTimeout(saveT);await persist();A=analyse();const msg=$('impMsg');msg.style.color='var(--ink)';msg.textContent=tt('Listo: {0} días añadidos. Tus previsiones ya tienen en cuenta este historial.').replace('{0}',n)}}
 function dayInfoHTML(k,withWhen){const o=dayInfo(k);
   return `<div class="dinfo">${withWhen?`<span class="when">${esc(o.when)}</span>`:''}<p class="dbig">${esc(o.big)}</p>${o.tags.length?`<div class="tags">${o.tags.map(x=>`<span class="${x.c}">${esc(x.t)}</span>`).join('')}</div>`:''}${o.lines.map(x=>`<p>${x}</p>`).join('')}${o.fine.map(x=>`<p class="fine">${esc(x)}</p>`).join('')}</div>`}
 /* ---------- la luna de ilargi: sigue tu ciclo, no la del cielo ---------- */
@@ -1108,7 +1160,7 @@ function modCards(list){return MODS.map(m=>{const on=list.includes(m.id),block=(
 function secCards(list){return SECS.map(m=>{const on=list.includes(m.id);return `<button class="mcard ${on?'on':''}" data-s="${m.id}" role="switch" aria-checked="${on}"><span class="sw"></span><span><b>${m.name}</b><small>${m.desc}</small></span></button>`}).join('')}
 function toggleIn(list,id){const i=list.indexOf(id);i<0?list.push(id):list.splice(i,1)}
 let delArm=0;
-const APPV='15';
+const APPV='16';
 function fbLink(kind){const ua=navigator.userAgent,dev=(standalone()?'app':'web')+' · '+(isIOS()?'iOS':/Android/.test(ua)?'Android':tt('ordenador'));
   const body=(kind==='idea'?tt('Mi idea:')+'\n\n\n':tt('Qué pasó:')+'\n\n\n'+tt('Qué esperabas que pasara:')+'\n\n\n')+'—\n'+tt('No hace falta que nos cuentes datos de salud.')+'\n'+`ilargi ${APPV} · ${window.I18N?I18N.lang:'es'} · ${dev}`;
   return 'mailto:ilargiapp@proton.me?subject='+encodeURIComponent(tt(kind==='idea'?'ilargi: una idea':'ilargi: algo no va'))+'&body='+encodeURIComponent(body)}
@@ -1133,6 +1185,7 @@ function renderSettings(){
   <p class="msg" id="secMsg"></p><p style="margin:10px 0 0"><button class="btn ghost" id="legalBtn">Privacidad y aviso legal</button></p><p class="note" style="margin:12px 0 0">¿Ideas, dudas o algo que no va? Escríbenos a <a href="mailto:ilargiapp@proton.me">ilargiapp@proton.me</a>.</p><p class="fb"><a class="btn ghost" href="${fbLink('idea')}">Enviar una idea</a><a class="btn ghost" href="${fbLink('fallo')}">Avisar de un fallo</a></p><p class="note" style="margin:8px 0 0">Se abre tu correo con un borrador; tú decides si lo envías. No incluye nada de lo que anotas.</p></div>
   <div class="panel"><h3>Ciclo por defecto</h3><div class="row"><div><label class="lab" for="sLen">Ciclo habitual (días)</label><input type="number" id="sLen" min="15" max="60" value="${P.cycleLen}" style="width:7em"></div><div><label class="lab" for="sPer">Días de regla</label><input type="number" id="sPer" min="1" max="12" value="${P.periodLen}" style="width:7em"></div></div>
   <p class="note">Solo se usa hasta que anotes dos reglas; después, la media de tus últimos seis ciclos.</p></div>
+  ${own?impPanelHTML():''}
   <div class="panel"><h3>Copias de seguridad</h3><p class="note" style="margin:4px 0 12px">La copia sale cifrada: sin tu código nadie puede leerla. Aun así, guárdala en un sitio solo tuyo y no la compartas. Si borras los datos del navegador sin copia, se pierden.</p>
   <div class="row"><button class="btn" id="bk" ${own?'':'disabled'}>Copiar copia cifrada</button><button class="btn ghost" id="del">Borrar todos los datos</button></div><p class="msg" id="setMsg"></p>
   <div class="fld"><label for="rest">Restaurar una copia (pega aquí el texto)</label><textarea id="rest" placeholder='{"v":2,"salt":…}'></textarea></div>
@@ -1151,6 +1204,7 @@ function renderSettings(){
     pinSetup(box,async(c,len)=>{$('secMsg').textContent=tt('Cifrando…');await newKey(c,len);await persist();box.innerHTML='';$('chg').textContent=tt('Cambiar código');$('secMsg').textContent=tt('Código cambiado. Tus datos se han vuelto a cifrar.')},PIN||6)};
   $('hapT').onclick=()=>{const on=!hapOn();try{localStorage.setItem(HK,on?'1':'0')}catch(e){}const b=$('hapT');b.classList.toggle('on',on);b.setAttribute('aria-checked',on);if(on)haptic('mark')};
   if($('icsGo'))$('icsGo').onclick=downloadICS;
+  if($('impF'))bindImport();
   $('hapTry').onclick=()=>{let n=0;const go=()=>{haptic(n===2?'mark':'tick');if(++n<3)setTimeout(go,180)};go()};
   $('bk').onclick=async()=>{clearTimeout(saveT);await persist();copy(localStorage.getItem(K2)||'',$('setMsg'))};
   $('del').onclick=()=>{if(Date.now()-delArm<5000){wipe();delArm=0;go('hoy')}else{delArm=Date.now();$('del').textContent='Pulsa otra vez para confirmar'}};

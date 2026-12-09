@@ -880,3 +880,11 @@ Como de costumbre | As usual | Ohi bezala | Com de costum | Como de costume
 Regla: {0} días | Period: {0} days | Hilekoa: {0} egun | Regla: {0} dies | Regra: {0} días
 d | d | e | d | d
 El más corto, {0} días; el más largo, {1}. La rayita marca tu media. | Shortest {0} days; longest {1}. The small line marks your average. | Laburrena, {0} egun; luzeena, {1}. Marra txikiak zure batez bestekoa markatzen du. | El més curt, {0} dies; el més llarg, {1}. La ratlleta marca la teva mitjana. | O máis curto, {0} días; o máis longo, {1}. A raiña marca a túa media.
+
+## Etiquetas propias
+Lo tuyo | Your own | Zureak | El teu | O teu
+Añadir | Add | Gehitu | Afegeix | Engadir
+Por ejemplo: migraña | For example: migraine | Adibidez: migraina | Per exemple: migranya | Por exemplo: enxaqueca
+Nueva etiqueta | New tag | Etiketa berria | Etiqueta nova | Nova etiqueta
+Tus etiquetas | Your tags | Zure etiketak | Les teves etiquetes | As túas etiquetas
+Toca una para quitarla de la lista. Lo que ya anotaste se queda. | Tap one to remove it from the list. What you already logged stays. | Ukitu bat zerrendatik kentzeko. Lehendik idatzitakoa geratu egiten da. | Toca'n una per treure-la de la llista. El que ja vas anotar es queda. | Toca unha para quitala da lista. O que xa anotaches queda.

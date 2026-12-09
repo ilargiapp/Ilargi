@@ -309,6 +309,7 @@ pre{white-space:pre-wrap;background:var(--lav2);border-radius:20px;padding:16px;
 .hist .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--past)}
 .hist .tr i.p{background:var(--peach)}
 .hist .tr u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.5}
+.chips .addtag{border-style:dashed;background:transparent}.chips .taginp{width:12em;min-height:44px;border-radius:999px;padding:8px 14px}
 </style>
 </head>
 <body>
@@ -1052,6 +1053,7 @@ function formHTML(L){
   ${fld('Sangrado',segP('flow',FLOW.map((f,i)=>[f,i]),L,'flow'))}
   ${fld('Síntomas',chips('sint',SINT,L))}
   ${fld('Ánimo',chips('animo',ANIMO,L))}
+  ${fld(tt('Lo tuyo'),`<div class="chips">${(S.profile.tags||[]).map(o=>`<button data-many="mis" data-v="${esc(o)}" class="${(L.mis||[]).includes(o)?'on':''}" translate="no">${esc(o)}</button>`).join('')}<button class="addtag" data-addtag="1" type="button">+ ${tt('Añadir')}</button></div>`)}
   <div class="fld"><label for="f-notas">Notas</label><textarea id="f-notas" data-txt="notas">${esc(L.notas||'')}</textarea></div></div>`;
   if(secOn('regla')&&(L.flow||0)>=1)h+=sec('regla','Detalles de la regla',`${fld('Producto',chips('prod',['Compresa','Tampón','Copa','Braga menstrual','Disco','Salvaslip'],L))}${num('cambios','Cambios en el día',L,{min:0,max:30})}${fld('Color',segA('color',COLOR,L))}${fld('Además',tog('coag','Coágulos',L)+' '+tog('mancha','Manché la ropa o la cama',L))}`,L);
   if(secOn('flujo')&&!has('emb'))h+=sec('flujo','Flujo vaginal',fld('Cómo es hoy',segP('moco',MOCO,L))+'<p class="note">Un flujo con olor fuerte, picor o color verdoso merece consulta.</p>',L);
@@ -1067,6 +1069,10 @@ form.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
   if(b.dataset.one){const k=b.dataset.one,v=+b.dataset.v;setv(k,L[k]===v&&k!=='flow'?null:v)}
   else if(b.dataset.many){const k=b.dataset.many,v=b.dataset.v,a=(L[k]||[]).slice(),i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);setv(k,a)}
   else if(b.dataset.bool)setv(b.dataset.bool,!L[b.dataset.bool]);
+  else if(b.dataset.addtag){const inp=document.createElement('input');inp.type='text';inp.maxLength=30;inp.className='taginp';inp.placeholder=tt('Por ejemplo: migraña');inp.setAttribute('aria-label',tt('Nueva etiqueta'));b.replaceWith(inp);inp.focus();
+    let done=false;const fin=ok=>{if(done)return;done=true;const v=inp.value.trim().replace(/\s+/g,' ');if(ok&&v){const P=S.profile;P.tags=P.tags||[];if(!P.tags.some(x=>x.toLowerCase()===v.toLowerCase())&&P.tags.length<40)P.tags.push(v);
+        const tg=P.tags.find(x=>x.toLowerCase()===v.toLowerCase()),a=((S.logs[sel]||{}).mis||[]).slice();if(!a.includes(tg))a.push(tg);setv('mis',a)}const y=SC.scrollTop;renderSheet(0);SC.scrollTop=y};
+    inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();fin(true)}else if(ev.key==='Escape')fin(false)});inp.addEventListener('blur',()=>fin(true));return}
   else return;
   const y=SC.scrollTop;renderSheet(0);SC.scrollTop=y});
 form.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.sec){const id=d.dataset.sec;if(d.open){openSec.add(id);closedSec.delete(id)}else{openSec.delete(id);closedSec.add(id)}}},true);
@@ -1123,7 +1129,7 @@ $('checkBtn').onclick=openCheck;
 
 /* ---------- calendario ---------- */
 const j=v=>v.join(', '),yes=()=>'Sí';
-const DESC={flow:['Sangrado',v=>FLOW[v]],toma:['Toma del método',yes],dolor:['Dolor',v=>v+' / 10'],animo:['Ánimo',j],sint:['Síntomas',j],antiEv:['Incidencias',j],temp:['Temperatura',v=>v+' °C'],lh:['Test LH',v=>v===2?'Positivo':'Negativo'],moco:['Flujo',v=>(MOCO.find(m=>m[1]===v)||[''])[0]],rel:['Relaciones',yes],testE:['Test de embarazo',()=>'Positivo'],sopS:['SOP',j],peso:['Peso',v=>v+' kg'],medic:['Medicación SOP'],zonas:['Zonas de dolor',j],impacto:['Impacto',j],analg:['Analgésico'],sofocos:['Sofocos'],sudores:['Sudores nocturnos',yes],sueno:['Calidad del sueño',v=>SUE[v]],periS:['Otros',j],thr:['Terapia hormonal'],prod:['Producto',j],cambios:['Cambios'],coag:['Coágulos',yes],mancha:['Manchó la ropa',yes],color:['Color',v=>COLOR[v]],energia:['Energía',v=>L5[v]],estres:['Estrés',v=>EST[v]],suenoH:['Horas de sueño',v=>v+' h'],dig:['Digestión',j],piel:['Piel',j],antojo:['Antojos',j],ejer:['Ejercicio',j],ejerMin:['Minutos de ejercicio'],agua:['Agua',v=>v+' vasos'],cafe:['Cafeína',v=>CAFE[v]],alcohol:['Alcohol',v=>ALC[v]],deseo:['Deseo',v=>DES[v]],sexo:['Relaciones',v=>v===1?'Con protección':'Sin protección'],dolorRel:['Dolor en relaciones',yes],meds:['Medicación'],notas:['Notas']};
+const DESC={flow:['Sangrado',v=>FLOW[v]],mis:['Lo tuyo',j],toma:['Toma del método',yes],dolor:['Dolor',v=>v+' / 10'],animo:['Ánimo',j],sint:['Síntomas',j],antiEv:['Incidencias',j],temp:['Temperatura',v=>v+' °C'],lh:['Test LH',v=>v===2?'Positivo':'Negativo'],moco:['Flujo',v=>(MOCO.find(m=>m[1]===v)||[''])[0]],rel:['Relaciones',yes],testE:['Test de embarazo',()=>'Positivo'],sopS:['SOP',j],peso:['Peso',v=>v+' kg'],medic:['Medicación SOP'],zonas:['Zonas de dolor',j],impacto:['Impacto',j],analg:['Analgésico'],sofocos:['Sofocos'],sudores:['Sudores nocturnos',yes],sueno:['Calidad del sueño',v=>SUE[v]],periS:['Otros',j],thr:['Terapia hormonal'],prod:['Producto',j],cambios:['Cambios'],coag:['Coágulos',yes],mancha:['Manchó la ropa',yes],color:['Color',v=>COLOR[v]],energia:['Energía',v=>L5[v]],estres:['Estrés',v=>EST[v]],suenoH:['Horas de sueño',v=>v+' h'],dig:['Digestión',j],piel:['Piel',j],antojo:['Antojos',j],ejer:['Ejercicio',j],ejerMin:['Minutos de ejercicio'],agua:['Agua',v=>v+' vasos'],cafe:['Cafeína',v=>CAFE[v]],alcohol:['Alcohol',v=>ALC[v]],deseo:['Deseo',v=>DES[v]],sexo:['Relaciones',v=>v===1?'Con protección':'Sin protección'],dolorRel:['Dolor en relaciones',yes],meds:['Medicación'],notas:['Notas']};
 function renderCal(){
   A=analyse();const t=today(),y=month.getFullYear(),m=month.getMonth();
   {const mt=fd(month,{month:'long',year:'numeric'});$('mTitle').textContent=mt.charAt(0).toUpperCase()+mt.slice(1)}
@@ -1162,7 +1168,7 @@ function summary(){
   const lastN=n=>keys.filter(k=>diff(t,pd(k))<n),avgOf=(ks,f)=>{const v=ks.map(k=>logs[k][f]).filter(x=>x!=null);return v.length?mean(v):null};
   const cyc=A.cycles.slice(-8),fx=(v,d,u)=>v==null?'—':nf(v,d)+(u||'');
   secs.push({t:'Ciclo',rows:[['Ciclos completos registrados',A.cycles.length],['Duración media del ciclo',A.cycles.length?Math.round(A.avg)+' días':'—'],['Variación',A.cycles.length>1?'± '+nf(A.sd,1)+' días':'—'],['Días de regla (media)',A.plen],['Última regla',A.last?fd(A.last,{day:'numeric',month:'long'}):'—']]});
-  const cnt={};keys.forEach(k=>['sint','dig'].forEach(f=>(logs[k][f]||[]).forEach(s=>cnt[s]=(cnt[s]||0)+1)));
+  const cnt={};keys.forEach(k=>['sint','dig','mis'].forEach(f=>(logs[k][f]||[]).forEach(s=>cnt[s]=(cnt[s]||0)+1)));
   const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,6);
   if(has('anti')){const l=lastN(28);secs.push({t:'Anticoncepción · '+S.profile.method,rows:[['Tomas registradas (28 días)',l.filter(k=>logs[k].toma).length],['Días con incidencias (28 días)',l.filter(k=>(logs[k].antiEv||[]).length).length]]})}
   if(has('emb')){const pos=keys.filter(k=>logs[k].lh===2).map(k=>fd(pd(k)));secs.push({t:'Búsqueda de embarazo',rows:[['Días con LH positivo',pos.slice(-4).join(', ')||'—'],['Días con temperatura anotada',keys.filter(k=>logs[k].temp).length],['Relaciones en la ventana fértil actual',keys.filter(k=>logs[k].rel&&A.fert.has(k)).length]]})}
@@ -1295,7 +1301,7 @@ function modCards(list){return MODS.map(m=>{const on=list.includes(m.id),block=(
 function secCards(list){return SECS.map(m=>{const on=list.includes(m.id);return `<button class="mcard ${on?'on':''}" data-s="${m.id}" role="switch" aria-checked="${on}"><span class="sw"></span><span><b>${m.name}</b><small>${m.desc}</small></span></button>`}).join('')}
 function toggleIn(list,id){const i=list.indexOf(id);i<0?list.push(id):list.splice(i,1)}
 let delArm=0;
-const APPV='20';
+const APPV='21';
 function fbLink(kind){const ua=navigator.userAgent,dev=(standalone()?'app':'web')+' · '+(isIOS()?'iOS':/Android/.test(ua)?'Android':tt('ordenador'));
   const body=(kind==='idea'?tt('Mi idea:')+'\n\n\n':tt('Qué pasó:')+'\n\n\n'+tt('Qué esperabas que pasara:')+'\n\n\n')+'—\n'+tt('No hace falta que nos cuentes datos de salud.')+'\n'+`ilargi ${APPV} · ${window.I18N?I18N.lang:'es'} · ${dev}`;
   return 'mailto:ilargiapp@proton.me?subject='+encodeURIComponent(tt(kind==='idea'?'ilargi: una idea':'ilargi: algo no va'))+'&body='+encodeURIComponent(body)}
@@ -1313,7 +1319,8 @@ function renderSettings(){
   <div class="row"><div><label class="lab" for="sName">Cómo te llamo</label><input type="text" id="sName" maxlength="30" value="${esc(P.name||'')}"></div><button class="btn" id="redo">${own?'Repetir el test':'Hacer el test'}</button></div>${own?'<div id="pregBox" style="margin-top:16px"></div>':''}</div>
   <div class="panel"><h3>Módulos</h3><p class="note" style="margin:4px 0 12px">“Evitar embarazo” y “Buscar embarazo” no se combinan.</p><div class="mods" id="setMods">${modCards(P.modules)}</div>
   ${has('anti')?`<div class="fld"><label for="sMeth">Método anticonceptivo</label><select id="sMeth">${METHODS.map(m=>`<option value="${m}" ${m===P.method?'selected':''}>${m}</option>`).join('')}</select></div>`:''}</div>
-  <div class="panel"><h3>Qué anotas en el registro completo</h3><div class="mods" id="setSecs" style="margin-top:12px">${secCards(P.sections)}</div></div>
+  <div class="panel"><h3>Qué anotas en el registro completo</h3><div class="mods" id="setSecs" style="margin-top:12px">${secCards(P.sections)}</div>
+  ${(P.tags||[]).length?`<h3 style="margin-top:18px">${tt('Tus etiquetas')}</h3><p class="note" style="margin:4px 0 8px">${tt('Toca una para quitarla de la lista. Lo que ya anotaste se queda.')}</p><div class="chips" id="tagList">${P.tags.map(t=>`<button data-tagdel="${esc(t)}" translate="no">${esc(t)} ✕</button>`).join('')}</div>`:''}</div>
   <div class="panel"><h3>Privacidad y seguridad</h3>
   <p class="note" style="margin:4px 0 12px">${own?'Tus datos están cifrados con AES-256 y guardados solo en este dispositivo. Nunca se venden ni se comparten con ninguna empresa.':'Los datos de ejemplo no se guardan. Cuando hagas el test, lo tuyo se cifrará con tu código.'}</p>
   ${own?`<p style="margin:0"><button class="btn ghost" id="chg">Cambiar código</button></p><div id="chgPad"></div><div id="bioRow"></div>`:''}
@@ -1338,6 +1345,7 @@ function renderSettings(){
   if(own)$('chg').onclick=()=>{const box=$('chgPad');if(box.innerHTML){box.innerHTML='';$('chg').textContent=tt('Cambiar código');return}$('chg').textContent=tt('Cancelar');$('secMsg').textContent='';
     pinSetup(box,async(c,len)=>{$('secMsg').textContent=tt('Cifrando…');await newKey(c,len);await persist();box.innerHTML='';$('chg').textContent=tt('Cambiar código');$('secMsg').textContent=tt('Código cambiado. Tus datos se han vuelto a cifrar.')+(bioOn()?' '+tt('Vuelve a activar Face ID o la huella con el código nuevo.'):'');bioOff();renderBioRow()},PIN||6)};
   if(own){renderBioRow();renderPregBox()}
+  if($('tagList'))$('tagList').onclick=e=>{const b=e.target.closest('[data-tagdel]');if(!b)return;P.tags=(P.tags||[]).filter(x=>x!==b.dataset.tagdel);save();b.remove()};
   $('hapT').onclick=()=>{const on=!hapOn();try{localStorage.setItem(HK,on?'1':'0')}catch(e){}const b=$('hapT');b.classList.toggle('on',on);b.setAttribute('aria-checked',on);if(on)haptic('mark')};
   if($('icsGo'))$('icsGo').onclick=downloadICS;
   if($('impF'))bindImport();

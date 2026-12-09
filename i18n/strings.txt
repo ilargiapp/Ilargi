@@ -31,6 +31,7 @@ Año | Year | Urtea | Any | Ano
 Mes | Month | Hilabetea | Mes | Mes
 Año anterior | Previous year | Aurreko urtea | Any anterior | Ano anterior
 Año siguiente | Next year | Hurrengo urtea | Any següent | Ano seguinte
+Ver más meses | Show more months | Hilabete gehiago ikusi | Mostra més mesos | Ver máis meses
 Junta dos dedos sobre el calendario para ver el año entero; sepáralos para volver al mes. | Pinch the calendar to see the whole year; spread your fingers to go back to the month. | Elkartu bi hatz egutegiaren gainean urte osoa ikusteko; bereizi hilabetera itzultzeko. | Ajunta dos dits sobre el calendari per veure l'any sencer; separa'ls per tornar al mes. | Xunta dous dedos sobre o calendario para ver o ano enteiro; sepáraos para volver ao mes.
 Mes siguiente | Next month | Hurrengo hilabetea | Mes següent | Mes seguinte
 Día anterior | Previous day | Aurreko eguna | Dia anterior | Día anterior

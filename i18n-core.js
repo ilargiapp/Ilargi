@@ -89,8 +89,8 @@ var CAL={
       w:'igandea astelehena asteartea asteazkena osteguna ostirala larunbata'.split(' '),ws:'ig. al. ar. az. og. or. lr.'.split(' '),wn:'IAAAOOL'.split(''),
       f:function(o,d,mo,wd,y){var s=o.day?(o.month==='long'?mo+'ren '+d+'a':(mo?mo+' ':'')+d):(mo||'');if(y)s=y+'(e)ko '+s;return wd?(s?s+', ':'')+wd:s}}
 };
-function fd(d,o){o=o||{day:'numeric',month:'short'};
-  if(NAT||!CAL[lang])return d.toLocaleDateString(NAT?LOCS[lang]:'es-ES',o);
+var FDC={};function fd(d,o){o=o||{day:'numeric',month:'short'};
+  if(NAT||!CAL[lang]){var l=NAT?LOCS[lang]:'es-ES',k=l+JSON.stringify(o),F=FDC[k]||(FDC[k]=new Intl.DateTimeFormat(l,o));return F.format(d)}
   var c=CAL[lang],mo=o.month==='long'?c.m[d.getMonth()]:o.month?c.ms[d.getMonth()]:'',
       wd=o.weekday==='long'?c.w[d.getDay()]:o.weekday==='short'?c.ws[d.getDay()]:o.weekday==='narrow'?c.wn[d.getDay()]:'';
   return c.f(o,o.day?d.getDate():'',mo,wd,o.year?d.getFullYear():'');

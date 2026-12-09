@@ -170,14 +170,14 @@ main{padding-bottom:48px}
 .cbtn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;min-height:44px;padding:0 14px;font-weight:800;cursor:pointer;flex:none}
 .cbtn[aria-pressed=true]{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
 .cal.wdrow{padding-bottom:6px}.yrmode .wdrow{display:none}
-.mon{scroll-margin-top:var(--cbh,120px);padding:6px 0 18px}
+.mon{scroll-margin-top:var(--cbh,120px);content-visibility:auto;contain-intrinsic-size:calc(var(--b,74px) + var(--r,5) * var(--rh,62px));padding:6px 0 18px}
 .mh{margin:8px 0 10px;font-size:18px;color:var(--mut);font-weight:800}.mh.cur{color:var(--ink)}
 .yr{scroll-margin-top:var(--cbh,120px);padding:10px 0 22px}.yr h3{margin:6px 0 12px;font-size:26px}
 .yrg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px}
 .mini{border:0;background:none;padding:4px;border-radius:14px;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
 .mini:hover,.mini:focus-visible{background:var(--lav2)}
 .mini b{display:block;font-size:14px;margin:0 0 4px 2px;text-transform:capitalize}.mini.cur b{color:var(--peach)}
-.mini span{display:grid;grid-template-columns:repeat(7,1fr);gap:1px}
+.mini canvas{display:block;width:100%;aspect-ratio:7/6}
 .mini i{font-style:normal;font-size:9px;line-height:1;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;color:var(--mut);font-weight:700}
 .mini i.p{background:var(--peach);color:#2b1d5c}.mini i.pp{background:var(--peach2);color:var(--ink)}.mini i.f{background:var(--mint2);color:var(--ink)}.mini i.o{background:var(--mint);color:#11302a}.mini i.t{outline:1.5px solid var(--btn);outline-offset:-1px;color:var(--ink)}
 @media(min-width:700px){.yrg{grid-template-columns:repeat(4,minmax(0,1fr))}.mini i{font-size:10px}}
@@ -328,13 +328,13 @@ pre{white-space:pre-wrap;background:var(--lav2);border-radius:20px;padding:16px;
 .chips .addtag{border-style:dashed;background:transparent}.chips .taginp{width:12em;min-height:44px;border-radius:999px;padding:8px 14px}
 
 .view.sl{animation:vsl .28s cubic-bezier(.2,.8,.2,1)}.view.sr{animation:vsr .28s cubic-bezier(.2,.8,.2,1)}
-#cal{touch-action:pan-y}#cal.fade{animation:cfade .22s ease-out}@keyframes cfade{from{opacity:0;transform:scale(.98)}}
+#cal{touch-action:pan-y}#calM.zin{animation:zin .26s cubic-bezier(.2,.8,.2,1)}#calY.zout{animation:zout .26s cubic-bezier(.2,.8,.2,1)}@keyframes zin{from{opacity:.2;transform:scale(.88)}}@keyframes zout{from{opacity:.2;transform:scale(1.12)}}.mon.probe{content-visibility:visible;position:absolute;visibility:hidden;left:0;right:0}#calM{position:relative}.more{text-align:center;padding:4px 0 18px}
 @keyframes vsl{from{transform:translateX(28px);opacity:.3}to{transform:none;opacity:1}}
 @keyframes vsr{from{transform:translateX(-28px);opacity:.3}to{transform:none;opacity:1}}
 .burst{position:fixed;left:50%;top:42%;width:0;height:0;pointer-events:none;z-index:99}
 .burst i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50% 50% 50% 0;background:var(--peach);transform:rotate(-45deg);animation:bpop .9s cubic-bezier(.2,.7,.3,1) forwards;animation-delay:var(--dl)}
 @keyframes bpop{0%{transform:translate(0,0) rotate(-45deg) scale(.2);opacity:0}25%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(-45deg) scale(1);opacity:0}}
-@media (prefers-reduced-motion:reduce){.view.sl,.view.sr,#cal.fade{animation:none}}
+@media (prefers-reduced-motion:reduce){.view.sl,.view.sr,#calM.zin,#calY.zout{animation:none}}
 </style>
 </head>
 <body>
@@ -361,7 +361,7 @@ pre{white-space:pre-wrap;background:var(--lav2);border-radius:20px;padding:16px;
     </div>
   </section>
   <section class="view" id="v-calendario" hidden><div class="wrap calwrap">
-    <div><div class="calhead" id="calHead"><div class="calbar"><button class="ic" id="prevM" aria-label="Mes anterior">‹</button><h2 id="mTitle"></h2><button class="cbtn" id="toToday" hidden>Hoy</button><button class="cbtn" id="yrT" aria-pressed="false">Año</button><button class="ic" id="nextM" aria-label="Mes siguiente">›</button></div><div class="cal wdrow" id="wdrow" aria-hidden="true"></div></div><div id="cal"></div><div class="legend" id="legend2"></div></div>
+    <div><div class="calhead" id="calHead"><div class="calbar"><button class="ic" id="prevM" aria-label="Mes anterior">‹</button><h2 id="mTitle"></h2><button class="cbtn" id="toToday" hidden>Hoy</button><button class="cbtn" id="yrT" aria-pressed="false">Año</button><button class="ic" id="nextM" aria-label="Mes siguiente">›</button></div><div class="cal wdrow" id="wdrow" aria-hidden="true"></div></div><div id="cal"><div id="calM"></div><div id="calY" hidden></div></div><div class="legend" id="legend2"></div></div>
     <div class="panel" id="calSide"></div>
   </div></section>
   <section class="view" id="v-informe" hidden><div class="wrap" id="report" style="padding-top:28px"></div></section>
@@ -459,7 +459,7 @@ const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const diff=(a,b)=>Math.round((a-b)/864e5);
 const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
 const tt=x=>window.I18N?I18N.tr(x):x;
-const fd=(d,o)=>window.I18N?I18N.fd(d,o):d.toLocaleDateString('es-ES',o||{day:'numeric',month:'short'});
+const FDC={},fd=(d,o)=>{if(window.I18N)return I18N.fd(d,o);o=o||{day:'numeric',month:'short'};const k=JSON.stringify(o);return(FDC[k]||(FDC[k]=new Intl.DateTimeFormat('es-ES',o))).format(d)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
 const $=id=>document.getElementById(id);
@@ -1196,36 +1196,64 @@ $('checkBtn').onclick=openCheck;
 /* ---------- calendario ---------- */
 const j=v=>v.join(', '),yes=()=>'Sí';
 const DESC={flow:['Sangrado',v=>FLOW[v]],mis:['Lo tuyo',j],toma:['Toma del método',yes],dolor:['Dolor',v=>v+' / 10'],animo:['Ánimo',j],sint:['Síntomas',j],antiEv:['Incidencias',j],temp:['Temperatura',v=>v+' °C'],lh:['Test LH',v=>v===2?'Positivo':'Negativo'],moco:['Flujo',v=>(MOCO.find(m=>m[1]===v)||[''])[0]],rel:['Relaciones',yes],testE:['Test de embarazo',()=>'Positivo'],sopS:['SOP',j],peso:['Peso',v=>v+' kg'],medic:['Medicación SOP'],zonas:['Zonas de dolor',j],impacto:['Impacto',j],analg:['Analgésico'],sofocos:['Sofocos'],sudores:['Sudores nocturnos',yes],sueno:['Calidad del sueño',v=>SUE[v]],periS:['Otros',j],thr:['Terapia hormonal'],prod:['Producto',j],cambios:['Cambios'],coag:['Coágulos',yes],mancha:['Manchó la ropa',yes],color:['Color',v=>COLOR[v]],energia:['Energía',v=>L5[v]],estres:['Estrés',v=>EST[v]],suenoH:['Horas de sueño',v=>v+' h'],dig:['Digestión',j],piel:['Piel',j],antojo:['Antojos',j],ejer:['Ejercicio',j],ejerMin:['Minutos de ejercicio'],agua:['Agua',v=>v+' vasos'],cafe:['Cafeína',v=>CAFE[v]],alcohol:['Alcohol',v=>ALC[v]],deseo:['Deseo',v=>DES[v]],sexo:['Relaciones',v=>v===1?'Con protección':'Sin protección'],dolorRel:['Dolor en relaciones',yes],meds:['Medicación'],notas:['Notas']};
-let calYr=false,calCur='';
+let calYr=false,calCur='',calFut=3,calSig={m:'',y:''},calIdle=0;
 function dayCls(d,k,t){const L=S.logs[k]||{},c=[];if(d>t)c.push('fu');if(A.fert.has(k))c.push('f');if(A.ovs.has(k))c.push('o');if(A.predP.has(k))c.push('pp');if((L.flow||0)>=1)c.push('p');if(k===ymd(t))c.push('t');return[c,L]}
 function calRange(){const t=today();let a=new Date(t.getFullYear(),t.getMonth()-12,1);
   for(const k in S.logs){if(S.logs[k]&&S.logs[k].flow){const d=pd(k);if(d<a)a=new Date(d.getFullYear(),d.getMonth(),1)}}
-  if(month<a)a=new Date(month.getFullYear(),month.getMonth(),1);let b=new Date(t.getFullYear(),t.getMonth()+12,1);if(month>b)b=new Date(month);return[a,b]}
+  if(month<a)a=new Date(month.getFullYear(),month.getMonth(),1);let b=new Date(t.getFullYear(),t.getMonth()+calFut,1);if(month>b)b=new Date(month);return[a,b]}
 const mKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
 function calTitle(d){const mt=fd(d,calYr?{year:'numeric'}:{month:'long',year:'numeric'});$('mTitle').textContent=mt.charAt(0).toUpperCase()+mt.slice(1)}
+function calBuild(yr){const t=today(),[a,b]=calRange(),tk=mKey(t);let h='';
+  if(yr){const mo={month:'short'};for(let y=a.getFullYear();y<=b.getFullYear();y++){h+=`<section class="yr" data-y="${y}"><h3>${y}</h3><div class="yrg">`;
+      for(let m=0;m<12;m++){const f=new Date(y,m,1),mk=mKey(f);
+        h+=`<button class="mini${mk===tk?' cur':''}" data-mm="${mk}" aria-label="${fd(f,{month:'long',year:'numeric'})}"><b>${fd(f,mo).replace('.','')}</b><canvas aria-hidden="true"></canvas></button>`}
+      h+='</div></section>'}
+    $('calY').innerHTML=h;miniDraw(t);return}
+  const lo={day:'numeric',month:'long',year:'numeric'};
+  for(let f=new Date(a);f<=b;f=new Date(f.getFullYear(),f.getMonth()+1,1)){const y=f.getFullYear(),m=f.getMonth(),mk=mKey(f),off=(f.getDay()+6)%7,n=new Date(y,m+1,0).getDate();
+    h+=`<section class="mon" data-m="${mk}" style="--r:${Math.ceil((off+n)/7)}"><h3 class="mh${mk===tk?' cur':''}">${fd(f,{month:'long',year:'numeric'})}</h3><div class="cal">`+'<button class="out" tabindex="-1" aria-hidden="true"></button>'.repeat(off);
+    for(let i=1;i<=n;i++){const d=new Date(y,m,i),k=ymd(d),[c,L]=dayCls(d,k,t);
+      for(const x in L)if(x!=='flow'){c.push('dot');break}
+      h+=`<button class="${c.join(' ')}" data-d="${k}" aria-label="${fd(d,lo)}">${i}</button>`}
+    h+='</div></section>'}
+  if(calFut<24)h+='<div class="more"><button class="cbtn" id="calMore">Ver más meses</button></div>';
+  $('calM').innerHTML=h}
+/* el móvil solo dibuja los meses que se ven; para que los saltos caigan justos, cada mes sabe cuánto mide */
+let calMW=0;function calMeasure(){const M=$('calM'),W=M.clientWidth;if(!W||W===calMW)return;calMW=W;
+  const pr=document.createElement('section');pr.className='mon probe';pr.innerHTML='<h3 class="mh">x</h3><div class="cal">'+'<button></button>'.repeat(35)+'</div>';M.appendChild(pr);
+  const H=pr.getBoundingClientRect().height,c=pr.querySelector('button').getBoundingClientRect().height,pcs=getComputedStyle(pr),pad=parseFloat(pcs.paddingTop)+parseFloat(pcs.paddingBottom);pr.remove();M.style.setProperty('--rh',(c+6)+'px');M.style.setProperty('--b',(H-5*(c+6)-pad)+'px')}
+function calSigNow(){return JSON.stringify([ymd(today()),calFut,S.logs,S.profile,window.I18N?I18N.lang:'es',document.documentElement.dataset.theme||'',matchMedia('(prefers-color-scheme: dark)').matches,innerWidth])}
+/* los meses pequeños del año se dibujan de una vez: mucho más ligero que 2.000 casillas sueltas */
+function miniDraw(t){const cvs=$('calY').querySelectorAll('canvas');if(!cvs.length)return;
+  const pr=document.createElement('i');document.body.appendChild(pr);const col=v=>{pr.style.color=`var(${v})`;return getComputedStyle(pr).color};
+  const K={p:col('--peach'),pp:col('--peach2'),f:col('--mint2'),o:col('--mint'),t:col('--btn'),mut:col('--mut'),ink:col('--ink')};pr.remove();
+  const W=$('cal').clientWidth,cols=innerWidth>=700?4:3,w=cvs[0].clientWidth||Math.floor((W-(cols-1)*12)/cols-8);if(w<=0)return;const h=Math.round(w*6/7),dpr=Math.min(3,devicePixelRatio||1),cw=w/7,ch=h/6,rad=Math.min(cw,ch)/2-.5,fs=Math.max(7,Math.min(11,cw*.52));
+  cvs.forEach(cv=>{const mk=cv.parentNode.dataset.mm,y=+mk.slice(0,4),m=+mk.slice(5)-1,off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
+    cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cv.style.height=h+'px';const g=cv.getContext('2d');g.scale(dpr,dpr);g.textAlign='center';g.textBaseline='middle';g.font=`700 ${fs}px Nunito, system-ui, sans-serif`;
+    for(let i=1;i<=n;i++){const p=off+i-1,cx=(p%7+.5)*cw,cy=(Math.floor(p/7)+.5)*ch,d=new Date(y,m,i),[c]=dayCls(d,ymd(d),t);
+      const fill=c.includes('p')?'p':c.includes('o')?'o':c.includes('pp')?'pp':c.includes('f')?'f':null;
+      if(fill){g.fillStyle=K[fill];g.beginPath();g.arc(cx,cy,rad,0,7);g.fill()}
+      if(c.includes('t')){g.strokeStyle=K.t;g.lineWidth=1.5;g.beginPath();g.arc(cx,cy,rad-.75,0,7);g.stroke()}
+      g.fillStyle=fill==='p'||fill==='o'?'#2b1d5c':fill||c.includes('t')?K.ink:K.mut;g.fillText(String(i),cx,cy+.5)}})}
 function renderCal(){
-  A=analyse();const t=today(),[a,b]=calRange(),tk=mKey(t);let h='';
+  A=analyse();const sig=calSigNow(),me=calYr?'y':'m',ot=calYr?'m':'y';
   $('wdrow').innerHTML=[0,1,2,3,4,5,6].map(i=>fd(new Date(2024,0,1+i),{weekday:'narrow'})).map(w=>`<div class="wd">${w}</div>`).join('');
   $('calHead').parentNode.classList.toggle('yrmode',calYr);$('yrT').setAttribute('aria-pressed',calYr);$('yrT').textContent=tt(calYr?'Mes':'Año');
   $('prevM').setAttribute('aria-label',tt(calYr?'Año anterior':'Mes anterior'));$('nextM').setAttribute('aria-label',tt(calYr?'Año siguiente':'Mes siguiente'));
-  if(calYr){for(let y=a.getFullYear();y<=b.getFullYear();y++){h+=`<section class="yr" data-y="${y}"><h3>${y}</h3><div class="yrg">`;
-      for(let m=0;m<12;m++){const f=new Date(y,m,1),n=new Date(y,m+1,0).getDate(),off=(f.getDay()+6)%7,mk=mKey(f);let g='<i></i>'.repeat(off);
-        for(let i=1;i<=n;i++){const d=new Date(y,m,i),[c]=dayCls(d,ymd(d),t);g+=`<i class="${c.filter(x=>x!=='fu').join(' ')}">${i}</i>`}
-        h+=`<button class="mini${mk===tk?' cur':''}" data-mm="${mk}" aria-label="${fd(f,{month:'long',year:'numeric'})}"><b>${fd(f,{month:'short'}).replace('.','')}</b><span aria-hidden="true">${g}</span></button>`}
-      h+='</div></section>'}}
-  else for(let f=new Date(a);f<=b;f=new Date(f.getFullYear(),f.getMonth()+1,1)){const y=f.getFullYear(),m=f.getMonth(),mk=mKey(f),off=(f.getDay()+6)%7,n=new Date(y,m+1,0).getDate();
-    h+=`<section class="mon" data-m="${mk}"><h3 class="mh${mk===tk?' cur':''}">${fd(f,{month:'long',year:'numeric'})}</h3><div class="cal">`+'<button class="out" tabindex="-1" aria-hidden="true"></button>'.repeat(off);
-    for(let i=1;i<=n;i++){const d=new Date(y,m,i),k=ymd(d),[c,L]=dayCls(d,k,t);
-      if(!SH.hidden&&k===sheetDay)c.push('s');if(Object.keys(L).some(x=>x!=='flow'))c.push('dot');
-      h+=`<button class="${c.join(' ')}" data-d="${k}" aria-label="${fd(d,{day:'numeric',month:'long',year:'numeric'})}">${i}</button>`}
-    h+='</div></section>'}
-  $('cal').innerHTML=h;$('legend2').innerHTML=legendHTML().replace('#a9e9cf','var(--mint2)')+(calYr?'':'<span>• Día con anotaciones</span>');
+  const [,b]=calRange(),need=mKey(b);
+  if(calSig[me]!==sig||(!calYr&&!$('calM').querySelector(`[data-m="${need}"]`))){calBuild(calYr);calSig[me]=sig}
+  $('calM').hidden=calYr;$('calY').hidden=!calYr;if(!calYr)calMeasure();
+  $('calM').querySelectorAll('button.s').forEach(x=>x.classList.remove('s'));
+  if(!SH.hidden&&sheetDay){const x=$('calM').querySelector(`[data-d="${sheetDay}"]`);if(x)x.classList.add('s')}
+  $('legend2').innerHTML=legendHTML().replace('#a9e9cf','var(--mint2)')+(calYr?'':'<span>• Día con anotaciones</span>');
   document.documentElement.style.setProperty('--cbh',($('calHead').offsetHeight+8)+'px');
   calTitle(month);$('calSide').innerHTML=upcomingHTML();
+  /* prepara la otra vista en un rato libre, para que el cambio sea inmediato */
+  clearTimeout(calIdle);if(calSig[ot]!==sig)calIdle=setTimeout(()=>{(window.requestIdleCallback||(f=>f()))(()=>{if(calSig[ot]===calSigNow())return;A=analyse();calBuild(ot==='y');calSig[ot]=calSigNow()})},600);
 }
 function calJump(d,smooth){const el=calYr?$('cal').querySelector(`[data-y="${d.getFullYear()}"]`):$('cal').querySelector(`[data-m="${mKey(d)}"]`);
   if(el)el.scrollIntoView({block:'start',behavior:smooth&&!reduceMotion()?'smooth':'auto'});if(!smooth){calCur='';calSpy()}else{calTitle(d);$('calSide').innerHTML=upcomingHTML()}}
-function calSpy(){if(view!=='calendario'||$('v-calendario').hidden)return;const y=$('calHead').getBoundingClientRect().bottom+24,x=$('cal').getBoundingClientRect().left+20;
+let calAnim=0;function calSpy(){if(view!=='calendario'||$('v-calendario').hidden||performance.now()<calAnim)return;const y=$('calHead').getBoundingClientRect().bottom+24,x=$('cal').getBoundingClientRect().left+20;
   const el=document.elementFromPoint(x,y),sec=el&&el.closest(calYr?'.yr':'.mon');if(!sec)return;
   const d=calYr?new Date(+sec.dataset.y,calYr&&month.getFullYear()===+sec.dataset.y?month.getMonth():0,1):pd(sec.dataset.m+'-01');
   const t=today(),onNow=calYr?d.getFullYear()===t.getFullYear():mKey(d)===mKey(t);$('toToday').hidden=onNow;
@@ -1247,13 +1275,13 @@ function upcomingHTML(){
   return h+'<p class="note" style="margin-top:14px">Toca cualquier día, pasado o futuro, para ver qué toca y cómo está tu luna.</p><p class="note">Junta dos dedos sobre el calendario para ver el año entero; sepáralos para volver al mes.</p>';
 }
 $('calSide').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openSheet(b.dataset.open,'day',b)});
-$('cal').addEventListener('click',e=>{const mm=e.target.closest('[data-mm]');if(mm){haptic('tick');calMode(false,pd(mm.dataset.mm+'-01'));return}const b=e.target.closest('[data-d]');if(b&&!b.classList.contains('out'))openSheet(b.dataset.d,'day',b)});
+$('cal').addEventListener('click',e=>{if(e.target.id==='calMore'){calFut=Math.min(24,calFut+6);renderCal();return}const mm=e.target.closest('[data-mm]');if(mm){haptic('tick');calMode(false,pd(mm.dataset.mm+'-01'));return}const b=e.target.closest('[data-d]');if(b&&!b.classList.contains('out'))openSheet(b.dataset.d,'day',b)});
 function calStep(n){const d=calYr?new Date(month.getFullYear()+n,0,1):new Date(month.getFullYear(),month.getMonth()+n,1),[a,b]=calRange();
   if(d<new Date(a.getFullYear(),calYr?0:a.getMonth(),1)||d>b)return;haptic('tick');month=d;calJump(d,true)}
 $('prevM').onclick=()=>calStep(-1);$('nextM').onclick=()=>calStep(1);
 $('toToday').onclick=()=>{month=today();month.setDate(1);calJump(month,true)};
-function calMode(yr,d){calYr=yr;calCur='';const m0=d||month;month=m0;renderCal();slide0();calJump(m0,false)}
-function slide0(){const c=$('cal');if(reduceMotion())return;c.classList.remove('fade');void c.offsetWidth;c.classList.add('fade');setTimeout(()=>c.classList.remove('fade'),260)}
+function calMode(yr,d,pt){calYr=yr;calCur='';const m0=d||month;month=m0;renderCal();calJump(m0,false);slide0(pt)}
+function slide0(pt){const c=$(calYr?'calY':'calM');if(reduceMotion())return;const R=c.getBoundingClientRect(),x=pt?pt[0]:innerWidth/2,y=pt?pt[1]:innerHeight/2;c.style.transformOrigin=`${x-R.left}px ${y-R.top}px`;calAnim=performance.now()+300;setTimeout(calSpy,320);c.classList.remove('zin','zout');void c.offsetWidth;c.classList.add(calYr?'zout':'zin');setTimeout(()=>c.classList.remove('zin','zout'),300)}
 $('yrT').onclick=()=>{haptic('tick');calMode(!calYr)};
 /* pellizco: juntar los dedos muestra el año, separarlos vuelve al mes que hay debajo */
 (()=>{const C=$('cal');let d0=0,r=1,mid=null,on=false;
@@ -1261,11 +1289,11 @@ $('yrT').onclick=()=>{haptic('tick');calMode(!calYr)};
   const under=(x,y)=>{const el=document.elementFromPoint(x,y);if(!el)return null;
     if(calYr){const m=el.closest('[data-mm]');if(m)return pd(m.dataset.mm+'-01');const yr=el.closest('.yr');return yr?new Date(+yr.dataset.y,month.getFullYear()===+yr.dataset.y?month.getMonth():0,1):null}
     const m=el.closest('.mon');return m?pd(m.dataset.m+'-01'):null};
-  const show=k=>{if(reduceMotion())return;C.style.transition='none';if(!C.style.transformOrigin){const R=C.getBoundingClientRect();C.style.transformOrigin=mid?`${mid[0]-R.left}px ${mid[1]-R.top}px`:'50% 50%'}C.style.transform=`scale(${k})`;C.style.opacity=String(Math.max(.55,1-Math.abs(1-k)*1.2))};
-  const reset=()=>{C.style.transition='transform .2s ease,opacity .2s ease';C.style.transform='';C.style.opacity='';setTimeout(()=>{C.style.transition='';C.style.transformOrigin=''},220)};
+  const show=k=>{if(reduceMotion())return;C.style.transition='none';C.style.willChange='transform';if(!C.style.transformOrigin){const R=C.getBoundingClientRect();C.style.transformOrigin=mid?`${mid[0]-R.left}px ${mid[1]-R.top}px`:'50% 50%'}C.style.transform=`scale(${k})`;C.style.opacity=String(Math.max(.55,1-Math.abs(1-k)*1.2))};
+  const reset=()=>{C.style.transition='transform .2s ease,opacity .2s ease';C.style.transform='';C.style.opacity='';setTimeout(()=>{C.style.transition='';C.style.transformOrigin='';C.style.willChange=''},220)};
   const finish=(k,x,y)=>{const tr=C.style.transform;C.style.transform='';const target=under(x,y);C.style.transform=tr;
-    if(k<.82&&!calYr){haptic('tick');C.style.transition='';C.style.transform='';C.style.opacity='';C.style.transformOrigin='';calMode(true,target||month)}
-    else if(k>1.22&&calYr){haptic('tick');C.style.transition='';C.style.transform='';C.style.opacity='';C.style.transformOrigin='';calMode(false,target||month)}
+    if(k<.82&&!calYr){haptic('tick');C.style.transition='';C.style.transform='';C.style.opacity='';C.style.transformOrigin='';C.style.willChange='';calMode(true,target||month,[x,y])}
+    else if(k>1.22&&calYr){haptic('tick');C.style.transition='';C.style.transform='';C.style.opacity='';C.style.transformOrigin='';C.style.willChange='';calMode(false,target||month,[x,y])}
     else reset()};
   let gest=false;
   C.addEventListener('touchstart',e=>{if(gest)return;if(e.touches.length===2){on=true;d0=dist(e.touches);mid=mp(e.touches);r=1}},{passive:true});
@@ -1419,7 +1447,7 @@ function modCards(list){return MODS.map(m=>{const on=list.includes(m.id),block=(
 function secCards(list){return SECS.map(m=>{const on=list.includes(m.id);return `<button class="mcard ${on?'on':''}" data-s="${m.id}" role="switch" aria-checked="${on}"><span class="sw"></span><span><b>${m.name}</b><small>${m.desc}</small></span></button>`}).join('')}
 function toggleIn(list,id){const i=list.indexOf(id);i<0?list.push(id):list.splice(i,1)}
 let delArm=0;
-const APPV='27';
+const APPV='28';
 function fbLink(kind){const ua=navigator.userAgent,dev=(standalone()?'app':'web')+' · '+(isIOS()?'iOS':/Android/.test(ua)?'Android':tt('ordenador'));
   const body=(kind==='idea'?tt('Mi idea:')+'\n\n\n':tt('Qué pasó:')+'\n\n\n'+tt('Qué esperabas que pasara:')+'\n\n\n')+'—\n'+tt('No hace falta que nos cuentes datos de salud.')+'\n'+`ilargi ${APPV} · ${window.I18N?I18N.lang:'es'} · ${dev}`;
   return 'mailto:ilargiapp@proton.me?subject='+encodeURIComponent(tt(kind==='idea'?'ilargi: una idea':'ilargi: algo no va'))+'&body='+encodeURIComponent(body)}

@@ -27,6 +27,10 @@ Siguiente | Next | Hurrengoa | Següent | Seguinte
 Salir del test | Leave the quiz | Irten testetik | Surt del test | Saír do test
 Anillo del ciclo actual | Current cycle ring | Uneko zikloaren eraztuna | Anell del cicle actual | Anel do ciclo actual
 Mes anterior | Previous month | Aurreko hilabetea | Mes anterior | Mes anterior
+Año | Year | Urtea | Any | Ano
+Mes | Month | Hilabetea | Mes | Mes
+Año anterior | Previous year | Aurreko urtea | Any anterior | Ano anterior
+Año siguiente | Next year | Hurrengo urtea | Any següent | Ano seguinte
 Mes siguiente | Next month | Hurrengo hilabetea | Mes següent | Mes seguinte
 Día anterior | Previous day | Aurreko eguna | Dia anterior | Día anterior
 Día siguiente | Next day | Hurrengo eguna | Dia següent | Día seguinte

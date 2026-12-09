@@ -328,7 +328,7 @@ pre{white-space:pre-wrap;background:var(--lav2);border-radius:20px;padding:16px;
 .chips .addtag{border-style:dashed;background:transparent}.chips .taginp{width:12em;min-height:44px;border-radius:999px;padding:8px 14px}
 
 .view.sl{animation:vsl .28s cubic-bezier(.2,.8,.2,1)}.view.sr{animation:vsr .28s cubic-bezier(.2,.8,.2,1)}
-#cal.fade{animation:cfade .22s ease-out}@keyframes cfade{from{opacity:0;transform:scale(.98)}}
+#cal{touch-action:pan-y}#cal.fade{animation:cfade .22s ease-out}@keyframes cfade{from{opacity:0;transform:scale(.98)}}
 @keyframes vsl{from{transform:translateX(28px);opacity:.3}to{transform:none;opacity:1}}
 @keyframes vsr{from{transform:translateX(-28px);opacity:.3}to{transform:none;opacity:1}}
 .burst{position:fixed;left:50%;top:42%;width:0;height:0;pointer-events:none;z-index:99}
@@ -1267,12 +1267,16 @@ $('yrT').onclick=()=>{haptic('tick');calMode(!calYr)};
     if(k<.82&&!calYr){haptic('tick');C.style.transition='';C.style.transform='';C.style.opacity='';C.style.transformOrigin='';calMode(true,target||month)}
     else if(k>1.22&&calYr){haptic('tick');C.style.transition='';C.style.transform='';C.style.opacity='';C.style.transformOrigin='';calMode(false,target||month)}
     else reset()};
-  C.addEventListener('touchstart',e=>{if(e.touches.length===2){on=true;d0=dist(e.touches);mid=mp(e.touches);r=1}},{passive:true});
-  C.addEventListener('touchmove',e=>{if(!on||e.touches.length!==2)return;e.preventDefault();r=dist(e.touches)/d0;mid=mp(e.touches);
+  let gest=false;
+  C.addEventListener('touchstart',e=>{if(gest)return;if(e.touches.length===2){on=true;d0=dist(e.touches);mid=mp(e.touches);r=1}},{passive:true});
+  C.addEventListener('touchmove',e=>{if(gest||!on||e.touches.length!==2)return;e.preventDefault();r=dist(e.touches)/d0;mid=mp(e.touches);
     show(calYr?Math.min(1.25,Math.max(1,r)):Math.max(.8,Math.min(1,r)))},{passive:false});
-  C.addEventListener('touchend',e=>{if(!on||e.touches.length>0&&e.touches.length!==1)return;on=false;finish(r,mid[0],mid[1])},{passive:true});
+  C.addEventListener('touchend',e=>{if(gest||!on||e.touches.length>0&&e.touches.length!==1)return;on=false;finish(r,mid[0],mid[1])},{passive:true});
   C.addEventListener('touchcancel',()=>{on=false;reset()});
-  ['gesturestart','gesturechange'].forEach(t=>C.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+  /* iPhone y iPad: Safari da el pellizco ya medido (e.scale), más fiable que contar dedos */
+  C.addEventListener('gesturestart',e=>{e.preventDefault();gest=true;on=false;C.style.transformOrigin='';mid=[e.clientX??innerWidth/2,e.clientY??innerHeight/2];r=1},{passive:false});
+  C.addEventListener('gesturechange',e=>{e.preventDefault();if(!gest)return;r=e.scale||1;show(calYr?Math.min(1.25,Math.max(1,r)):Math.max(.8,Math.min(1,r)))},{passive:false});
+  C.addEventListener('gestureend',e=>{e.preventDefault();if(!gest)return;gest=false;finish(e.scale||r,mid[0],mid[1])},{passive:false});
   let acc=0,tm=0,wx=0,wy=0;C.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();acc+=e.deltaY;wx=e.clientX;wy=e.clientY;mid=[wx,wy];
     const k=Math.exp(-acc/120);show(calYr?Math.min(1.25,Math.max(1,k)):Math.max(.8,Math.min(1,k)));clearTimeout(tm);tm=setTimeout(()=>{const kk=Math.exp(-acc/120);acc=0;finish(kk,wx,wy)},140)},{passive:false})})();
 
@@ -1415,7 +1419,7 @@ function modCards(list){return MODS.map(m=>{const on=list.includes(m.id),block=(
 function secCards(list){return SECS.map(m=>{const on=list.includes(m.id);return `<button class="mcard ${on?'on':''}" data-s="${m.id}" role="switch" aria-checked="${on}"><span class="sw"></span><span><b>${m.name}</b><small>${m.desc}</small></span></button>`}).join('')}
 function toggleIn(list,id){const i=list.indexOf(id);i<0?list.push(id):list.splice(i,1)}
 let delArm=0;
-const APPV='26';
+const APPV='27';
 function fbLink(kind){const ua=navigator.userAgent,dev=(standalone()?'app':'web')+' · '+(isIOS()?'iOS':/Android/.test(ua)?'Android':tt('ordenador'));
   const body=(kind==='idea'?tt('Mi idea:')+'\n\n\n':tt('Qué pasó:')+'\n\n\n'+tt('Qué esperabas que pasara:')+'\n\n\n')+'—\n'+tt('No hace falta que nos cuentes datos de salud.')+'\n'+`ilargi ${APPV} · ${window.I18N?I18N.lang:'es'} · ${dev}`;
   return 'mailto:ilargiapp@proton.me?subject='+encodeURIComponent(tt(kind==='idea'?'ilargi: una idea':'ilargi: algo no va'))+'&body='+encodeURIComponent(body)}

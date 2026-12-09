@@ -506,7 +506,11 @@ const secOn=id=>(S.profile.sections||SECS.map(x=>x.id)).includes(id);
 let ringSel=null,sel=ymd(today()),view='hoy',month=today(),A;month.setDate(1);
 const openSec=new Set(),closedSec=new Set();
 
-function analyse(){
+function analyse(){const R=analyse0(),P=S.profile;
+  if(P.post&&R.last&&diff(R.last,pd(P.post.birth))>=42){delete P.post;save()}
+  if(P.preg||P.post){R.mode=P.preg?'preg':'post';R.predP.clear();R.fert.clear();R.ovs.clear();R.late=0}
+  return R}
+function analyse0(){
   const t=today(),P=S.profile,f=d=>(S.logs[ymd(d)]||{}).flow||0;
   const days=Object.keys(S.logs).filter(k=>(S.logs[k].flow||0)>=2).sort(),st=[];
   for(const k of days){const d=pd(k);if(![1,2,3].some(i=>f(add(d,-i))>=2))st.push(d)}
@@ -532,6 +536,7 @@ const ringSvg=$('ring');let firstRing=true;
 function drawRing(){
   if(!S||!A)return;const W=ringSvg.clientWidth,H=ringSvg.clientHeight;if(!W)return;
   const S2=Math.min(W,H),cx=W/2,cy=H/2,r=S2/2-38,sw=Math.max(10,Math.min(18,S2*.045));let h='';
+  if(A.mode){drawModeRing(W,H);return}
   if(!A.last){ringSvg.innerHTML=`<text x="${cx}" y="${cy}" text-anchor="middle" font-size="18" fill="var(--mut)">Anota tu última regla</text>`;return}
   const N=Math.max(A.L,A.cd),t=today(),span=2*Math.PI/N,cap=(sw/2)/r,g=Math.min(.035,span*.18),anim=firstRing;firstRing=false;
   for(let i=0;i<N;i++){
@@ -569,7 +574,7 @@ function ringHint(k){if(!A||!A.last)return'';const d=pd(k),t=today(),o=dayInfo(k
 let scrub=null,scrubMoved=false,scrubRAF=0;
 function ringIdx(e){const b=ringSvg.getBoundingClientRect(),dx=e.clientX-b.left-b.width/2,dy=e.clientY-b.top-b.height/2;
   const N=Math.max(A.L,A.cd);let a=Math.atan2(dy,dx)+Math.PI/2;if(a<0)a+=2*Math.PI;return{i:Math.min(N-1,Math.floor(a/(2*Math.PI)*N)),dist:Math.hypot(dx,dy),R:Math.min(b.width,b.height)/2-38}}
-ringSvg.addEventListener('pointerdown',e=>{if(!S||!A||!A.last||e.button>0)return;const q=ringIdx(e);if(Math.abs(q.dist-q.R)>48)return;
+ringSvg.addEventListener('pointerdown',e=>{if(!S||!A||!A.last||A.mode||e.button>0)return;const q=ringIdx(e);if(Math.abs(q.dist-q.R)>48)return;
   scrub={id:e.pointerId,x:e.clientX,y:e.clientY,i:-1,on:false};haptic('tick');scrubMoved=false;try{ringSvg.setPointerCapture(e.pointerId)}catch(_){}});
 ringSvg.addEventListener('pointermove',e=>{if(!scrub||e.pointerId!==scrub.id)return;
   if(!scrub.on){if(Math.hypot(e.clientX-scrub.x,e.clientY-scrub.y)<8)return;scrub.on=true;scrubMoved=true;ringSvg.classList.add('scrub')}
@@ -582,6 +587,8 @@ ringSvg.addEventListener('pointerup',endScrub);ringSvg.addEventListener('pointer
 function dayInfo(k){
   const d=pd(k),t=today(),T=ymd(t),L=S.logs[k]||{},anti=has('anti'),emb=has('emb'),o={tags:[],lines:[],fine:[]};
   const dd=diff(d,t);o.when=dd===0?'Hoy':dd===1?'Mañana':dd===-1?'Ayer':dd>0?'Dentro de '+pl(dd,'día','días'):'Hace '+pl(-dd,'día','días');
+  if(A.mode==='preg'){const l=pd(S.profile.preg.lmp),ga=diff(d,l);o.big=ga>=0&&ga<=300?tt('Semana {0} de embarazo').replace('{0}',Math.floor(ga/7)+1):'';return o}
+  if(A.mode==='post'){o.big=tt('Posparto');return o}
   if(!A.last){o.big='Aún no sé en qué día del ciclo cae';o.lines.push('Anota tu última regla y te diré qué toca cada día.');return o}
   let s,len,cd,future=d>t,proj=false;
   if(!future){
@@ -654,6 +661,7 @@ function hormoneSVG(L,cd,mark){
   return s+'</svg>'}
 function renderPhase(){const el=$('phaseSec');if(!el||!S||!A)return;
   const k=ringSel||ymd(today());phaseShown=(ringSel||'')+'|'+A.cd;
+  if(A.mode){el.innerHTML=modePhaseHTML();el.hidden=false;return}
   if(!A.last||has('anti')){el.hidden=true;return}
   const o=dayInfo(k);if(!o.ph||!o.cd){el.hidden=true;return}
   const P=PHX[o.ph],sel=!!ringSel,d=pd(k);
@@ -777,6 +785,38 @@ function renderBioRow(){const row=$('bioRow');if(!row)return;if(!bioCapable()){r
       catch(e){msg.textContent=e&&e.message==='noprf'?tt('Tu móvil o tu navegador todavía no permiten esto. Necesitas iOS 18 o Android con Chrome reciente.'):e&&e.name==='NotAllowedError'?tt('Cancelado.'):tt('No se ha podido activar.');return false}};
     if(PIN){box.innerHTML=`<p class="note" style="text-align:center;margin:12px 0 0">${tt('Escribe tu código actual')}</p><div></div>`;const pad=pinPad(box.lastChild,PIN,async c=>{if(!await go(c))pad.reset(true)})}
     else{box.innerHTML=`<div class="row" style="margin-top:12px"><div><label class="lab" for="bioC">${tt('Tu código actual')}</label><input type="password" id="bioC" autocomplete="current-password"></div><button class="btn" id="bioGo">${tt('Activar')}</button></div>`;$('bioGo').onclick=()=>go($('bioC').value)}}}
+
+/* ---------- embarazo y posparto ---------- */
+function pregInfo(){const l=pd(S.profile.preg.lmp),ga=Math.max(0,diff(today(),l)),w=Math.floor(ga/7),due=add(l,280);return{ga,w,d:ga%7,due,tri:w<14?1:w<28?2:3,left:diff(due,today())}}
+function drawModeRing(W,H){const S2=Math.min(W,H),cx=W/2,cy=H/2,r=S2/2-38,sw=Math.max(10,Math.min(18,S2*.045));let h='';
+  const preg=A.mode==='preg',N=preg?40:12,cur=preg?pregInfo().w:Math.min(11,Math.floor(diff(today(),pd(S.profile.post.birth))/7)),span=2*Math.PI/N,g=Math.min(.05,span*.2);
+  for(let i=0;i<N;i++){const a0=-Math.PI/2+i*span+g/2+(sw/2)/r,a1=-Math.PI/2+(i+1)*span-g/2-(sw/2)/r,p=a=>(cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1);
+    const col=i<cur?'var(--past)':i===cur?'var(--btn)':'var(--fut)';h+=`<path d="M${p(a0)}A${r} ${r} 0 0 1 ${p(Math.max(a0+.001,a1))}" fill="none" stroke="${col}" stroke-width="${i===cur?sw*1.7:sw}" stroke-linecap="round"/>`;
+    if(preg&&(i===0||i===13||i===27||i===39)){const am=(a0+a1)/2,rr=r+sw+14;h+=`<text x="${cx+rr*Math.cos(am)}" y="${cy+rr*Math.sin(am)+5}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--mut)">${i+1}</text>`}}
+  const big=Math.max(34,Math.min(76,r*.46)),mR=Math.max(16,Math.min(42,r*.25)),my=cy-r*.36,ny=cy+big*.6;
+  const g2=preg?pregInfo():null;
+  h+=`<g class="mfloat">${moonSVG(cx,my,mR,'rm')}</g><text x="${cx}" y="${ny}" text-anchor="middle" font-size="${big}" font-family="Fredoka,Nunito,sans-serif" font-weight="600" fill="var(--ink)">${preg?g2.w:cur+1}</text>
+  <text x="${cx}" y="${ny+24}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--mut)">${esc(preg?tt('semanas y {0} días').replace('{0}',g2.d):tt('semana de posparto'))}</text>
+  ${preg?`<text x="${cx}" y="${ny+46}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--mut)" opacity=".85">${esc(tt('Faltan {0} días').replace('{0}',Math.max(0,g2.left)))}</text>`:''}`;
+  ringSvg.innerHTML=h;mountMoon('ring',ringSvg.querySelector('[data-moon]'),preg?Math.min(.5,(g2.ga/280)*.5):.5)}
+const TRI={1:{t:'Primer trimestre',b:'Se forman los órganos del bebé. Es habitual notar mucho cansancio, náuseas y el pecho más sensible.',h:['Ácido fólico, como te indiquen','Comer poco y a menudo si tienes náuseas','Descansar sin culpa: el cansancio es real']},
+ 2:{t:'Segundo trimestre',b:'Para muchas personas es la etapa más llevadera: suele volver la energía y empiezas a notar los movimientos del bebé.',h:['Moverte cada día, caminar o nadar','Revisiones y ecografías, como te indiquen','Dormir de lado con un cojín entre las piernas']},
+ 3:{t:'Tercer trimestre',b:'El bebé gana peso y el cuerpo se prepara para el parto. Es habitual notar pesadez, ardor y peor sueño.',h:['Cenas ligeras y no tumbarte justo después','Preparar con calma lo que necesitarás','Llamar si notas menos movimientos de lo normal, sangrado o pérdida de líquido']}};
+function modePhaseHTML(){if(A.mode==='post')return `<h2>${tt('Después del parto')}</h2><p class="psub">${tt('Sin predicciones hasta que vuelva la regla')}</p><p>${tt('Las primeras semanas es normal sangrar (loquios): no es la regla. Si das el pecho, la regla puede tardar meses en volver; aun así, puedes quedarte embarazada antes de que llegue.')}</p><p>${tt('Cuando te baje la regla, anótala y ilargi volverá a predecir tus ciclos.')}</p><p class="fine">${tt('Si sangras mucho, tienes fiebre o te sientes muy triste o desbordada, habla con tu matrona o tu médica.')}</p>`;
+  const g=pregInfo(),T=TRI[g.tri];return `<h2>${tt(T.t)}</h2><p class="psub">${esc(tt('Semana {0} de embarazo').replace('{0}',g.w+1))}</p><p>${tt(T.b)}</p><div class="phcols"><div><h3>${tt('Qué puede ayudar')}</h3><ul>${T.h.map(x=>`<li>${tt(x)}</li>`).join('')}</ul></div></div><p class="fine">${tt('Información general: tu matrona o tu médica es quien mejor te puede orientar.')}</p>`}
+function modeCards(){if(A.mode==='preg'){const g=pregInfo();return `<div class="card mint"><h3>${tt('Fecha probable de parto')}</h3><div class="v">${fd(g.due,{day:'numeric',month:'long',year:'numeric'})}</div><p>${esc(tt('Faltan {0} semanas').replace('{0}',Math.max(0,Math.ceil(g.left/7))))}</p></div>`}
+  return `<div class="card lav"><h3>${tt('¿Te ha bajado la regla?')}</h3><p>${tt('Anótala en el registro de ese día y ilargi volverá a predecir tus ciclos.')}</p></div>`}
+function renderPregBox(){const b=$('pregBox');if(!b)return;const P=S.profile;
+  if(P.preg){b.innerHTML=`<p class="note" style="margin:0 0 8px">${tt('Estás en el modo embarazo.')}</p><div class="row"><div><label class="lab" for="birthD">${tt('Fecha del nacimiento')}</label><input type="date" id="birthD" max="${ymd(today())}" value="${ymd(today())}"></div><button class="btn" id="birthB">${tt('Ha nacido mi bebé')}</button></div><p style="margin:10px 0 0"><button class="btn ghost" id="pregEnd">${tt('Salir del modo embarazo')}</button></p>`;
+    $('birthB').onclick=()=>{const d=$('birthD').value;if(!d)return;delete P.preg;P.post={birth:d};save();renderToday();renderPregBox()};
+    $('pregEnd').onclick=()=>{delete P.preg;save();renderToday();renderPregBox()};return}
+  if(P.post){b.innerHTML=`<p class="note" style="margin:0 0 8px">${tt('Estás en el modo posparto. Se quita solo cuando anotes tu primera regla.')}</p><button class="btn ghost" id="postEnd">${tt('Salir del modo posparto')}</button>`;$('postEnd').onclick=()=>{delete P.post;save();renderToday();renderPregBox()};return}
+  b.innerHTML=`<button class="btn ghost" id="pregStart">${tt('Estoy embarazada')}</button><div id="pregF" hidden style="margin-top:12px"><div class="seg" role="group"><button type="button" class="on" data-pm="lmp" aria-pressed="true">${tt('Última regla')}</button><button type="button" data-pm="due" aria-pressed="false">${tt('Fecha probable de parto')}</button></div>
+    <div class="row" style="margin-top:10px"><div><label class="lab" for="pregD" id="pregL">${tt('Primer día de tu última regla')}</label><input type="date" id="pregD" value="${A&&A.last?ymd(A.last):''}"></div><button class="btn" id="pregGo">${tt('Empezar modo embarazo')}</button></div><p class="msg" id="pregMsg"></p></div>`;
+  let pm='lmp';$('pregStart').onclick=()=>{$('pregF').hidden=!$('pregF').hidden};
+  b.querySelectorAll('[data-pm]').forEach(x=>x.onclick=()=>{pm=x.dataset.pm;b.querySelectorAll('[data-pm]').forEach(y=>{y.classList.toggle('on',y===x);y.setAttribute('aria-pressed',y===x)});$('pregL').textContent=tt(pm==='lmp'?'Primer día de tu última regla':'Fecha probable de parto');$('pregD').value=pm==='lmp'&&A&&A.last?ymd(A.last):''});
+  $('pregGo').onclick=()=>{const v=$('pregD').value;if(!v){$('pregMsg').textContent=tt('Elige una fecha.');return}const lmp=pm==='lmp'?pd(v):add(pd(v),-280),ga=diff(today(),lmp);
+    if(ga<0||ga>300){$('pregMsg').textContent=tt('Esa fecha no cuadra con un embarazo en curso.');return}P.preg={lmp:ymd(lmp)};delete P.post;save();renderToday();renderPregBox()}}
 function dayInfoHTML(k,withWhen){const o=dayInfo(k);
   return `<div class="dinfo">${withWhen?`<span class="when">${esc(o.when)}</span>`:''}<p class="dbig">${esc(o.big)}</p>${o.tags.length?`<div class="tags">${o.tags.map(x=>`<span class="${x.c}">${esc(x.t)}</span>`).join('')}</div>`:''}${o.lines.map(x=>`<p>${x}</p>`).join('')}${o.fine.map(x=>`<p class="fine">${esc(x)}</p>`).join('')}</div>`}
 /* ---------- la luna de ilargi: sigue tu ciclo, no la del cielo ---------- */
@@ -879,7 +919,10 @@ function legendHTML(){
 function renderHero(){
   const t=today(),Lt=S.logs[ymd(t)]||{},nm=S.profile.name;
   $('greet').textContent=nm?'Hola, '+nm:'Hola';
-  if(!A.last){$('lead').textContent='Cuando anotes tu regla, aquí verás tu ciclo.';$('stats').innerHTML=''}
+  if(A.mode==='preg'){const g=pregInfo();$('lead').textContent=tt('Estás de {0} semanas y {1} días.').replace('{0}',g.w).replace('{1}',g.d);
+    $('stats').innerHTML=`<span class="m">${esc(tt('Fecha probable de parto: {0}').replace('{0}',fd(g.due,{day:'numeric',month:'long'})))}</span><span>${esc(tt('Trimestre {0}').replace('{0}',g.tri))}</span>`}
+  else if(A.mode==='post'){const w=Math.floor(diff(today(),pd(S.profile.post.birth))/7);$('lead').textContent=tt('Semana {0} después del parto.').replace('{0}',w+1);$('stats').innerHTML=`<span>${esc(tt('Sin predicciones hasta que vuelva la regla'))}</span>`}
+  else if(!A.last){$('lead').textContent='Cuando anotes tu regla, aquí verás tu ciclo.';$('stats').innerHTML=''}
   else{
     $('lead').textContent=Lt.flow?`Estás con la regla, día ${A.cd} de tu ciclo.`:`Hoy es el día ${A.cd} de tu ciclo.`;
     const st=[];
@@ -891,11 +934,13 @@ function renderHero(){
   }
   $('checkBtn').textContent=Object.keys(Lt).length?'Contarle algo más':'Contarle algo a ilargi';
   $('fullBtn').textContent='Ver todo lo de hoy';
-  $('legend').innerHTML=legendHTML();
+  $('legend').innerHTML=A.mode?'':legendHTML();
   renderFY();
 }
 function renderFY(){
   const t=today(),k=ymd(t),L=S.logs[k]||{},P=S.profile,c=[];
+  if(A.mode){$('fy').innerHTML=modeCards();return}
+  if(has('emb')&&Object.keys(S.logs).some(x=>S.logs[x].testE&&diff(t,pd(x))<=21&&diff(t,pd(x))>=0))c.push(`<div class="card lav"><h3>${tt('Test de embarazo positivo')}</h3><p>${tt('Si estás embarazada, ilargi puede contar las semanas y dejar de predecir reglas.')}</p><div class="acts"><button class="sb" id="toPreg">${tt('Pasar al modo embarazo')}</button></div></div>`);
   if(has('anti')&&DAILY[P.method])c.push(`<div class="card ${L.toma?'mint':'butter'}"><h3>${esc(P.method)}</h3><p>${L.toma?'Hoy ya está. ¡Bien!':('¿Te has acordado de '+DAILY[P.method]+' hoy?').replace('de el ','del ')}</p><div class="acts"><button class="sb ${L.toma?'alt':''}" data-q="toma">${L.toma?'Deshacer':'Sí, ya está'}</button></div></div>`);
   if(A.last){
     if(A.late>0)c.push(`<div class="card peach"><h3>Tu regla se retrasa ${pl(A.late,'día','días')}</h3><p>Es normal que varíe un poco: el estrés, viajar o dormir mal la mueven. Si te preocupa, puedes hacerte un test o hablar con tu médica.</p><div class="acts"><button class="sb" data-q="flow">Me ha bajado</button></div></div>`);
@@ -913,7 +958,7 @@ function renderFY(){
   if(has('anti'))c.push(`<div class="card"><h3>Sobre tu método</h3><p>ilargi te ayuda a no olvidarte, pero no calcula días sin riesgo de embarazo.</p></div>`);
   $('fy').innerHTML=c.join('');
 }
-$('fy').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const k=ymd(today()),L=S.logs[k]||(S.logs[k]={}),[q,v]=b.dataset.q.split(':');
+$('fy').addEventListener('click',e=>{if(e.target.closest('#toPreg')){go('ajustes');setTimeout(()=>{const b=$('pregBox');if(b){b.scrollIntoView({block:'center'});const s=$('pregStart');if(s)s.click()}},120);return}const b=e.target.closest('[data-q]');if(!b)return;const k=ymd(today()),L=S.logs[k]||(S.logs[k]={}),[q,v]=b.dataset.q.split(':');
   if(q==='flow')L.flow=3;else if(q==='toma'){if(L.toma)delete L.toma;else L.toma=true}
   else if(q==='dolor')L.dolor=+v;else if(q==='lh'){if(L.lh===+v)delete L.lh;else L.lh=+v}else if(q==='sof')L.sofocos=Math.max(0,(L.sofocos||0)+(+v));
   if(!Object.keys(L).length)delete S.logs[k];
@@ -1190,7 +1235,7 @@ function modCards(list){return MODS.map(m=>{const on=list.includes(m.id),block=(
 function secCards(list){return SECS.map(m=>{const on=list.includes(m.id);return `<button class="mcard ${on?'on':''}" data-s="${m.id}" role="switch" aria-checked="${on}"><span class="sw"></span><span><b>${m.name}</b><small>${m.desc}</small></span></button>`}).join('')}
 function toggleIn(list,id){const i=list.indexOf(id);i<0?list.push(id):list.splice(i,1)}
 let delArm=0;
-const APPV='17';
+const APPV='18';
 function fbLink(kind){const ua=navigator.userAgent,dev=(standalone()?'app':'web')+' · '+(isIOS()?'iOS':/Android/.test(ua)?'Android':tt('ordenador'));
   const body=(kind==='idea'?tt('Mi idea:')+'\n\n\n':tt('Qué pasó:')+'\n\n\n'+tt('Qué esperabas que pasara:')+'\n\n\n')+'—\n'+tt('No hace falta que nos cuentes datos de salud.')+'\n'+`ilargi ${APPV} · ${window.I18N?I18N.lang:'es'} · ${dev}`;
   return 'mailto:ilargiapp@proton.me?subject='+encodeURIComponent(tt(kind==='idea'?'ilargi: una idea':'ilargi: algo no va'))+'&body='+encodeURIComponent(body)}
@@ -1203,9 +1248,9 @@ function renderSettings(){
   ${installHTML()}
   <div class="panel"><h3>Idioma</h3><p class="note" style="margin:4px 0 12px">La app se recargará en el idioma que elijas.</p>${langRow()}</div>
   <div class="panel"><h3>Vibración</h3><div class="mods" style="margin-top:8px"><button class="mcard ${hapOn()?'on':''}" id="hapT" role="switch" aria-checked="${hapOn()}"><span class="sw"></span><span><b>Vibrar al tocar</b><small>Un toque suave al pulsar botones y al deslizar por el anillo.</small></span></button></div><p style="margin:10px 0 0"><button class="btn ghost" id="hapTry">Probar vibración</button></p></div>
-  ${own&&A&&A.last?calPanelHTML():''}
+  ${own&&A&&A.last&&!A.mode?calPanelHTML():''}
   <div class="panel"><h3>Tu ilargi</h3><p class="note" style="margin:4px 0 12px">Repite el test si tu situación cambia: ilargi se reorganiza y conserva todo lo que has anotado.</p>
-  <div class="row"><div><label class="lab" for="sName">Cómo te llamo</label><input type="text" id="sName" maxlength="30" value="${esc(P.name||'')}"></div><button class="btn" id="redo">${own?'Repetir el test':'Hacer el test'}</button></div></div>
+  <div class="row"><div><label class="lab" for="sName">Cómo te llamo</label><input type="text" id="sName" maxlength="30" value="${esc(P.name||'')}"></div><button class="btn" id="redo">${own?'Repetir el test':'Hacer el test'}</button></div>${own?'<div id="pregBox" style="margin-top:16px"></div>':''}</div>
   <div class="panel"><h3>Módulos</h3><p class="note" style="margin:4px 0 12px">“Evitar embarazo” y “Buscar embarazo” no se combinan.</p><div class="mods" id="setMods">${modCards(P.modules)}</div>
   ${has('anti')?`<div class="fld"><label for="sMeth">Método anticonceptivo</label><select id="sMeth">${METHODS.map(m=>`<option value="${m}" ${m===P.method?'selected':''}>${m}</option>`).join('')}</select></div>`:''}</div>
   <div class="panel"><h3>Qué anotas en el registro completo</h3><div class="mods" id="setSecs" style="margin-top:12px">${secCards(P.sections)}</div></div>
@@ -1232,7 +1277,7 @@ function renderSettings(){
   $('sPer').onchange=e=>{const v=+e.target.value;if(v>=1&&v<=12){P.periodLen=v;save()}};
   if(own)$('chg').onclick=()=>{const box=$('chgPad');if(box.innerHTML){box.innerHTML='';$('chg').textContent=tt('Cambiar código');return}$('chg').textContent=tt('Cancelar');$('secMsg').textContent='';
     pinSetup(box,async(c,len)=>{$('secMsg').textContent=tt('Cifrando…');await newKey(c,len);await persist();box.innerHTML='';$('chg').textContent=tt('Cambiar código');$('secMsg').textContent=tt('Código cambiado. Tus datos se han vuelto a cifrar.')+(bioOn()?' '+tt('Vuelve a activar Face ID o la huella con el código nuevo.'):'');bioOff();renderBioRow()},PIN||6)};
-  if(own)renderBioRow();
+  if(own){renderBioRow();renderPregBox()}
   $('hapT').onclick=()=>{const on=!hapOn();try{localStorage.setItem(HK,on?'1':'0')}catch(e){}const b=$('hapT');b.classList.toggle('on',on);b.setAttribute('aria-checked',on);if(on)haptic('mark')};
   if($('icsGo'))$('icsGo').onclick=downloadICS;
   if($('impF'))bindImport();

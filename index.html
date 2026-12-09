@@ -272,6 +272,7 @@ pre{white-space:pre-wrap;background:var(--lav2);border-radius:20px;padding:16px;
 .pk:active,.pk.hit{transform:scale(.92);background:var(--lav)}
 .pk:focus-visible{outline:3px solid var(--peach);outline-offset:2px}
 .pk.pdel{background:transparent}.pk.pdel svg{width:30px;height:30px}
+.ptip{margin:6px 0 0;min-height:1.2em;font-size:13px;color:var(--mut);text-align:center}
 .pk:disabled{opacity:.4;cursor:default}
 .plen{display:inline-flex;background:var(--lav2);border-radius:999px;padding:4px;gap:4px}
 .plen button{border:0;background:transparent;color:var(--ink);font:inherit;font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;cursor:pointer}
@@ -446,9 +447,9 @@ document.addEventListener('keydown',e=>{const P=activePad;if(!P||!P.el.isConnect
   const k=e.key==='Backspace'?'del':e.key;if(k==='del'||/^[0-9]$/.test(k)){e.preventDefault();P.press(k);const b=P.el.querySelector(`[data-k="${k}"]`);if(b){b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),110)}}});
 /* elegir un código nuevo: 4 o 6 cifras, escrito dos veces */
 function pinSetup(el,onSet,len){len=len||6;let first='';
-  el.innerHTML=`<div class="pin"><div class="plen" role="group" aria-label="${tt('Longitud del código')}"><button type="button" data-l="4">${tt('4 dígitos')}</button><button type="button" data-l="6">${tt('6 dígitos')}</button></div><p class="pmsg"></p><div class="pp"></div></div>`;
-  const msg=el.querySelector('.pmsg'),btns=el.querySelectorAll('.plen button');let pad;
-  const start=(note)=>{first='';btns.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===len));msg.textContent=note||tt('Elige tu código');
+  el.innerHTML=`<div class="pin"><div class="plen" role="group" aria-label="${tt('Longitud del código')}"><button type="button" data-l="4">${tt('4 dígitos')}</button><button type="button" data-l="6">${tt('6 dígitos')}</button></div><p class="ptip"></p><p class="pmsg"></p><div class="pp"></div></div>`;
+  const msg=el.querySelector('.pmsg'),tip=el.querySelector('.ptip'),btns=el.querySelectorAll('.plen button');let pad;
+  const start=(note)=>{first='';btns.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===len));msg.textContent=note||tt('Elige tu código');tip.textContent=len===4?tt('Con 6 cifras es más seguro.'):'';
     pad=pinPad(el.querySelector('.pp'),len,async c=>{
       if(!first){first=c;msg.textContent=tt('Repite tu código');pad.reset()}
       else if(c!==first){start(tt('No coinciden. Vuelve a empezar.'));pad.reset(true)}
@@ -990,7 +991,7 @@ function modCards(list){return MODS.map(m=>{const on=list.includes(m.id),block=(
 function secCards(list){return SECS.map(m=>{const on=list.includes(m.id);return `<button class="mcard ${on?'on':''}" data-s="${m.id}" role="switch" aria-checked="${on}"><span class="sw"></span><span><b>${m.name}</b><small>${m.desc}</small></span></button>`}).join('')}
 function toggleIn(list,id){const i=list.indexOf(id);i<0?list.push(id):list.splice(i,1)}
 let delArm=0;
-const APPV='10';
+const APPV='11';
 function fbLink(kind){const ua=navigator.userAgent,dev=(standalone()?'app':'web')+' · '+(isIOS()?'iOS':/Android/.test(ua)?'Android':tt('ordenador'));
   const body=(kind==='idea'?tt('Mi idea:')+'\n\n\n':tt('Qué pasó:')+'\n\n\n'+tt('Qué esperabas que pasara:')+'\n\n\n')+'—\n'+tt('No hace falta que nos cuentes datos de salud.')+'\n'+`ilargi ${APPV} · ${window.I18N?I18N.lang:'es'} · ${dev}`;
   return 'mailto:ilargiapp@proton.me?subject='+encodeURIComponent(tt(kind==='idea'?'ilargi: una idea':'ilargi: algo no va'))+'&body='+encodeURIComponent(body)}
@@ -1013,7 +1014,7 @@ function renderSettings(){
   <p class="msg" id="secMsg"></p><p style="margin:10px 0 0"><button class="btn ghost" id="legalBtn">Privacidad y aviso legal</button></p><p class="note" style="margin:12px 0 0">¿Ideas, dudas o algo que no va? Escríbenos a <a href="mailto:ilargiapp@proton.me">ilargiapp@proton.me</a>.</p><p class="fb"><a class="btn ghost" href="${fbLink('idea')}">Enviar una idea</a><a class="btn ghost" href="${fbLink('fallo')}">Avisar de un fallo</a></p><p class="note" style="margin:8px 0 0">Se abre tu correo con un borrador; tú decides si lo envías. No incluye nada de lo que anotas.</p></div>
   <div class="panel"><h3>Ciclo por defecto</h3><div class="row"><div><label class="lab" for="sLen">Ciclo habitual (días)</label><input type="number" id="sLen" min="15" max="60" value="${P.cycleLen}" style="width:7em"></div><div><label class="lab" for="sPer">Días de regla</label><input type="number" id="sPer" min="1" max="12" value="${P.periodLen}" style="width:7em"></div></div>
   <p class="note">Solo se usa hasta que anotes dos reglas; después, la media de tus últimos seis ciclos.</p></div>
-  <div class="panel"><h3>Copias de seguridad</h3><p class="note" style="margin:4px 0 12px">La copia sale cifrada: sin tu código nadie puede leerla. Si borras los datos del navegador sin copia, se pierden.</p>
+  <div class="panel"><h3>Copias de seguridad</h3><p class="note" style="margin:4px 0 12px">La copia sale cifrada: sin tu código nadie puede leerla. Aun así, guárdala en un sitio solo tuyo y no la compartas. Si borras los datos del navegador sin copia, se pierden.</p>
   <div class="row"><button class="btn" id="bk" ${own?'':'disabled'}>Copiar copia cifrada</button><button class="btn ghost" id="del">Borrar todos los datos</button></div><p class="msg" id="setMsg"></p>
   <div class="fld"><label for="rest">Restaurar una copia (pega aquí el texto)</label><textarea id="rest" placeholder='{"v":2,"salt":…}'></textarea></div>
   <div class="row" style="margin-top:8px"><div><label class="lab" for="restC">Código de esa copia</label><input type="password" id="restC" autocomplete="off"></div><button class="btn ghost" id="restB">Restaurar</button></div></div>

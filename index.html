@@ -379,6 +379,7 @@ pre{white-space:pre-wrap;background:var(--lav2);border-radius:20px;padding:16px;
   <h2 id="lockT">Hola de nuevo</h2>
   <p id="lockP">Escribe tu código para abrir tus datos.</p>
   <div id="lockPad"></div>
+  <p id="bioW" hidden style="margin:6px 0 0;text-align:center"><button class="btn ghost" id="bioB" type="button">Abrir con Face ID o huella</button></p>
   <form id="lockF"><label class="lab" for="lc1">Código</label><input type="password" id="lc1" autocomplete="current-password">
   <div id="lc2w" hidden><label class="lab" for="lc2" style="margin-top:10px">Repítelo</label><input type="password" id="lc2" autocomplete="new-password"></div>
   <p style="margin:14px 0 0"><button class="big" id="lockGo" style="width:100%">Abrir</button></p></form>
@@ -747,6 +748,35 @@ function bindImport(){
   $('impNo').onclick=()=>{impData=null;$('impR').hidden=true};
   $('impOK').onclick=async()=>{if(!impData)return;let n=0;for(const k in impData){const L=S.logs[k]||(S.logs[k]={});if(!L.flow){L.flow=impData[k];n++}}
     impData=null;$('impR').hidden=true;$('impT').value='';clearTimeout(saveT);await persist();A=analyse();const msg=$('impMsg');msg.style.color='var(--ink)';msg.textContent=tt('Listo: {0} días añadidos. Tus previsiones ya tienen en cuenta este historial.').replace('{0}',n)}}
+
+/* ---------- abrir con Face ID o huella: una passkey con PRF cifra tu código en este móvil ---------- */
+const BK='ilargi.bio';
+const bioOn=()=>{try{return !!localStorage.getItem(BK)}catch(e){return false}};
+const bioOff=()=>{try{localStorage.removeItem(BK)}catch(e){}};
+const bioCapable=()=>!!(window.PublicKeyCredential&&CRYPTO&&window.isSecureContext&&navigator.credentials);
+async function prfKey(out){const k=await crypto.subtle.importKey('raw',out,'HKDF',false,['deriveKey']);return crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:new Uint8Array(32),info:te.encode('ilargi-bio')},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function bioPRF(id,salt){const a=await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id}],userVerification:'required',timeout:60000,extensions:{prf:{eval:{first:salt}}}}});
+  const r=a.getClientExtensionResults();if(!r.prf||!r.prf.results||!r.prf.results.first)throw new Error('noprf');return r.prf.results.first}
+async function bioEnable(code){const salt=crypto.getRandomValues(new Uint8Array(32));
+  const cred=await navigator.credentials.create({publicKey:{rp:{name:'ilargi'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'ilargi',displayName:'ilargi'},challenge:crypto.getRandomValues(new Uint8Array(32)),
+    pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'preferred',userVerification:'required'},timeout:60000,extensions:{prf:{eval:{first:salt}}}}});
+  const ext=cred.getClientExtensionResults();if(!ext.prf||ext.prf.enabled===false)throw new Error('noprf');
+  const out=(ext.prf.results&&ext.prf.results.first)||await bioPRF(cred.rawId,salt);
+  const key=await prfKey(out),iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,te.encode(code));
+  localStorage.setItem(BK,JSON.stringify({id:b64(new Uint8Array(cred.rawId)),salt:b64(salt),iv:b64(iv),ct:b64(new Uint8Array(ct))}))}
+async function bioCode(){const b=JSON.parse(localStorage.getItem(BK)||'null');if(!b)throw new Error('none');const key=await prfKey(await bioPRF(ub64(b.id),ub64(b.salt)));
+  return tdec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(b.iv)},key,ub64(b.ct)))}
+async function codeOK(c){try{const e=JSON.parse(localStorage.getItem(K2)||'null');if(!e)return false;await open_(e,await derive(c,ub64(e.salt),envIt(e)));return true}catch(err){return false}}
+function renderBioRow(){const row=$('bioRow');if(!row)return;if(!bioCapable()){row.innerHTML='';return}const on=bioOn();
+  row.innerHTML=`<div class="mods" style="margin-top:12px"><button class="mcard ${on?'on':''}" id="bioT" role="switch" aria-checked="${on}"><span class="sw"></span><span><b>Abrir con Face ID o huella</b><small>Tu código se guarda cifrado en este móvil y solo se abre con tu cara o tu huella. Si cambias el código, tendrás que activarlo otra vez.</small></span></button></div><div id="bioPad"></div><p class="msg" id="bioMsg"></p>`;
+  $('bioT').onclick=()=>{const box=$('bioPad'),msg=$('bioMsg');msg.style.color='';msg.textContent='';
+    if(bioOn()){bioOff();renderBioRow();return}
+    if(box.innerHTML){box.innerHTML='';return}
+    const go=async c=>{if(!await codeOK(c)){msg.textContent=tt('Código incorrecto.');return false}
+      try{await bioEnable(c);renderBioRow();const m2=$('bioMsg');m2.style.color='var(--ink)';m2.textContent=tt('Listo. La próxima vez podrás abrir ilargi con Face ID o tu huella.');return true}
+      catch(e){msg.textContent=e&&e.message==='noprf'?tt('Tu móvil o tu navegador todavía no permiten esto. Necesitas iOS 18 o Android con Chrome reciente.'):e&&e.name==='NotAllowedError'?tt('Cancelado.'):tt('No se ha podido activar.');return false}};
+    if(PIN){box.innerHTML=`<p class="note" style="text-align:center;margin:12px 0 0">${tt('Escribe tu código actual')}</p><div></div>`;const pad=pinPad(box.lastChild,PIN,async c=>{if(!await go(c))pad.reset(true)})}
+    else{box.innerHTML=`<div class="row" style="margin-top:12px"><div><label class="lab" for="bioC">${tt('Tu código actual')}</label><input type="password" id="bioC" autocomplete="current-password"></div><button class="btn" id="bioGo">${tt('Activar')}</button></div>`;$('bioGo').onclick=()=>go($('bioC').value)}}}
 function dayInfoHTML(k,withWhen){const o=dayInfo(k);
   return `<div class="dinfo">${withWhen?`<span class="when">${esc(o.when)}</span>`:''}<p class="dbig">${esc(o.big)}</p>${o.tags.length?`<div class="tags">${o.tags.map(x=>`<span class="${x.c}">${esc(x.t)}</span>`).join('')}</div>`:''}${o.lines.map(x=>`<p>${x}</p>`).join('')}${o.fine.map(x=>`<p class="fine">${esc(x)}</p>`).join('')}</div>`}
 /* ---------- la luna de ilargi: sigue tu ciclo, no la del cielo ---------- */
@@ -1160,7 +1190,7 @@ function modCards(list){return MODS.map(m=>{const on=list.includes(m.id),block=(
 function secCards(list){return SECS.map(m=>{const on=list.includes(m.id);return `<button class="mcard ${on?'on':''}" data-s="${m.id}" role="switch" aria-checked="${on}"><span class="sw"></span><span><b>${m.name}</b><small>${m.desc}</small></span></button>`}).join('')}
 function toggleIn(list,id){const i=list.indexOf(id);i<0?list.push(id):list.splice(i,1)}
 let delArm=0;
-const APPV='16';
+const APPV='17';
 function fbLink(kind){const ua=navigator.userAgent,dev=(standalone()?'app':'web')+' · '+(isIOS()?'iOS':/Android/.test(ua)?'Android':tt('ordenador'));
   const body=(kind==='idea'?tt('Mi idea:')+'\n\n\n':tt('Qué pasó:')+'\n\n\n'+tt('Qué esperabas que pasara:')+'\n\n\n')+'—\n'+tt('No hace falta que nos cuentes datos de salud.')+'\n'+`ilargi ${APPV} · ${window.I18N?I18N.lang:'es'} · ${dev}`;
   return 'mailto:ilargiapp@proton.me?subject='+encodeURIComponent(tt(kind==='idea'?'ilargi: una idea':'ilargi: algo no va'))+'&body='+encodeURIComponent(body)}
@@ -1181,7 +1211,7 @@ function renderSettings(){
   <div class="panel"><h3>Qué anotas en el registro completo</h3><div class="mods" id="setSecs" style="margin-top:12px">${secCards(P.sections)}</div></div>
   <div class="panel"><h3>Privacidad y seguridad</h3>
   <p class="note" style="margin:4px 0 12px">${own?'Tus datos están cifrados con AES-256 y guardados solo en este dispositivo. Nunca se venden ni se comparten con ninguna empresa.':'Los datos de ejemplo no se guardan. Cuando hagas el test, lo tuyo se cifrará con tu código.'}</p>
-  ${own?`<p style="margin:0"><button class="btn ghost" id="chg">Cambiar código</button></p><div id="chgPad"></div>`:''}
+  ${own?`<p style="margin:0"><button class="btn ghost" id="chg">Cambiar código</button></p><div id="chgPad"></div><div id="bioRow"></div>`:''}
   <p class="msg" id="secMsg"></p><p style="margin:10px 0 0"><button class="btn ghost" id="legalBtn">Privacidad y aviso legal</button></p><p class="note" style="margin:12px 0 0">¿Ideas, dudas o algo que no va? Escríbenos a <a href="mailto:ilargiapp@proton.me">ilargiapp@proton.me</a>.</p><p class="fb"><a class="btn ghost" href="${fbLink('idea')}">Enviar una idea</a><a class="btn ghost" href="${fbLink('fallo')}">Avisar de un fallo</a></p><p class="note" style="margin:8px 0 0">Se abre tu correo con un borrador; tú decides si lo envías. No incluye nada de lo que anotas.</p></div>
   <div class="panel"><h3>Ciclo por defecto</h3><div class="row"><div><label class="lab" for="sLen">Ciclo habitual (días)</label><input type="number" id="sLen" min="15" max="60" value="${P.cycleLen}" style="width:7em"></div><div><label class="lab" for="sPer">Días de regla</label><input type="number" id="sPer" min="1" max="12" value="${P.periodLen}" style="width:7em"></div></div>
   <p class="note">Solo se usa hasta que anotes dos reglas; después, la media de tus últimos seis ciclos.</p></div>
@@ -1201,7 +1231,8 @@ function renderSettings(){
   $('sLen').onchange=e=>{const v=+e.target.value;if(v>=15&&v<=60){P.cycleLen=v;save()}};
   $('sPer').onchange=e=>{const v=+e.target.value;if(v>=1&&v<=12){P.periodLen=v;save()}};
   if(own)$('chg').onclick=()=>{const box=$('chgPad');if(box.innerHTML){box.innerHTML='';$('chg').textContent=tt('Cambiar código');return}$('chg').textContent=tt('Cancelar');$('secMsg').textContent='';
-    pinSetup(box,async(c,len)=>{$('secMsg').textContent=tt('Cifrando…');await newKey(c,len);await persist();box.innerHTML='';$('chg').textContent=tt('Cambiar código');$('secMsg').textContent=tt('Código cambiado. Tus datos se han vuelto a cifrar.')},PIN||6)};
+    pinSetup(box,async(c,len)=>{$('secMsg').textContent=tt('Cifrando…');await newKey(c,len);await persist();box.innerHTML='';$('chg').textContent=tt('Cambiar código');$('secMsg').textContent=tt('Código cambiado. Tus datos se han vuelto a cifrar.')+(bioOn()?' '+tt('Vuelve a activar Face ID o la huella con el código nuevo.'):'');bioOff();renderBioRow()},PIN||6)};
+  if(own)renderBioRow();
   $('hapT').onclick=()=>{const on=!hapOn();try{localStorage.setItem(HK,on?'1':'0')}catch(e){}const b=$('hapT');b.classList.toggle('on',on);b.setAttribute('aria-checked',on);if(on)haptic('mark')};
   if($('icsGo'))$('icsGo').onclick=downloadICS;
   if($('impF'))bindImport();
@@ -1215,7 +1246,7 @@ function renderSettings(){
       delete S.profile.sample;await persist();try{localStorage.removeItem(K1)}catch(e){}go('ajustes');$('setMsg').textContent='Copia restaurada y cifrada.'}
     catch(e){msg.textContent='No se pudo abrir: el código no corresponde a esa copia o el texto está incompleto.'}};
 }
-function wipe(){try{localStorage.removeItem(K2);localStorage.removeItem(K1)}catch(e){}clearFails();CK=null;SALT=null;PIN=0;S=sample();firstRing=true;closeSheet(true)}
+function wipe(){try{localStorage.removeItem(K2);localStorage.removeItem(K1)}catch(e){}bioOff();clearFails();CK=null;SALT=null;PIN=0;S=sample();firstRing=true;closeSheet(true)}
 
 /* ---------- test inicial ---------- */
 const AGES=[['<16','Menos de 16'],['16-24','De 16 a 24'],['25-34','De 25 a 34'],['35-44','De 35 a 44'],['45+','45 o más']];
@@ -1287,10 +1318,13 @@ function showLock(mode,payload){lockMode=mode;lockEnv=payload;const m=mode==='mi
   const usePad=m||(payload&&payload.pin);$('lockF').hidden=!!usePad;$('lockPad').innerHTML='';
   if(m)pinSetup($('lockPad'),async(c,len)=>{$('lockMsg').textContent=tt('Cifrando…');await newKey(c,len);S=lockEnv;delete S.profile.sample;await persist();try{localStorage.removeItem(K1)}catch(e){}$('lock').hidden=true;firstRing=true;go(view)});
   else if(usePad){const pad=pinPad($('lockPad'),payload.pin,async c=>{if(failWait()){pad.reset();return}$('lockMsg').textContent=tt('Abriendo…');
-      try{const salt=ub64(lockEnv.salt),key=await derive(c,salt,envIt(lockEnv));S=await open_(lockEnv,key);CK=key;SALT=salt;PIN=lockEnv.pin}
-      catch(err){addFail();pad.reset(true);waitMsg(pad,tt('Código incorrecto.'));return}
-      clearFails();$('lockMsg').textContent='';$('lock').hidden=true;firstRing=true;go(view)});waitMsg(pad,'')}
+      if(!await unlockWith(c)){addFail();pad.reset(true);waitMsg(pad,tt('Código incorrecto.'));return}});waitMsg(pad,'')}
+  $('bioW').hidden=m||!bioOn();
   $('lock').hidden=false;if(!usePad)setTimeout(()=>$('lc1').focus(),50)}
+async function unlockWith(c){try{const salt=ub64(lockEnv.salt),key=await derive(c,salt,envIt(lockEnv));S=await open_(lockEnv,key);CK=key;SALT=salt;PIN=lockEnv.pin||0}catch(err){return false}
+  clearFails();$('lockMsg').textContent='';$('lock').hidden=true;firstRing=true;go(view);return true}
+$('bioB').onclick=async()=>{const msg=$('lockMsg');try{const c=await bioCode();msg.textContent=tt('Abriendo…');if(!await unlockWith(c)){msg.textContent=tt('Tu código ha cambiado: escríbelo y vuelve a activar Face ID en Ajustes.');bioOff()}}
+  catch(e){msg.textContent=e&&e.name==='NotAllowedError'?'':tt('No se ha podido usar Face ID o la huella. Escribe tu código.')}};
 let waitT=0;
 function waitMsg(pad,base){clearInterval(waitT);const tick=()=>{const w=failWait();if(w){pad.lock(true);$('lockMsg').textContent=tt('Demasiados intentos. Espera {0} s.').replace('{0}',w)}else{pad.lock(false);$('lockMsg').textContent=base;clearInterval(waitT)}};tick();if(failWait())waitT=setInterval(tick,1000)}
 $('lockF').onsubmit=async e=>{e.preventDefault();const c=$('lc1').value,msg=$('lockMsg');

@@ -668,7 +668,7 @@ const PHX={
  l:{t:'Fase lútea',b:'El folículo vacío produce progesterona, que prepara el útero. Si no hay embarazo, la progesterona y los estrógenos bajan al final y llega la regla.',
     n:['Hinchazón o pecho sensible','Cambios de ánimo o más irritabilidad hacia el final','Antojos o más hambre','Peor sueño los últimos días'],
     h:['Comer a horas regulares y algo más de fibra','Menos sal y cafeína si notas hinchazón','Si el ánimo baja mucho cada mes, coméntalo con tu médico.']}};
-const PHT={m:'Estás en la fase menstrual',f:'Estás en la fase folicular',o:'Estás alrededor de la ovulación',l:'Estás en la fase lútea'};
+const PHT={m:'Tu fase ahora: menstrual',f:'Tu fase ahora: folicular',o:'Tu fase ahora: ovulación',l:'Tu fase ahora: lútea'};
 let phaseShown='';
 function hormoneSVG(L,cd,mark){
   L=Math.max(21,Math.min(45,L||28));const ov=L-13.5,W=340,H=150,top=24,bot=112,pad=6,xs=d=>pad+(d-1)/(L-1)*(W-2*pad),ys=v=>bot-(bot-top)*Math.min(1,v);
@@ -1352,7 +1352,7 @@ function modCards(list){return MODS.map(m=>{const on=list.includes(m.id),block=(
 function secCards(list){return SECS.map(m=>{const on=list.includes(m.id);return `<button class="mcard ${on?'on':''}" data-s="${m.id}" role="switch" aria-checked="${on}"><span class="sw"></span><span><b>${m.name}</b><small>${m.desc}</small></span></button>`}).join('')}
 function toggleIn(list,id){const i=list.indexOf(id);i<0?list.push(id):list.splice(i,1)}
 let delArm=0;
-const APPV='23';
+const APPV='24';
 function fbLink(kind){const ua=navigator.userAgent,dev=(standalone()?'app':'web')+' · '+(isIOS()?'iOS':/Android/.test(ua)?'Android':tt('ordenador'));
   const body=(kind==='idea'?tt('Mi idea:')+'\n\n\n':tt('Qué pasó:')+'\n\n\n'+tt('Qué esperabas que pasara:')+'\n\n\n')+'—\n'+tt('No hace falta que nos cuentes datos de salud.')+'\n'+`ilargi ${APPV} · ${window.I18N?I18N.lang:'es'} · ${dev}`;
   return 'mailto:ilargiapp@proton.me?subject='+encodeURIComponent(tt(kind==='idea'?'ilargi: una idea':'ilargi: algo no va'))+'&body='+encodeURIComponent(body)}

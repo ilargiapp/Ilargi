@@ -730,10 +730,10 @@ Progesterona | Progesterone | Progesterona | Progesterona | Proxesterona
 LH | LH | LH | LH | LH
 FSH | FSH | FSH | FSH | FSH
 Cómo cambian las hormonas a lo largo de un ciclo típico | How hormones change across a typical cycle | Hormonak nola aldatzen diren ziklo arrunt batean | Com canvien les hormones al llarg d'un cicle típic | Como cambian as hormonas ao longo dun ciclo típico
-Estás en la fase menstrual | You're in the menstrual phase | Hilekoaren fasean zaude | Ets a la fase menstrual | Estás na fase menstrual
-Estás en la fase folicular | You're in the follicular phase | Fase folikularrean zaude | Ets a la fase fol·licular | Estás na fase folicular
-Estás alrededor de la ovulación | You're around ovulation | Obulazioaren inguruan zaude | Ets a prop de l'ovulació | Estás arredor da ovulación
-Estás en la fase lútea | You're in the luteal phase | Fase lutealean zaude | Ets a la fase lútia | Estás na fase lútea
+Tu fase ahora: menstrual | Your phase now: menstrual | Zure fasea orain: hilekoa | La teva fase ara: menstrual | A túa fase agora: menstrual
+Tu fase ahora: folicular | Your phase now: follicular | Zure fasea orain: folikularra | La teva fase ara: fol·licular | A túa fase agora: folicular
+Tu fase ahora: ovulación | Your phase now: ovulation | Zure fasea orain: obulazioa | La teva fase ara: ovulació | A túa fase agora: ovulación
+Tu fase ahora: lútea | Your phase now: luteal | Zure fasea orain: luteala | La teva fase ara: lútia | A túa fase agora: lútea
 Qué es habitual notar | What's common to notice | Zer nabaritzea den ohikoa | Què és habitual notar | Que é habitual notar
 Qué puede ayudar | What can help | Zerk lagun dezake | Què pot ajudar | Que pode axudar
 Curvas orientativas de un ciclo típico, no medidas tuyas. Cada cuerpo es distinto. | Approximate curves for a typical cycle, not your own measurements. Every body is different. | Ziklo arrunt baten kurba orientagarriak, ez zure neurketak. Gorputz bakoitza desberdina da. | Corbes orientatives d'un cicle típic, no mesures teves. Cada cos és diferent. | Curvas orientativas dun ciclo típico, non medidas túas. Cada corpo é distinto.

@@ -56,7 +56,9 @@ nav button[aria-current=page]{background:var(--btn);color:var(--btnInk)}
 .hero{background:var(--lav2);padding-bottom:32px;border-radius:0 0 44px 44px}
 .hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
 .fig{position:relative;min-height:300px;aspect-ratio:1;max-height:480px;width:100%;margin:0 auto}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none}
+#ring.scrub{cursor:grabbing}#ring .knob{filter:drop-shadow(0 2px 6px rgba(20,10,50,.35))}
+#ring.scrub path{transition:none}
 .dinfo .when{display:block;font-size:14px;font-weight:700;color:var(--mut);margin-bottom:2px}
 .dinfo .dbig{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:24px;line-height:1.15;margin:0 0 8px}
 .dinfo .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.dinfo .tags span{border-radius:999px;padding:5px 12px;font-size:14px;font-weight:800;background:var(--lav2)}
@@ -431,14 +433,25 @@ const envIt=e=>e.it||(e.pin?ITER_PIN:ITER_TXT);
 const PADL=['','ABC','DEF','GHI','JKL','MNO','PQRS','TUV','WXYZ'];
 const DEL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="M17 9l-6 6M11 9l6 6"/></svg>';
 let activePad=null;
+/* vibración: Android usa vibrate(); en iPhone (iOS 18+) un interruptor oculto produce un toque suave */
+const HK='ilargi.hap',hapOn=()=>{try{return localStorage.getItem(HK)!=='0'}catch(e){return true}};
+const IOSH=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let hapL=null;
+function haptic(kind){if(!hapOn())return;const ms=kind==='mark'?18:kind==='err'?[40,40,40]:kind==='tick'?6:10;
+  try{if(!IOSH&&navigator.vibrate){navigator.vibrate(ms);return}}catch(e){}
+  if(!IOSH)return;try{if(!hapL){hapL=document.createElement('label');hapL.setAttribute('aria-hidden','true');hapL.style.cssText='position:fixed;left:-200px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';
+    const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;hapL.appendChild(i);document.body.appendChild(hapL)}
+    hapL.click();if(kind==='err')setTimeout(()=>hapL.click(),120)}catch(e){}}
+document.addEventListener('click',e=>{if(hapL&&hapL.contains(e.target))return;const b=e.target.closest('button,a.btn,[role=switch],.qo,input[type=checkbox],input[type=radio]');
+  if(!b||b.classList.contains('pk')||b.disabled)return;haptic('tap')},true);
 function pinPad(el,len,onDone){let v='',busy=false;
   el.innerHTML=`<div class="pdots" role="img"></div><div class="pad" role="group" aria-label="${tt('Teclado numérico')}">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" class="pk" data-k="${n}"><b>${n}</b><small aria-hidden="true">${PADL[n-1]}</small></button>`).join('')}<span></span><button type="button" class="pk" data-k="0"><b>0</b><small></small></button><button type="button" class="pk pdel" data-k="del" aria-label="${tt('Borrar')}">${DEL_SVG}</button></div>`;
   const dots=el.querySelector('.pdots');
   const draw=()=>{dots.innerHTML=Array.from({length:len},(_,i)=>`<i class="${i<v.length?'on':''}"></i>`).join('');dots.setAttribute('aria-label',v.length+' / '+len)};
   const P={el,locked:false,
-    press(k){if(busy||P.locked)return;if(k==='del')v=v.slice(0,-1);else if(/^[0-9]$/.test(k)&&v.length<len){v+=k;try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}else return;
+    press(k){if(busy||P.locked)return;if(k==='del'){v=v.slice(0,-1);haptic('tap')}else if(/^[0-9]$/.test(k)&&v.length<len){v+=k;haptic('tap')}else return;
       draw();if(v.length===len){busy=true;const c=v;setTimeout(async()=>{try{await onDone(c)}finally{busy=false}},140)}},
-    reset(shake){v='';draw();if(shake){dots.classList.remove('shake');void dots.offsetWidth;dots.classList.add('shake');try{navigator.vibrate&&navigator.vibrate([40,40,40])}catch(e){}}},
+    reset(shake){v='';draw();if(shake){dots.classList.remove('shake');void dots.offsetWidth;dots.classList.add('shake');haptic('err')}},
     lock(on){P.locked=on;el.querySelectorAll('.pk').forEach(b=>b.disabled=on)}};
   el.querySelector('.pad').onclick=e=>{const b=e.target.closest('.pk');if(b)P.press(b.dataset.k)};
   draw();activePad=P;return P}
@@ -530,11 +543,29 @@ function drawRing(){
   h+=`<g class="mfloat">${moonSVG(cx,my,mR,'rm')}</g>
   <text x="${cx}" y="${ny}" text-anchor="middle" font-size="${big}" font-family="Fredoka,Nunito,sans-serif" font-weight="600" fill="${rs?'var(--mut)':'var(--ink)'}">${cdShow}</text>
   <text x="${cx}" y="${ny+24}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--mut)">${rs?esc(fd(rs,{weekday:'short',day:'numeric',month:'short'}))+(rs>t?' · estimado':''):'día de tu ciclo'}</text>`;
+  const hint=ringHint(ringSel||ymd(t));if(hint)h+=`<text x="${cx}" y="${ny+46}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--mut)" opacity=".85">${esc(hint)}</text>`;
+  if(scrub&&rs){const i=diff(rs,A.last),am=-Math.PI/2+(i+.5)*span;h+=`<circle class="knob" cx="${cx+r*Math.cos(am)}" cy="${cy+r*Math.sin(am)}" r="${sw*1.25}" fill="var(--btn)" stroke="var(--bg)" stroke-width="3"/>`}
   ringSvg.innerHTML=h;
   mountMoon('ring',ringSvg.querySelector('[data-moon]'),phaseOf(cdShow,A.L));
 }
 const ringRO=new ResizeObserver(drawRing);ringRO.observe(ringSvg);
-ringSvg.addEventListener('click',e=>{const p=e.target.closest('[data-d]');if(p)openSheet(p.dataset.d,'day',p)});
+ringSvg.addEventListener('click',e=>{if(scrubMoved){scrubMoved=false;return}const p=e.target.closest('[data-d]');if(p){openSheet(p.dataset.d,'day',p);return}
+  if(ringSel&&A&&A.last){const W=ringSvg.clientWidth,H=ringSvg.clientHeight,b=ringSvg.getBoundingClientRect(),dx=e.clientX-b.left-W/2,dy=e.clientY-b.top-H/2;if(Math.hypot(dx,dy)<Math.min(W,H)/2-60)openSheet(ringSel,'day',ringSvg)}});
+/* deslizar por el anillo: recorre los días y vibra en cada uno */
+function ringHint(k){if(!A||!A.last)return'';const d=pd(k),t=today(),o=dayInfo(k);if(o.tags&&o.tags.length)return o.tags[0].t;
+  if(d>=t&&A.next&&d<A.next){const n=diff(A.next,d);return 'Regla en '+pl(n,'día','días')}return''}
+let scrub=null,scrubMoved=false;
+function ringIdx(e){const b=ringSvg.getBoundingClientRect(),dx=e.clientX-b.left-b.width/2,dy=e.clientY-b.top-b.height/2;
+  const N=Math.max(A.L,A.cd);let a=Math.atan2(dy,dx)+Math.PI/2;if(a<0)a+=2*Math.PI;return{i:Math.min(N-1,Math.floor(a/(2*Math.PI)*N)),dist:Math.hypot(dx,dy),R:Math.min(b.width,b.height)/2-38}}
+ringSvg.addEventListener('pointerdown',e=>{if(!S||!A||!A.last||e.button>0)return;const q=ringIdx(e);if(Math.abs(q.dist-q.R)>48)return;
+  scrub={id:e.pointerId,x:e.clientX,y:e.clientY,i:-1,on:false};scrubMoved=false;try{ringSvg.setPointerCapture(e.pointerId)}catch(_){}});
+ringSvg.addEventListener('pointermove',e=>{if(!scrub||e.pointerId!==scrub.id)return;
+  if(!scrub.on){if(Math.hypot(e.clientX-scrub.x,e.clientY-scrub.y)<8)return;scrub.on=true;scrubMoved=true;ringSvg.classList.add('scrub')}
+  e.preventDefault();const q=ringIdx(e);if(q.i===scrub.i)return;scrub.i=q.i;
+  const k=ymd(add(A.last,q.i)),T=ymd(today());ringSel=k===T?null:k;
+  haptic(k===T||A.predP.has(k)&&!A.predP.has(ymd(add(A.last,q.i-1)))||A.ovs.has(k)?'mark':'tick');drawRing()});
+const endScrub=e=>{if(!scrub||e.pointerId!==scrub.id)return;const was=scrub.on;scrub=null;ringSvg.classList.remove('scrub');if(was)drawRing()};
+ringSvg.addEventListener('pointerup',endScrub);ringSvg.addEventListener('pointercancel',endScrub);
 /* ---------- qué pasa un día cualquiera ---------- */
 function dayInfo(k){
   const d=pd(k),t=today(),T=ymd(t),L=S.logs[k]||{},anti=has('anti'),emb=has('emb'),o={tags:[],lines:[],fine:[]};
@@ -664,11 +695,11 @@ document.addEventListener('keydown',e=>{if(SH.hidden)return;if(e.key==='Escape')
 (()=>{let y0=null,dy=0;const g=$('grab');
   g.addEventListener('pointerdown',e=>{y0=e.clientY;dy=0;SB.style.transition='none';g.setPointerCapture(e.pointerId)});
   g.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);SB.style.transform=`translateY(${dy}px)`});
-  const up=()=>{if(y0==null)return;y0=null;SB.style.transition='';if(dy>90)closeSheet();else SB.style.transform=''};
+  const up=()=>{if(y0==null)return;y0=null;SB.style.transition='';if(dy>90){haptic('tap');closeSheet()}else SB.style.transform=''};
   g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);
   let sx=null,sy=0;const bd=SC;
   bd.addEventListener('touchstart',e=>{if(e.target.closest('input,textarea,select,.chips,.seg')){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-  bd.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dyy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dyy)*1.5)stepSheet(dx<0?1:-1)},{passive:true});
+  bd.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dyy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dyy)*1.5){haptic('tick');stepSheet(dx<0?1:-1)}},{passive:true});
 })();
 function legendHTML(){
   let h='<span><i style="background:var(--peach)"></i>Regla</span><span><i style="background:var(--peach2)"></i>Regla prevista</span>';
@@ -991,7 +1022,7 @@ function modCards(list){return MODS.map(m=>{const on=list.includes(m.id),block=(
 function secCards(list){return SECS.map(m=>{const on=list.includes(m.id);return `<button class="mcard ${on?'on':''}" data-s="${m.id}" role="switch" aria-checked="${on}"><span class="sw"></span><span><b>${m.name}</b><small>${m.desc}</small></span></button>`}).join('')}
 function toggleIn(list,id){const i=list.indexOf(id);i<0?list.push(id):list.splice(i,1)}
 let delArm=0;
-const APPV='11';
+const APPV='12';
 function fbLink(kind){const ua=navigator.userAgent,dev=(standalone()?'app':'web')+' · '+(isIOS()?'iOS':/Android/.test(ua)?'Android':tt('ordenador'));
   const body=(kind==='idea'?tt('Mi idea:')+'\n\n\n':tt('Qué pasó:')+'\n\n\n'+tt('Qué esperabas que pasara:')+'\n\n\n')+'—\n'+tt('No hace falta que nos cuentes datos de salud.')+'\n'+`ilargi ${APPV} · ${window.I18N?I18N.lang:'es'} · ${dev}`;
   return 'mailto:ilargiapp@proton.me?subject='+encodeURIComponent(tt(kind==='idea'?'ilargi: una idea':'ilargi: algo no va'))+'&body='+encodeURIComponent(body)}
@@ -1003,6 +1034,7 @@ function renderSettings(){
   <div class="cols">
   ${installHTML()}
   <div class="panel"><h3>Idioma</h3><p class="note" style="margin:4px 0 12px">La app se recargará en el idioma que elijas.</p>${langRow()}</div>
+  <div class="panel"><h3>Vibración</h3><div class="mods" style="margin-top:8px"><button class="mcard ${hapOn()?'on':''}" id="hapT" role="switch" aria-checked="${hapOn()}"><span class="sw"></span><span><b>Vibrar al tocar</b><small>Un toque suave al pulsar botones y al deslizar por el anillo.</small></span></button></div></div>
   <div class="panel"><h3>Tu ilargi</h3><p class="note" style="margin:4px 0 12px">Repite el test si tu situación cambia: ilargi se reorganiza y conserva todo lo que has anotado.</p>
   <div class="row"><div><label class="lab" for="sName">Cómo te llamo</label><input type="text" id="sName" maxlength="30" value="${esc(P.name||'')}"></div><button class="btn" id="redo">${own?'Repetir el test':'Hacer el test'}</button></div></div>
   <div class="panel"><h3>Módulos</h3><p class="note" style="margin:4px 0 12px">“Evitar embarazo” y “Buscar embarazo” no se combinan.</p><div class="mods" id="setMods">${modCards(P.modules)}</div>
@@ -1030,6 +1062,7 @@ function renderSettings(){
   $('sPer').onchange=e=>{const v=+e.target.value;if(v>=1&&v<=12){P.periodLen=v;save()}};
   if(own)$('chg').onclick=()=>{const box=$('chgPad');if(box.innerHTML){box.innerHTML='';$('chg').textContent=tt('Cambiar código');return}$('chg').textContent=tt('Cancelar');$('secMsg').textContent='';
     pinSetup(box,async(c,len)=>{$('secMsg').textContent=tt('Cifrando…');await newKey(c,len);await persist();box.innerHTML='';$('chg').textContent=tt('Cambiar código');$('secMsg').textContent=tt('Código cambiado. Tus datos se han vuelto a cifrar.')},PIN||6)};
+  $('hapT').onclick=()=>{const on=!hapOn();try{localStorage.setItem(HK,on?'1':'0')}catch(e){}const b=$('hapT');b.classList.toggle('on',on);b.setAttribute('aria-checked',on);if(on)haptic('mark')};
   $('bk').onclick=async()=>{clearTimeout(saveT);await persist();copy(localStorage.getItem(K2)||'',$('setMsg'))};
   $('del').onclick=()=>{if(Date.now()-delArm<5000){wipe();delArm=0;go('hoy')}else{delArm=Date.now();$('del').textContent='Pulsa otra vez para confirmar'}};
   $('restB').onclick=async()=>{const msg=$('setMsg'),code=$('restC').value;let o;try{o=JSON.parse($('rest').value)}catch(e){msg.textContent='Ese texto no es una copia válida.';return}

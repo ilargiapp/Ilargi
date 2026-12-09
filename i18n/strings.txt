@@ -701,3 +701,18 @@ Qué esperabas que pasara: | What you expected to happen: | Zer espero zenuen: |
 No hace falta que nos cuentes datos de salud. | No need to share any health data with us. | Ez da beharrezkoa osasun-daturik kontatzea. | No cal que ens expliquis dades de salut. | Non fai falta que nos contes datos de saúde.
 ilargi: una idea | ilargi: an idea | ilargi: ideia bat | ilargi: una idea | ilargi: unha idea
 ilargi: algo no va | ilargi: something's not working | ilargi: zerbait ez dabil | ilargi: alguna cosa no va | ilargi: algo non vai
+
+## Código con teclado numérico
+Elige tu código | Choose your code | Aukeratu zure kodea | Tria el teu codi | Escolle o teu código
+Repite tu código | Repeat your code | Errepikatu zure kodea | Repeteix el teu codi | Repite o teu código
+No coinciden. Vuelve a empezar. | They don't match. Start again. | Ez datoz bat. Hasi berriro. | No coincideixen. Torna a començar. | Non coinciden. Volve empezar.
+Código elegido. | Code chosen. | Kodea aukeratuta. | Codi triat. | Código escollido.
+Elige tu código y repítelo. | Choose your code and repeat it. | Aukeratu zure kodea eta errepikatu. | Tria el teu codi i repeteix-lo. | Escolle o teu código e repíteo.
+4 dígitos | 4 digits | 4 digitu | 4 dígits | 4 díxitos
+6 dígitos | 6 digits | 6 digitu | 6 dígits | 6 díxitos
+Longitud del código | Code length | Kodearen luzera | Longitud del codi | Lonxitude do código
+Teclado numérico | Number pad | Zenbaki-teklatua | Teclat numèric | Teclado numérico
+Puedes usar el mismo que para desbloquear tu móvil. | You can use the same one you use to unlock your phone. | Mugikorra desblokeatzeko erabiltzen duzun bera erabil dezakezu. | Pots fer servir el mateix que per desbloquejar el mòbil. | Podes usar o mesmo que para desbloquear o teu móbil.
+Demasiados intentos. Espera {0} s. | Too many attempts. Wait {0} s. | Saiakera gehiegi. Itxaron {0} s. | Massa intents. Espera {0} s. | Demasiados intentos. Agarda {0} s.
+Borrar | Delete | Ezabatu | Esborra | Borrar
+Cancelar | Cancel | Utzi | Cancel·la | Cancelar

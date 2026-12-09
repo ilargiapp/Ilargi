@@ -71,7 +71,7 @@ h1{font-size:clamp(32px,6vw,46px);margin:28px 0 10px}
 
 <h2 id="cifrado">2. Cómo se protegen</h2>
 <ul>
-  <li>Al empezar eliges un <b>código</b>. A partir de él, tu dispositivo genera una clave con PBKDF2 (SHA-256, 310.000 iteraciones y una sal aleatoria).</li>
+  <li>Al empezar eliges un <b>código</b> de 4 o 6 cifras. A partir de él, tu dispositivo genera una clave con PBKDF2 (SHA-256, 1.000.000 de iteraciones y una sal aleatoria).</li>
   <li>Con esa clave, tus datos se cifran con <b>AES-256-GCM</b> antes de guardarse, con un vector aleatorio nuevo cada vez.</li>
   <li><b>Tu código no se guarda en ninguna parte.</b> Por eso nadie puede leer tus datos sin él, tampoco nosotras. Y por eso mismo, si lo olvidas, no hay forma de recuperarlos.</li>
   <li>La <b>copia de seguridad</b> que puedes hacer desde Ajustes también sale cifrada. Tú decides dónde guardarla.</li>

@@ -310,6 +310,15 @@ pre{white-space:pre-wrap;background:var(--lav2);border-radius:20px;padding:16px;
 .hist .tr i.p{background:var(--peach)}
 .hist .tr u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.5}
 .chips .addtag{border-style:dashed;background:transparent}.chips .taginp{width:12em;min-height:44px;border-radius:999px;padding:8px 14px}
+
+.view.sl{animation:vsl .28s cubic-bezier(.2,.8,.2,1)}.view.sr{animation:vsr .28s cubic-bezier(.2,.8,.2,1)}
+#cal.sl{animation:vsl .25s cubic-bezier(.2,.8,.2,1)}#cal.sr{animation:vsr .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes vsl{from{transform:translateX(28px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes vsr{from{transform:translateX(-28px);opacity:.3}to{transform:none;opacity:1}}
+.burst{position:fixed;left:50%;top:42%;width:0;height:0;pointer-events:none;z-index:99}
+.burst i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50% 50% 50% 0;background:var(--peach);transform:rotate(-45deg);animation:bpop .9s cubic-bezier(.2,.7,.3,1) forwards;animation-delay:var(--dl)}
+@keyframes bpop{0%{transform:translate(0,0) rotate(-45deg) scale(.2);opacity:0}25%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(-45deg) scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.view.sl,.view.sr,#cal.sl,#cal.sr{animation:none}}
 </style>
 </head>
 <body>
@@ -899,6 +908,24 @@ function renderMDates(){const box=$('mDates');if(!box)return;const P=S.profile,m
   <p class="note" id="mNext" style="margin:8px 0 0"></p>`;
   const upd=()=>{const n=methodNext();$('mNext').textContent=n?tt(n.h)+': '+n.v+' · '+n.p:''};upd();
   $('mD').onchange=e=>{P.mdate=e.target.value||undefined;save();upd()};if($('mDur'))$('mDur').onchange=e=>{P.mdur=+e.target.value;save();upd()}}
+
+/* ---------- sensación de app: deslizar entre pestañas y meses, celebración suave al anotar la regla ---------- */
+function slide(el,dir){if(!el||reduceMotion())return;el.classList.remove('sl','sr');void el.offsetWidth;el.classList.add(dir>0?'sl':'sr');setTimeout(()=>el.classList.remove('sl','sr'),320)}
+let lastPt=null;document.addEventListener('pointerdown',e=>{lastPt=[e.clientX,e.clientY]},true);
+function celebrate(){haptic('mark');if(reduceMotion())return;const b=document.createElement('div');b.className='burst';b.setAttribute('aria-hidden','true');if(lastPt){b.style.left=lastPt[0]+'px';b.style.top=lastPt[1]+'px'}
+  for(let i=0;i<9;i++){const a=-Math.PI/2+(i-4)*.32,r=90+((i*37)%40);b.innerHTML+=`<i style="--x:${(Math.cos(a)*r).toFixed(0)}px;--y:${(Math.sin(a)*r).toFixed(0)}px;--dl:${i*25}ms"></i>`}
+  document.body.appendChild(b);setTimeout(()=>b.remove(),1300)}
+(()=>{let sx=null,sy=0,t0=0,cal=false;const M=document.querySelector('main');
+  M.addEventListener('touchstart',e=>{sx=null;if(e.touches.length!==1||!S||!SH.hidden)return;const tg=e.target,x=e.touches[0].clientX;
+    if(x<24||x>innerWidth-24||tg.closest('#ring,.hchart,.bbt svg,.pch,.pcols,input,textarea,select,.chips,.seg,.plen,.pad,.mods,[data-noswipe]'))return;
+    sx=x;sy=e.touches[0].clientY;t0=Date.now();cal=!!tg.closest('#cal')},{passive:true});
+  M.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
+    if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8||Date.now()-t0>700)return;
+    if(cal){$(dx<0?'nextM':'prevM').click();haptic('tick');slide($('cal'),dx<0?1:-1);return}
+    const j=VIEWS.indexOf(view)+(dx<0?1:-1);if(j<0||j>=VIEWS.length)return;haptic('tick');go(VIEWS[j]);slide($('v-'+VIEWS[j]),dx<0?1:-1);scrollTo(0,0)},{passive:true})})();
+let logOnce=false;
+function shortcut(){if(logOnce||!S||S.profile.sample)return;const q=new URLSearchParams(location.search);if(!q.has('log'))return;logOnce=true;
+  try{history.replaceState(null,'',location.pathname+'#hoy')}catch(e){}setTimeout(()=>openSheet(ymd(today()),'day'),350)}
 function dayInfoHTML(k,withWhen){const o=dayInfo(k);
   return `<div class="dinfo">${withWhen?`<span class="when">${esc(o.when)}</span>`:''}<p class="dbig">${esc(o.big)}</p>${o.tags.length?`<div class="tags">${o.tags.map(x=>`<span class="${x.c}">${esc(x.t)}</span>`).join('')}</div>`:''}${o.lines.map(x=>`<p>${x}</p>`).join('')}${o.fine.map(x=>`<p class="fine">${esc(x)}</p>`).join('')}</div>`}
 /* ---------- la luna de ilargi: sigue tu ciclo, no la del cielo ---------- */
@@ -1087,7 +1114,7 @@ function formHTML(L){
   if(secOn('meds'))h+=sec('meds','Medicación y suplementos',txt('meds','Qué has tomado hoy',L,'p. ej. hierro, ácido fólico, ibuprofeno'),L);
   return h;
 }
-function setv(k,v,quiet){const L=S.logs[sel]||(S.logs[sel]={});if(v===''||v==null||v===false||(Array.isArray(v)&&!v.length)||(k==='flow'&&!v))delete L[k];else L[k]=v;if(!Object.keys(L).length)delete S.logs[sel];save();A=analyse();if(!quiet){drawRing();renderHero()}}
+function setv(k,v,quiet){const L=S.logs[sel]||(S.logs[sel]={});if(k==='flow'&&!(L.flow>=1)&&v>=1)celebrate();if(v===''||v==null||v===false||(Array.isArray(v)&&!v.length)||(k==='flow'&&!v))delete L[k];else L[k]=v;if(!Object.keys(L).length)delete S.logs[sel];save();A=analyse();if(!quiet){drawRing();renderHero()}}
 const form=$('form');
 form.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const L=S.logs[sel]||{};
   if(b.dataset.one){const k=b.dataset.one,v=+b.dataset.v;setv(k,L[k]===v&&k!=='flow'?null:v)}
@@ -1325,7 +1352,7 @@ function modCards(list){return MODS.map(m=>{const on=list.includes(m.id),block=(
 function secCards(list){return SECS.map(m=>{const on=list.includes(m.id);return `<button class="mcard ${on?'on':''}" data-s="${m.id}" role="switch" aria-checked="${on}"><span class="sw"></span><span><b>${m.name}</b><small>${m.desc}</small></span></button>`}).join('')}
 function toggleIn(list,id){const i=list.indexOf(id);i<0?list.push(id):list.splice(i,1)}
 let delArm=0;
-const APPV='22';
+const APPV='23';
 function fbLink(kind){const ua=navigator.userAgent,dev=(standalone()?'app':'web')+' · '+(isIOS()?'iOS':/Android/.test(ua)?'Android':tt('ordenador'));
   const body=(kind==='idea'?tt('Mi idea:')+'\n\n\n':tt('Qué pasó:')+'\n\n\n'+tt('Qué esperabas que pasara:')+'\n\n\n')+'—\n'+tt('No hace falta que nos cuentes datos de salud.')+'\n'+`ilargi ${APPV} · ${window.I18N?I18N.lang:'es'} · ${dev}`;
   return 'mailto:ilargiapp@proton.me?subject='+encodeURIComponent(tt(kind==='idea'?'ilargi: una idea':'ilargi: algo no va'))+'&body='+encodeURIComponent(body)}
@@ -1498,7 +1525,8 @@ const VIEWS=['hoy','calendario','informe','ajustes'];
 function go(v,keep){if(!S)return;view=VIEWS.includes(v)?v:'hoy';VIEWS.forEach(x=>$('v-'+x).hidden=x!==view);
   document.querySelectorAll('#nav button').forEach(b=>{if(b.dataset.v===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   $('sample').hidden=!S.profile.sample;$('lockBtn').hidden=!!S.profile.sample||!CK;
-  if(location.hash.slice(1)!==view)try{history.replaceState(null,'','#'+view)}catch(e){}
+  if(location.hash.slice(1)!==view)try{history.replaceState(null,'',location.search+'#'+view)}catch(e){}
+  shortcut();
   if(view==='hoy'){if(pd(sel)>today())sel=ymd(today());renderToday()}else if(view==='calendario'){month=pd(sel);month.setDate(1);renderCal()}else if(view==='informe')renderReport();else renderSettings();
   window.scrollTo(0,0)}
 $('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};

@@ -285,6 +285,16 @@ pre{white-space:pre-wrap;background:var(--lav2);border-radius:20px;padding:16px;
 @media(max-width:900px){.hgrid,.calwrap{grid-template-columns:minmax(0,1fr)}.hgrid{gap:12px}}
 @media(max-width:600px){h1{font-size:30px}.pill .pl{display:none}nav{position:fixed;bottom:0;left:0;right:0;margin:0;background:var(--paper);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around;z-index:5;border-top:1px solid var(--line)}nav button{flex:1;padding:8px 2px;font-size:15px}body{padding-bottom:76px}.fig{min-height:280px}.hero{border-radius:0 0 32px 32px}.scale{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.phase{background:var(--lav2);border-radius:32px;padding:22px 20px 18px;margin-top:8px}
+.phase h2{margin:0}.phase .psub{margin:4px 0 14px;color:var(--mut);font-weight:700}
+.hchart{width:100%;height:auto;display:block;margin:4px 0 6px;overflow:visible}
+.hleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 14px;font-size:14px;font-weight:700;color:var(--mut)}
+.hleg i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--c)}
+.phcols{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.phcols h3{font-size:17px;margin:0 0 6px}.phcols ul{margin:0;padding-left:1.1em}.phcols li{margin:0 0 4px}
+.phase .fine{font-size:13px;color:var(--mut);margin:12px 0 0}
+.hE{--c:light-dark(#d9577f,#e0789a)}.hP{--c:light-dark(#7a5ae0,#9a82f5)}.hL{--c:light-dark(#2f9e74,#45b585)}.hF{--c:light-dark(#b57a0c,#c99030)}
 </style>
 </head>
 <body>
@@ -306,6 +316,7 @@ pre{white-space:pre-wrap;background:var(--lav2);border-radius:20px;padding:16px;
         <button class="big" id="checkBtn">Contarle algo a ilargi</button><button class="big2" id="fullBtn">Ver todo lo de hoy</button></div>
     </div></div>
     <div class="wrap">
+      <div class="sec phase" id="phaseSec" hidden></div>
       <div class="sec"><h2>Para ti hoy</h2><div class="fy" id="fy"></div></div>
     </div>
   </section>
@@ -546,6 +557,7 @@ function drawRing(){
   if(scrub&&rs){const i=diff(rs,A.last),am=-Math.PI/2+(i+.5)*span;h+=`<circle class="knob" cx="${cx+r*Math.cos(am)}" cy="${cy+r*Math.sin(am)}" r="${sw*1.25}" fill="var(--btn)" stroke="var(--bg)" stroke-width="3"/>`}
   ringSvg.innerHTML=h;
   mountMoon('ring',ringSvg.querySelector('[data-moon]'),phaseOf(cdShow,A.L),!!(scrub&&scrub.on));
+  if(phaseShown!==(ringSel||'')+'|'+A.cd)renderPhase();
 }
 const ringRO=new ResizeObserver(drawRing);ringRO.observe(ringSvg);
 ringSvg.addEventListener('click',e=>{if(scrubMoved){scrubMoved=false;return}const p=e.target.closest('[data-d]');if(p){openSheet(p.dataset.d,'day',p);return}
@@ -596,7 +608,7 @@ function dayInfo(k){
     if(flow===0&&!predP&&ph==='m'&&!future)ph=cd<ovd?'f':'l';
     if(emb){const fk=A.fert.has(k)||(cd>=ovd-5&&cd<=ovd+1);if(cd===ovd)o.tags.push({c:'o',t:'Ovulación (estimada)'});else if(fk)o.tags.push({c:'m',t:'Días fértiles (estimados)'})}
     const PH={m:['Fase menstrual','Es normal tener menos energía; el calor y el descanso suelen ayudar.'],f:['Fase folicular','Muchas personas notan más energía y mejor ánimo estos días.'],o:['Alrededor de la ovulación','Puede notarse más flujo, transparente y elástico.'],l:['Fase lútea','Hacia el final es habitual notar hinchazón, sensibilidad o cambios de ánimo.']};
-    o.tags.push({c:'',t:PH[ph][0]+(future||ph!=='m'?' (estimada)':'')});o.lines.push(PH[ph][1]);
+    o.tags.push({c:'',t:PH[ph][0]+(future||ph!=='m'?' (estimada)':'')});o.lines.push(PH[ph][1]);o.ph=ph;
   }
   /* cuenta atrás hasta la siguiente regla, vista desde ese día */
   if(flow<1&&!predP&&!(A.late>0&&future)){
@@ -608,6 +620,52 @@ function dayInfo(k){
   if(anti)o.fine.push('Con tu método no se muestran fases ni días fértiles: ilargi no calcula días sin riesgo de embarazo.');
   o.cd=cd;o.len=len;return o;
 }
+
+/* ---------- la fase, explicada (curvas orientativas de un ciclo típico) ---------- */
+const PHX={
+ m:{t:'Fase menstrual',b:'El útero se desprende de su capa interna. Los estrógenos y la progesterona están en su punto más bajo.',
+    n:['Menos energía o más cansancio','Dolor o calambres en la tripa o la zona lumbar','Ganas de bajar el ritmo'],
+    h:['Calor en la tripa o la espalda','Movimiento suave, como caminar o estirar','Dormir bien y beber agua','Si el dolor no te deja hacer vida normal, coméntalo con tu médico: no es algo que haya que aguantar.']},
+ f:{t:'Fase folicular',b:'Tras la regla, la FSH hace madurar los folículos del ovario. Los estrógenos suben poco a poco y la capa del útero vuelve a crecer.',
+    n:['Más energía y ganas de hacer cosas','Mejor ánimo y concentración','La piel suele estar mejor'],
+    h:['Buen momento para empezar planes o ejercicio más intenso','Aprovecha la energía sin dejar de descansar']},
+ o:{t:'Alrededor de la ovulación',b:'Los estrógenos llegan a su máximo y provocan un pico de LH. Entre 24 y 36 horas después, el ovario libera un óvulo.',
+    n:['Flujo más abundante, transparente y elástico','A veces, una punzada a un lado de la tripa','Más deseo sexual'],
+    h:['Si buscas embarazo, son los días con más probabilidad','Si no, usa tu método anticonceptivo: son los días más fértiles']},
+ l:{t:'Fase lútea',b:'El folículo vacío produce progesterona, que prepara el útero. Si no hay embarazo, la progesterona y los estrógenos bajan al final y llega la regla.',
+    n:['Hinchazón o pecho sensible','Cambios de ánimo o más irritabilidad hacia el final','Antojos o más hambre','Peor sueño los últimos días'],
+    h:['Comer a horas regulares y algo más de fibra','Menos sal y cafeína si notas hinchazón','Si el ánimo baja mucho cada mes, coméntalo con tu médico.']}};
+const PHT={m:'Estás en la fase menstrual',f:'Estás en la fase folicular',o:'Estás alrededor de la ovulación',l:'Estás en la fase lútea'};
+let phaseShown='';
+function hormoneSVG(L,cd,mark){
+  L=Math.max(21,Math.min(45,L||28));const ov=L-13.5,W=340,H=150,top=24,bot=112,pad=6,xs=d=>pad+(d-1)/(L-1)*(W-2*pad),ys=v=>bot-(bot-top)*Math.min(1,v);
+  const g=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s));
+  const F={hE:x=>.12+.8*g(x,ov-1,ov*.2)+.38*g(x,ov+7,3.4),hP:x=>.05+.85*g(x,ov+7,3.2),hL:x=>.06+.88*g(x,ov-.5,.85),hF:x=>.18+.2*g(x,2,3)+.3*g(x,ov-.5,1)};
+  const nm={hE:'Estrógeno',hP:'Progesterona',hL:'LH',hF:'FSH'};
+  const plen=Math.min(7,(A&&A.plen)||5),bands=[[1,plen+.5,'var(--peach2)','Regla'],[plen+.5,ov-1.5,'var(--lav3)','Folicular'],[ov-1.5,ov+1.5,'var(--mint2)','Ovulación'],[ov+1.5,L,'var(--lav3)','Lútea']];
+  let s=`<svg class="hchart" viewBox="0 0 ${W} ${H+18}" role="img" aria-label="${tt('Cómo cambian las hormonas a lo largo de un ciclo típico')}">`;
+  bands.forEach(([a,b,c,l])=>{const x0=xs(Math.max(1,a)),x1=xs(Math.min(L,b));s+=`<rect x="${x0+1}" y="${bot+6}" width="${Math.max(2,x1-x0-2)}" height="8" rx="4" fill="${c}"/><text x="${(x0+x1)/2}" y="${bot+30}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--mut)">${tt(l)}</text>`});
+  s+=`<line x1="${pad}" x2="${W-pad}" y1="${bot}" y2="${bot}" stroke="var(--line)" stroke-width="1"/>`;
+  for(const k in F){let d='';for(let x=1;x<=L;x+=.25)d+=(d?'L':'M')+xs(x).toFixed(1)+' '+ys(F[k](x)).toFixed(1);s+=`<path class="${k}" d="${d}" fill="none" stroke="var(--c)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`}
+  const lab=[['hE',ov-5.5,-8],['hP',ov+7,-8],['hL',ov+.9,-6],['hF',2.6,-8]];
+  lab.forEach(([k,x,dy])=>{s+=`<text x="${xs(x)}" y="${ys(F[k](x))+dy}" text-anchor="${k==='hL'?'start':'middle'}" font-size="11" font-weight="800" fill="var(--ink)">${tt(nm[k])}</text>`});
+  if(cd){const c=Math.min(L,Math.max(1,cd)),x=xs(c);s+=`<line x1="${x}" x2="${x}" y1="${top-8}" y2="${bot+4}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="${x}" cy="${bot}" r="5" fill="var(--btn)" stroke="var(--lav2)" stroke-width="2"/><text x="${x}" y="${top-11}" text-anchor="${c<4?'start':c>L-3?'end':'middle'}" font-size="11" font-weight="800" fill="var(--ink)">${esc(mark||'')}</text>`}
+  return s+'</svg>'}
+function renderPhase(){const el=$('phaseSec');if(!el||!S||!A)return;
+  const k=ringSel||ymd(today());phaseShown=(ringSel||'')+'|'+A.cd;
+  if(!A.last||has('anti')){el.hidden=true;return}
+  const o=dayInfo(k);if(!o.ph||!o.cd){el.hidden=true;return}
+  const P=PHX[o.ph],sel=!!ringSel,d=pd(k);
+  const title=sel?P.t:PHT[o.ph];
+  const sub=sel?tt('Día {0}').replace('{0}',o.cd)+' · '+fd(d,{weekday:'long',day:'numeric',month:'long'}):tt('Día {0} de tu ciclo').replace('{0}',o.cd);
+  const note=has('sop')?'Con SOP la ovulación puede no darse todos los ciclos, así que tus fases pueden no seguir este dibujo.':has('peri')?'En la perimenopausia los ciclos cambian y las hormonas suben y bajan de forma menos regular.':'';
+  el.innerHTML=`<h2>${esc(tt(title))}</h2><p class="psub">${esc(sub)}${o.ph!=='m'||d>today()?' · '+esc(tt('estimado')):''}</p>
+  ${hormoneSVG(o.len||A.L,o.cd,sel?tt('Día {0}').replace('{0}',o.cd):tt('Hoy'))}
+  <div class="hleg">${['hE','hP','hL','hF'].map(c=>`<span class="${c}"><i></i>${tt({hE:'Estrógeno',hP:'Progesterona',hL:'LH',hF:'FSH'}[c])}</span>`).join('')}</div>
+  <p>${esc(tt(P.b))}</p>
+  <div class="phcols"><div><h3>${tt('Qué es habitual notar')}</h3><ul>${P.n.map(x=>`<li>${esc(tt(x))}</li>`).join('')}</ul></div><div><h3>${tt('Qué puede ayudar')}</h3><ul>${P.h.map(x=>`<li>${esc(tt(x))}</li>`).join('')}</ul></div></div>
+  ${note?`<p class="fine">${esc(tt(note))}</p>`:''}<p class="fine">${tt('Curvas orientativas de un ciclo típico, no medidas tuyas. Cada cuerpo es distinto.')}</p>`;
+  el.hidden=false}
 function dayInfoHTML(k,withWhen){const o=dayInfo(k);
   return `<div class="dinfo">${withWhen?`<span class="when">${esc(o.when)}</span>`:''}<p class="dbig">${esc(o.big)}</p>${o.tags.length?`<div class="tags">${o.tags.map(x=>`<span class="${x.c}">${esc(x.t)}</span>`).join('')}</div>`:''}${o.lines.map(x=>`<p>${x}</p>`).join('')}${o.fine.map(x=>`<p class="fine">${esc(x)}</p>`).join('')}</div>`}
 /* ---------- la luna de ilargi: sigue tu ciclo, no la del cielo ---------- */
@@ -801,7 +859,7 @@ form.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.sec)
 form.addEventListener('input',e=>{const el=e.target;
   if(el.dataset.num){const v=el.value===''?null:+el.value;setv(el.dataset.num,v);if(el.dataset.num==='dolor')$('o-dolor').textContent=v+' / 10'}
   else if(el.dataset.txt)setv(el.dataset.txt,el.value.trim()?el.value:null)});
-function renderToday(){A=analyse();drawRing();renderHero()}
+function renderToday(){A=analyse();drawRing();renderHero();renderPhase()}
 $('fullBtn').onclick=e=>openSheet(ymd(today()),'log',e.currentTarget);
 
 /* ---------- registro rápido ---------- */
@@ -1021,7 +1079,7 @@ function modCards(list){return MODS.map(m=>{const on=list.includes(m.id),block=(
 function secCards(list){return SECS.map(m=>{const on=list.includes(m.id);return `<button class="mcard ${on?'on':''}" data-s="${m.id}" role="switch" aria-checked="${on}"><span class="sw"></span><span><b>${m.name}</b><small>${m.desc}</small></span></button>`}).join('')}
 function toggleIn(list,id){const i=list.indexOf(id);i<0?list.push(id):list.splice(i,1)}
 let delArm=0;
-const APPV='13';
+const APPV='14';
 function fbLink(kind){const ua=navigator.userAgent,dev=(standalone()?'app':'web')+' · '+(isIOS()?'iOS':/Android/.test(ua)?'Android':tt('ordenador'));
   const body=(kind==='idea'?tt('Mi idea:')+'\n\n\n':tt('Qué pasó:')+'\n\n\n'+tt('Qué esperabas que pasara:')+'\n\n\n')+'—\n'+tt('No hace falta que nos cuentes datos de salud.')+'\n'+`ilargi ${APPV} · ${window.I18N?I18N.lang:'es'} · ${dev}`;
   return 'mailto:ilargiapp@proton.me?subject='+encodeURIComponent(tt(kind==='idea'?'ilargi: una idea':'ilargi: algo no va'))+'&body='+encodeURIComponent(body)}

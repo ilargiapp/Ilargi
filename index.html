@@ -698,6 +698,7 @@ function calPanelHTML(){const P=S.profile,pill=has('anti')&&P.method==='Píldora
   <div class="mods">
    <button class="mcard ${c.per!==false?'on':''}" data-cal="per" role="switch" aria-checked="${c.per!==false}"><span class="sw"></span><span><b>Regla prevista</b><small>Un aviso dos días antes, para tus próximas seis reglas.</small></span></button>
    ${pill?`<button class="mcard ${c.pill!==false?'on':''}" data-cal="pill" role="switch" aria-checked="${c.pill!==false}"><span class="sw"></span><span><b>Tomar la pastilla</b><small>Cada día a la hora que elijas, durante un año.</small></span></button>`:''}
+   ${has('anti')&&methodEvents(400).filter(m=>!m.past).length?`<button class="mcard ${c.meth!==false?'on':''}" data-cal="meth" role="switch" aria-checked="${c.meth!==false}"><span class="sw"></span><span><b>${tt('Fechas de tu método')}</b><small>${tt('Cambios de parche o anillo, inyecciones y cuándo caduca tu DIU o implante.')}</small></span></button>`:''}
    <button class="mcard ${c.disc!==false?'on':''}" data-cal="disc" role="switch" aria-checked="${c.disc!==false}"><span class="sw"></span><span><b>Títulos discretos</b><small>En el calendario solo pondrá «🌙 ilargi», sin hablar de la regla.</small></span></button>
   </div>
   ${pill?`<div style="margin:12px 0 0"><label class="lab" for="icsT">Hora de la pastilla</label><input type="time" id="icsT" value="${c.time||'21:00'}" style="width:8em"></div>`:''}
@@ -713,9 +714,10 @@ function icsText(){const P=S.profile,c=P.cal||{},disc=c.disc!==false,pill=has('a
   if(pill){const [hh,mm]=(($('icsT')&&$('icsT').value)||c.time||'21:00').split(':'),t=today(),st=f(t)+'T'+hh.padStart(2,'0')+mm.padStart(2,'0')+'00';
     const e2=new Date(t);e2.setHours(+hh,+mm+5);const en=f(e2)+'T'+String(e2.getHours()).padStart(2,'0')+String(e2.getMinutes()).padStart(2,'0')+'00';
     ev('pill-'+f(t),['DTSTART:'+st,'DTEND:'+en,'RRULE:FREQ=DAILY;COUNT=365','SUMMARY:'+(disc?'🌙 ilargi':tt('Tomar la pastilla')),'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+(disc?'🌙 ilargi':tt('Tomar la pastilla')),'TRIGGER:PT0M','END:VALARM'])}
+  if(has('anti')&&c.meth!==false){const ms=methodEvents(400).filter(m=>!m.past);ms.forEach(m=>ev('m-'+f(m.d)+'-'+m.id,['DTSTART;VALUE=DATE:'+f(m.d),'DTEND;VALUE=DATE:'+f(add(m.d,1)),'SUMMARY:'+(disc?'🌙 ilargi':tt(m.t)),'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+(disc?'🌙 ilargi':tt(m.t)),'TRIGGER:'+(m.pre||'-PT15H'),'END:VALARM']))}
   L.push('END:VCALENDAR');return L.join('\r\n')+'\r\n'}
 async function downloadICS(){const P=S.profile;P.cal=P.cal||{};if($('icsT'))P.cal.time=$('icsT').value;save();
-  const c=P.cal;if(c.per===false&&!(has('anti')&&P.method==='Píldora'&&c.pill!==false)){$('icsMsg').textContent=tt('Activa al menos un aviso.');return}
+  const c=P.cal;if(c.per===false&&!(has('anti')&&P.method==='Píldora'&&c.pill!==false)&&!(has('anti')&&c.meth!==false&&methodEvents(400).length)){$('icsMsg').textContent=tt('Activa al menos un aviso.');return}
   const txt=icsText(),file=new File([txt],'ilargi.ics',{type:'text/calendar'});
   try{if(standalone()&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e&&e.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='ilargi.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
@@ -876,6 +878,27 @@ function histHTML(){if(!A||!A.st||!A.st.length||A.mode)return'';const st=A.st.fi
       <span class="tr" aria-hidden="true"><i style="width:${len/mx*100}%"></i><i class="p" style="width:${pl_/mx*100}%"></i>${avg?`<u style="left:${avg/mx*100}%"></u>`:''}</span></li>`)}
   if(!rows.length)return'';const lens=A.cycles.map(c=>c.len);
   return `<div class="panel" style="margin-top:20px"><h3>${tt('Historial de ciclos')}</h3>${lens.length>1?`<p class="note" style="margin:4px 0 0">${esc(tt('El más corto, {0} días; el más largo, {1}. La rayita marca tu media.').replace('{0}',Math.min(...lens)).replace('{1}',Math.max(...lens)))}</p>`:''}<ul class="hist">${rows.join('')}</ul></div>`}
+
+/* ---------- fechas del anticonceptivo ---------- */
+const MDUR={'DIU hormonal':[[3,'3 años (p. ej. Jaydess)'],[5,'5 años (p. ej. Kyleena)'],[8,'8 años (p. ej. Mirena)']],'DIU de cobre':[[5,'5 años'],[10,'10 años']],'Implante':[[3,'3 años'],[5,'5 años, si te lo han indicado']]};
+const MLAB={'DIU hormonal':'Fecha de colocación','DIU de cobre':'Fecha de colocación','Implante':'Fecha de colocación','Inyección':'Fecha de la última inyección','Parche':'Día en que pusiste el primer parche de este ciclo','Anillo':'Día en que te pusiste el anillo'};
+function methodEvents(days){const P=S.profile,m=P.method,s=P.mdate?pd(P.mdate):null,t=today(),out=[];if(!s||!has('anti'))return out;const end=add(t,days);
+  if(MDUR[m]){const yrs=P.mdur||MDUR[m][0][0],e=new Date(s);e.setFullYear(e.getFullYear()+yrs);out.push({d:e,id:'exp',t:m==='Implante'?'Cambiar el implante':'Cambiar el DIU',pre:'-P30D',past:e<t})}
+  else if(m==='Inyección'){let d=add(s,84);while(d<t)d=add(d,84);for(;d<=end;d=add(d,84))out.push({d,id:'iny',t:'Toca la inyección',pre:'-P3D'})}
+  else if(m==='Parche'||m==='Anillo'){let c=new Date(s);while(add(c,28)<=t)c=add(c,28);for(;c<=end;c=add(c,28)){
+      const ev=m==='Parche'?[[0,'Pon un parche nuevo'],[7,'Cambia el parche'],[14,'Cambia el parche'],[21,'Quita el parche: semana de descanso']]:[[0,'Ponte el anillo'],[21,'Quita el anillo: semana de descanso']];
+      ev.forEach(([o,tx],i)=>{const d=add(c,o);if(d>=t&&d<=end)out.push({d,id:m[0]+i,t:tx})})}}
+  return out.sort((a,b)=>a-b||a.d-b.d)}
+function methodNext(){const ev=methodEvents(4000);if(!ev.length)return null;const n=ev.sort((a,b)=>a.d-b.d)[0],dd=diff(n.d,today());
+  if(n.past)return{h:S.profile.method==='Implante'?'Tu implante ha caducado':'Tu DIU ha caducado',v:fd(n.d,{day:'numeric',month:'long',year:'numeric'}),p:tt('Pide cita para cambiarlo: puede que ya no te proteja.'),soon:true};
+  const when=dd===0?tt('Hoy'):dd===1?tt('Mañana'):dd<60?tt('En {0} días').replace('{0}',dd):dd<730?tt('En {0} meses').replace('{0}',Math.round(dd/30.4)):tt('En {0} años').replace('{0}',nf(dd/365.25,1));
+  return{h:n.t,v:fd(n.d,{weekday:dd<14?'long':undefined,day:'numeric',month:'long',year:dd>300?'numeric':undefined}),p:when,soon:dd<=(n.id==='exp'?60:2)}}
+function renderMDates(){const box=$('mDates');if(!box)return;const P=S.profile,m=P.method;if(!MLAB[m]){box.innerHTML='';return}
+  box.innerHTML=`<div class="row" style="margin-top:10px"><div><label class="lab" for="mD">${tt(MLAB[m])}</label><input type="date" id="mD" max="${ymd(today())}" value="${P.mdate||''}"></div>
+  ${MDUR[m]?`<div><label class="lab" for="mDur">${tt('Duración')}</label><select id="mDur">${MDUR[m].map(([y,l])=>`<option value="${y}" ${(P.mdur||MDUR[m][0][0])===y?'selected':''}>${tt(l)}</option>`).join('')}</select></div>`:''}</div>
+  <p class="note" id="mNext" style="margin:8px 0 0"></p>`;
+  const upd=()=>{const n=methodNext();$('mNext').textContent=n?tt(n.h)+': '+n.v+' · '+n.p:''};upd();
+  $('mD').onchange=e=>{P.mdate=e.target.value||undefined;save();upd()};if($('mDur'))$('mDur').onchange=e=>{P.mdur=+e.target.value;save();upd()}}
 function dayInfoHTML(k,withWhen){const o=dayInfo(k);
   return `<div class="dinfo">${withWhen?`<span class="when">${esc(o.when)}</span>`:''}<p class="dbig">${esc(o.big)}</p>${o.tags.length?`<div class="tags">${o.tags.map(x=>`<span class="${x.c}">${esc(x.t)}</span>`).join('')}</div>`:''}${o.lines.map(x=>`<p>${x}</p>`).join('')}${o.fine.map(x=>`<p class="fine">${esc(x)}</p>`).join('')}</div>`}
 /* ---------- la luna de ilargi: sigue tu ciclo, no la del cielo ---------- */
@@ -1014,6 +1037,7 @@ function renderFY(){
   if(has('sop')&&A.last)c.push(A.cd>35?`<div class="card butter"><h3>Este ciclo va largo: día ${A.cd}</h3><p>Con SOP es frecuente. Si pasan más de 3 meses sin regla, coméntalo con tu médica.</p></div>`:`<div class="card"><h3>Tus ciclos con SOP</h3><p>Como pueden variar, te muestro la próxima regla como un rango de fechas, no como un día exacto.</p></div>`);
   if(A.last)c.push(`<div class="card"><h3>Próxima regla</h3><div class="v">${A.late>0?'Con retraso':nextTxt()}</div><p>${A.cycles.length>1?'Tus ciclos duran unos '+Math.round(A.avg)+' días (± '+nf(A.sd,1)+').':'Con un par de reglas más, afino la predicción.'}</p></div>`);
   if(P.age==='<16')c.push(`<div class="card lav"><h3>Un secreto</h3><p>Los primeros años es muy normal que la regla vaya y venga sin avisar. No te preocupes si no cuadra con las fechas.</p></div>`);
+  if(has('anti')){const mn=methodNext();if(mn)c.push(`<div class="card ${mn.soon?'butter':'mint'}"><h3>${esc(tt(mn.h))}</h3><div class="v">${esc(mn.v)}</div><p>${esc(mn.p)}</p></div>`)}
   if(has('anti'))c.push(`<div class="card"><h3>Sobre tu método</h3><p>ilargi te ayuda a no olvidarte, pero no calcula días sin riesgo de embarazo.</p></div>`);
   $('fy').innerHTML=c.join('');
 }
@@ -1301,7 +1325,7 @@ function modCards(list){return MODS.map(m=>{const on=list.includes(m.id),block=(
 function secCards(list){return SECS.map(m=>{const on=list.includes(m.id);return `<button class="mcard ${on?'on':''}" data-s="${m.id}" role="switch" aria-checked="${on}"><span class="sw"></span><span><b>${m.name}</b><small>${m.desc}</small></span></button>`}).join('')}
 function toggleIn(list,id){const i=list.indexOf(id);i<0?list.push(id):list.splice(i,1)}
 let delArm=0;
-const APPV='21';
+const APPV='22';
 function fbLink(kind){const ua=navigator.userAgent,dev=(standalone()?'app':'web')+' · '+(isIOS()?'iOS':/Android/.test(ua)?'Android':tt('ordenador'));
   const body=(kind==='idea'?tt('Mi idea:')+'\n\n\n':tt('Qué pasó:')+'\n\n\n'+tt('Qué esperabas que pasara:')+'\n\n\n')+'—\n'+tt('No hace falta que nos cuentes datos de salud.')+'\n'+`ilargi ${APPV} · ${window.I18N?I18N.lang:'es'} · ${dev}`;
   return 'mailto:ilargiapp@proton.me?subject='+encodeURIComponent(tt(kind==='idea'?'ilargi: una idea':'ilargi: algo no va'))+'&body='+encodeURIComponent(body)}
@@ -1318,7 +1342,7 @@ function renderSettings(){
   <div class="panel"><h3>Tu ilargi</h3><p class="note" style="margin:4px 0 12px">Repite el test si tu situación cambia: ilargi se reorganiza y conserva todo lo que has anotado.</p>
   <div class="row"><div><label class="lab" for="sName">Cómo te llamo</label><input type="text" id="sName" maxlength="30" value="${esc(P.name||'')}"></div><button class="btn" id="redo">${own?'Repetir el test':'Hacer el test'}</button></div>${own?'<div id="pregBox" style="margin-top:16px"></div>':''}</div>
   <div class="panel"><h3>Módulos</h3><p class="note" style="margin:4px 0 12px">“Evitar embarazo” y “Buscar embarazo” no se combinan.</p><div class="mods" id="setMods">${modCards(P.modules)}</div>
-  ${has('anti')?`<div class="fld"><label for="sMeth">Método anticonceptivo</label><select id="sMeth">${METHODS.map(m=>`<option value="${m}" ${m===P.method?'selected':''}>${m}</option>`).join('')}</select></div>`:''}</div>
+  ${has('anti')?`<div class="fld"><label for="sMeth">Método anticonceptivo</label><select id="sMeth">${METHODS.map(m=>`<option value="${m}" ${m===P.method?'selected':''}>${m}</option>`).join('')}</select></div><div id="mDates"></div>`:''}</div>
   <div class="panel"><h3>Qué anotas en el registro completo</h3><div class="mods" id="setSecs" style="margin-top:12px">${secCards(P.sections)}</div>
   ${(P.tags||[]).length?`<h3 style="margin-top:18px">${tt('Tus etiquetas')}</h3><p class="note" style="margin:4px 0 8px">${tt('Toca una para quitarla de la lista. Lo que ya anotaste se queda.')}</p><div class="chips" id="tagList">${P.tags.map(t=>`<button data-tagdel="${esc(t)}" translate="no">${esc(t)} ✕</button>`).join('')}</div>`:''}</div>
   <div class="panel"><h3>Privacidad y seguridad</h3>
@@ -1339,7 +1363,7 @@ function renderSettings(){
   $('legalBtn').onclick=openLegal;
   $('setMods').onclick=e=>{const b=e.target.closest('[data-mod]');if(!b||b.disabled)return;toggleIn(P.modules,b.dataset.mod);save();renderSettings()};
   $('setSecs').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;toggleIn(P.sections,b.dataset.s);save();renderSettings()};
-  const sm=$('sMeth');if(sm)sm.onchange=()=>{P.method=sm.value;save()};
+  const sm=$('sMeth');if(sm)sm.onchange=()=>{P.method=sm.value;delete P.mdate;delete P.mdur;save();renderMDates()};renderMDates();
   $('sLen').onchange=e=>{const v=+e.target.value;if(v>=15&&v<=60){P.cycleLen=v;save()}};
   $('sPer').onchange=e=>{const v=+e.target.value;if(v>=1&&v<=12){P.periodLen=v;save()}};
   if(own)$('chg').onclick=()=>{const box=$('chgPad');if(box.innerHTML){box.innerHTML='';$('chg').textContent=tt('Cambiar código');return}$('chg').textContent=tt('Cancelar');$('secMsg').textContent='';

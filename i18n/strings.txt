@@ -888,3 +888,32 @@ Por ejemplo: migraña | For example: migraine | Adibidez: migraina | Per exemple
 Nueva etiqueta | New tag | Etiketa berria | Etiqueta nova | Nova etiqueta
 Tus etiquetas | Your tags | Zure etiketak | Les teves etiquetes | As túas etiquetas
 Toca una para quitarla de la lista. Lo que ya anotaste se queda. | Tap one to remove it from the list. What you already logged stays. | Ukitu bat zerrendatik kentzeko. Lehendik idatzitakoa geratu egiten da. | Toca'n una per treure-la de la llista. El que ja vas anotar es queda. | Toca unha para quitala da lista. O que xa anotaches queda.
+
+## Fechas del anticonceptivo
+3 años (p. ej. Jaydess) | 3 years (e.g. Jaydess) | 3 urte (adib. Jaydess) | 3 anys (p. ex. Jaydess) | 3 anos (p. ex. Jaydess)
+5 años (p. ej. Kyleena) | 5 years (e.g. Kyleena) | 5 urte (adib. Kyleena) | 5 anys (p. ex. Kyleena) | 5 anos (p. ex. Kyleena)
+8 años (p. ej. Mirena) | 8 years (e.g. Mirena) | 8 urte (adib. Mirena) | 8 anys (p. ex. Mirena) | 8 anos (p. ex. Mirena)
+5 años | 5 years | 5 urte | 5 anys | 5 anos
+10 años | 10 years | 10 urte | 10 anys | 10 anos
+3 años | 3 years | 3 urte | 3 anys | 3 anos
+5 años, si te lo han indicado | 5 years, if you've been told so | 5 urte, hala esan badizute | 5 anys, si t'ho han indicat | 5 anos, se cho indicaron
+Fecha de colocación | Date it was fitted | Jartze-data | Data de col·locació | Data de colocación
+Fecha de la última inyección | Date of your last injection | Azken injekzioaren data | Data de l'última injecció | Data da última inxección
+Día en que pusiste el primer parche de este ciclo | Day you put on the first patch of this cycle | Ziklo honetako lehen adabakia jarri zenuen eguna | Dia en què vas posar el primer pegat d'aquest cicle | Día en que puxeches o primeiro parche deste ciclo
+Día en que te pusiste el anillo | Day you put the ring in | Eraztuna jarri zenuen eguna | Dia en què et vas posar l'anell | Día en que puxeches o anel
+Cambiar el implante | Replace the implant | Inplantea aldatu | Canviar l'implant | Cambiar o implante
+Cambiar el DIU | Replace the IUD | DIUa aldatu | Canviar el DIU | Cambiar o DIU
+Toca la inyección | Injection due | Injekzioa dagokizu | Toca la injecció | Toca a inxección
+Pon un parche nuevo | Put on a new patch | Jarri adabaki berri bat | Posa un pegat nou | Pon un parche novo
+Cambia el parche | Change your patch | Aldatu adabakia | Canvia el pegat | Cambia o parche
+Quita el parche: semana de descanso | Remove the patch: break week | Kendu adabakia: atseden-astea | Treu el pegat: setmana de descans | Quita o parche: semana de descanso
+Ponte el anillo | Put the ring in | Jarri eraztuna | Posa't l'anell | Pon o anel
+Quita el anillo: semana de descanso | Remove the ring: break week | Kendu eraztuna: atseden-astea | Treu l'anell: setmana de descans | Quita o anel: semana de descanso
+En {0} días | In {0} days | {0} egun barru | D'aquí a {0} dies | En {0} días
+En {0} meses | In {0} months | {0} hilabete barru | D'aquí a {0} mesos | En {0} meses
+En {0} años | In {0} years | {0} urte barru | D'aquí a {0} anys | En {0} anos
+Fechas de tu método | Your method's dates | Zure metodoaren datak | Dates del teu mètode | Datas do teu método
+Cambios de parche o anillo, inyecciones y cuándo caduca tu DIU o implante. | Patch or ring changes, injections and when your IUD or implant expires. | Adabaki edo eraztun aldaketak, injekzioak eta zure DIUa edo inplantea noiz iraungitzen den. | Canvis de pegat o anell, injeccions i quan caduca el DIU o l'implant. | Cambios de parche ou anel, inxeccións e cando caduca o teu DIU ou implante.
+Tu implante ha caducado | Your implant has expired | Zure inplantea iraungi da | El teu implant ha caducat | O teu implante caducou
+Tu DIU ha caducado | Your IUD has expired | Zure DIUa iraungi da | El teu DIU ha caducat | O teu DIU caducou
+Pide cita para cambiarlo: puede que ya no te proteja. | Book an appointment to replace it: it may no longer protect you. | Eskatu hitzordua aldatzeko: baliteke jada ez babestea. | Demana cita per canviar-lo: potser ja no et protegeix. | Pide cita para cambialo: pode que xa non te protexa.
